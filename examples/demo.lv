@@ -1,0 +1,160 @@
+{
+  // Showcase .lv video — Turkish & English text, SDF shapes, gradients, easing keyframes
+  "title": "libvideo Demo",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 5.0,
+  "background": "#070B14",
+  "background2": "#132240",
+  "background_angle": 135,
+  "elements": [
+    {
+      "id": "orb_left",
+      "type": "circle",
+      "anchor": "center",
+      "x": 220,
+      "y": 180,
+      "r": 180,
+      "color": "#3B82F633",
+      "color2": "#06B6D411",
+      "z": 0,
+      "keyframes": [
+        { "t": 0.0, "x": 180, "y": 160, "scale": 0.8 },
+        { "t": 5.0, "x": 340, "y": 240, "scale": 1.15, "easing": "ease_in_out" }
+      ]
+    },
+    {
+      "id": "orb_right",
+      "type": "circle",
+      "anchor": "center",
+      "x": 1060,
+      "y": 540,
+      "r": 210,
+      "color": "#8B5CF633",
+      "color2": "#EC489911",
+      "z": 0,
+      "keyframes": [
+        { "t": 0.0, "x": 1100, "y": 560, "scale": 1.1 },
+        { "t": 5.0, "x": 960, "y": 480, "scale": 0.85, "easing": "ease_in_out" }
+      ]
+    },
+    {
+      "id": "main_card",
+      "type": "rounded_rect",
+      "anchor": "center",
+      "x": 640,
+      "y": 360,
+      "w": 920,
+      "h": 380,
+      "radius": 32,
+      "color": "#0F172AE6",
+      "color2": "#1E293BE6",
+      "gradient_angle": 180,
+      "stroke_width": 2,
+      "stroke_color": "#38BDF8",
+      "z": 1,
+      "keyframes": [
+        { "t": 0.0, "scale": 0.82, "opacity": 0.0 },
+        { "t": 0.6, "scale": 1.0, "opacity": 1.0, "easing": "ease_out_back" },
+        { "t": 4.3, "scale": 1.0, "opacity": 1.0 },
+        { "t": 5.0, "scale": 0.94, "opacity": 0.0, "easing": "ease_in" }
+      ]
+    },
+    {
+      "id": "badge",
+      "type": "rounded_rect",
+      "anchor": "center",
+      "x": 640,
+      "y": 240,
+      "w": 220,
+      "h": 44,
+      "radius": 22,
+      "color": "#0EA5E9",
+      "color2": "#6366F1",
+      "z": 2,
+      "keyframes": [
+        { "t": 0.25, "opacity": 0.0, "y": 220 },
+        { "t": 0.7, "opacity": 1.0, "y": 240, "easing": "ease_out" }
+      ]
+    },
+    {
+      "id": "badge_text",
+      "type": "text",
+      "anchor": "center",
+      "x": 640,
+      "y": 240,
+      "text": "OPENGL 3.3 • AI",
+      "font_size": 20,
+      "color": "#FFFFFF",
+      "align": "center",
+      "z": 3,
+      "keyframes": [
+        { "t": 0.25, "opacity": 0.0, "y": 220 },
+        { "t": 0.7, "opacity": 1.0, "y": 240, "easing": "ease_out" }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "anchor": "center",
+      "x": 640,
+      "y": 345,
+      "text": "libvideo (lvc)",
+      "font_size": 88,
+      "color": "#F8FAFC",
+      "align": "center",
+      "z": 3,
+      "keyframes": [
+        { "t": 0.3, "y": 385, "opacity": 0.0 },
+        { "t": 0.9, "y": 345, "opacity": 1.0, "easing": "ease_out" }
+      ]
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "anchor": "center",
+      "x": 640,
+      "y": 435,
+      "text": "Hızlı taslak videolar için C++ & OpenGL motoru — ğüşöçıİĞÜŞÖÇ",
+      "font_size": 26,
+      "color": "#94A3B8",
+      "align": "center",
+      "max_width": 820,
+      "z": 3,
+      "keyframes": [
+        { "t": 0.55, "opacity": 0.0 },
+        { "t": 1.15, "opacity": 1.0, "easing": "ease_out" }
+      ]
+    },
+    {
+      "id": "progress_bg",
+      "type": "rounded_rect",
+      "anchor": "center-left",
+      "x": 240,
+      "y": 500,
+      "w": 800,
+      "h": 8,
+      "radius": 4,
+      "color": "#334155",
+      "z": 2
+    },
+    {
+      "id": "progress_fill",
+      "type": "rounded_rect",
+      "anchor": "center-left",
+      "x": 240,
+      "y": 500,
+      "w": 10,
+      "h": 8,
+      "radius": 4,
+      "color": "#38BDF8",
+      "color2": "#A855F7",
+      "z": 3,
+      "keyframes": [
+        { "t": 0.0, "w": 10 },
+        { "t": 5.0, "w": 800, "easing": "linear" }
+      ]
+    }
+  ]
+}

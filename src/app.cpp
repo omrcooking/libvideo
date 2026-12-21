@@ -1,0 +1,389 @@
+#include "app.hpp"
+
+#include "encoder.hpp"
+#include "gl_loader.hpp"
+#include "renderer.hpp"
+
+#include <GLFW/glfw3.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstring>
+#include <iomanip>
+#include <iostream>
+#include <vector>
+
+namespace lv {
+
+namespace {
+
+static bool init_glfw_once() {
+    static bool initialized = false;
+    if (initialized) return true;
+    glfwSetErrorCallback([](int code, const char* desc) {
+        std::cerr << "[GLFW " << code << "] " << desc << "\n";
+    });
+    if (!glfwInit()) return false;
+    initialized = true;
+    return true;
+}
+
+static void configure_gl_hints() {
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+#if defined(__APPLE__)
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+#endif
+}
+
+static int make_even(int v) {
+    v = std::max(16, v);
+    return (v % 2 == 0) ? v : (v + 1);
+}
+
+} // namespace
+
+BuildStats run_render(const Project& project, const BuildConfig& cfg) {
+    BuildStats stats;
+
+    if (!FFmpegEncoder::is_ffmpeg_available()) {
+        stats.error_message = "ffmpeg not found in PATH. Install ffmpeg to render MP4/WebM/GIF videos.";
+        return stats;
+    }
+
+    int out_w = make_even(static_cast<int>(std::round(project.width * cfg.scale)));
+    int out_h = make_even(static_cast<int>(std::round(project.height * cfg.scale)));
+    int fps = (cfg.fps_override > 0) ? cfg.fps_override : project.fps;
+    int total_frames = std::max(1, static_cast<int>(std::round(project.duration * fps)));
+
+    stats.width = out_w;
+    stats.height = out_h;
+    stats.fps = fps;
+    stats.frames = total_frames;
+    stats.output_path = cfg.output_path;
+
+    if (!init_glfw_once()) {
+        stats.error_message = "Failed to initialize GLFW.";
+        return stats;
+    }
+
+    configure_gl_hints();
+    glfwWindowHint(GLFW_VISIBLE, cfg.preview ? GLFW_TRUE : GLFW_FALSE);
+    glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+
+    std::string win_title = "libvideo render — " + project.title;
+    GLFWwindow* win = glfwCreateWindow(out_w, out_h, win_title.c_str(), nullptr, nullptr);
+    if (!win) {
+        stats.error_message = "Failed to create OpenGL 3.3 Core context. Ensure GPU/Mesa drivers are available.";
+        return stats;
+    }
+    glfwMakeContextCurrent(win);
+    glfwSwapInterval(0); // Uncapped render speed!
+
+    if (!gl::load()) {
+        glfwDestroyWindow(win);
+        stats.error_message = "Failed to load OpenGL 3.3 functions.";
+        return stats;
+    }
+
+    const GLubyte* renderer_str = gl::getString(GL_RENDERER);
+    if (renderer_str) stats.gl_renderer = reinterpret_cast<const char*>(renderer_str);
+
+    // Create scaled copy of project if scale != 1.0
+    Project render_proj = project;
+    if (std::abs(cfg.scale - 1.0f) > 1e-4f) {
+        float sx = static_cast<float>(out_w) / static_cast<float>(project.width);
+        float sy = static_cast<float>(out_h) / static_cast<float>(project.height);
+        float s = std::min(sx, sy);
+        render_proj.width = out_w;
+        render_proj.height = out_h;
+        for (auto& e : render_proj.elements) {
+            e.x *= sx; e.y *= sy;
+            e.x2 *= sx; e.y2 *= sy;
+            e.w *= sx; e.h *= sy;
+            e.r *= s; e.radius *= s;
+            e.stroke_width *= s;
+            e.font_size *= s;
+            e.max_width *= sx;
+            for (auto& kf : e.keyframes) {
+                if (kf.x) *kf.x *= sx;
+                if (kf.y) *kf.y *= sy;
+                if (kf.x2) *kf.x2 *= sx;
+                if (kf.y2) *kf.y2 *= sy;
+                if (kf.w) *kf.w *= sx;
+                if (kf.h) *kf.h *= sy;
+                if (kf.r) *kf.r *= s;
+                if (kf.radius) *kf.radius *= s;
+                if (kf.stroke_width) *kf.stroke_width *= s;
+                if (kf.font_size) *kf.font_size *= s;
+            }
+        }
+    }
+
+    Renderer renderer;
+    if (!renderer.init(out_w, out_h)) {
+        glfwDestroyWindow(win);
+        stats.error_message = "Failed to initialize OpenGL renderer shaders.";
+        return stats;
+    }
+    renderer.preload_assets(render_proj);
+
+    // Offscreen Framebuffer Object (FBO) for deterministic resolution & fast readback
+    GLuint fbo = 0, fbo_tex = 0;
+    gl::genFramebuffers(1, &fbo);
+    gl::bindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    gl::genTextures(1, &fbo_tex);
+    gl::bindTexture(GL_TEXTURE_2D, fbo_tex);
+    gl::texImage2D(GL_TEXTURE_2D, 0, GL_RGBA, out_w, out_h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+    gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    gl::framebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, fbo_tex, 0);
+
+    if (gl::checkFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        gl::deleteTextures(1, &fbo_tex);
+        gl::deleteFramebuffers(1, &fbo);
+        glfwDestroyWindow(win);
+        stats.error_message = "Offscreen FBO is incomplete.";
+        return stats;
+    }
+
+    // Double-buffered Pixel Buffer Objects (PBOs) for async GPU -> CPU readback
+    size_t frame_bytes = static_cast<size_t>(out_w) * static_cast<size_t>(out_h) * 4;
+    GLuint pbos[2] = {0, 0};
+    gl::genBuffers(2, pbos);
+    for (int i = 0; i < 2; ++i) {
+        gl::bindBuffer(GL_PIXEL_PACK_BUFFER, pbos[i]);
+        gl::bufferData(GL_PIXEL_PACK_BUFFER, static_cast<GLsizeiptr>(frame_bytes), nullptr, GL_STREAM_READ);
+    }
+    gl::bindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+    gl::pixelStorei(GL_PACK_ALIGNMENT, 1);
+
+    EncodeOptions eopts;
+    eopts.output_path = cfg.output_path;
+    eopts.format = cfg.format;
+    eopts.width = out_w;
+    eopts.height = out_h;
+    eopts.fps = fps;
+    eopts.duration = project.duration;
+    eopts.hwaccel = cfg.hwaccel;
+    eopts.preset = cfg.preset;
+    eopts.crf = cfg.crf;
+    eopts.quiet = cfg.json_output;
+
+    FFmpegEncoder encoder;
+    if (!encoder.open(eopts, project)) {
+        gl::deleteBuffers(2, pbos);
+        gl::deleteTextures(1, &fbo_tex);
+        gl::deleteFramebuffers(1, &fbo);
+        glfwDestroyWindow(win);
+        stats.error_message = "Failed to open FFmpeg encoding pipe.";
+        return stats;
+    }
+    stats.codec = encoder.chosen_codec();
+
+    auto t0 = std::chrono::steady_clock::now();
+    bool write_ok = true;
+    int pbo_idx = 0;
+
+    for (int frame = 0; frame < total_frames; ++frame) {
+        double time_sec = static_cast<double>(frame) / static_cast<double>(fps);
+
+        // Render into offscreen FBO with flipped Y (top-to-bottom layout for zero-copy FFmpeg pipe)
+        gl::bindFramebuffer(GL_FRAMEBUFFER, fbo);
+        renderer.render_frame(render_proj, time_sec, /*flip_y=*/true);
+
+        // Trigger async GPU -> PBO transfer for current frame
+        int next_idx = (pbo_idx + 1) & 1;
+        gl::bindBuffer(GL_PIXEL_PACK_BUFFER, pbos[pbo_idx]);
+        gl::readPixels(0, 0, out_w, out_h, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+        // Meanwhile, map and write PREVIOUS frame (already transferred) to FFmpeg pipe
+        if (frame > 0) {
+            gl::bindBuffer(GL_PIXEL_PACK_BUFFER, pbos[next_idx]);
+            void* ptr = gl::mapBuffer(GL_PIXEL_PACK_BUFFER, GL_READ_ONLY);
+            if (ptr) {
+                if (!encoder.write_frame(static_cast<const unsigned char*>(ptr), frame_bytes)) {
+                    write_ok = false;
+                }
+                gl::unmapBuffer(GL_PIXEL_PACK_BUFFER);
+            } else {
+                write_ok = false;
+            }
+        }
+        gl::bindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+
+        // Optional live window blit while rendering
+        if (cfg.preview) {
+            gl::bindFramebuffer(GL_FRAMEBUFFER, 0);
+            renderer.render_frame(render_proj, time_sec, /*flip_y=*/false);
+            glfwSwapBuffers(win);
+            glfwPollEvents();
+            if (glfwWindowShouldClose(win)) break;
+        }
+
+        if (!cfg.json_output && (frame % std::max(1, fps / 2) == 0 || frame + 1 == total_frames)) {
+            int pct = static_cast<int>(std::round(100.0 * (frame + 1) / total_frames));
+            std::cerr << "\r[lvc] Rendering " << (frame + 1) << "/" << total_frames
+                      << " (" << pct << "%)" << std::flush;
+        }
+
+        pbo_idx = next_idx;
+        if (!write_ok) break;
+    }
+
+    // Flush the very last buffered PBO frame
+    if (write_ok && total_frames > 0) {
+        int last_idx = (pbo_idx + 1) & 1;
+        gl::bindBuffer(GL_PIXEL_PACK_BUFFER, pbos[last_idx]);
+        void* ptr = gl::mapBuffer(GL_PIXEL_PACK_BUFFER, GL_READ_ONLY);
+        if (ptr) {
+            if (!encoder.write_frame(static_cast<const unsigned char*>(ptr), frame_bytes)) {
+                write_ok = false;
+            }
+            gl::unmapBuffer(GL_PIXEL_PACK_BUFFER);
+        }
+        gl::bindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+    }
+
+    bool close_ok = encoder.close();
+    auto t1 = std::chrono::steady_clock::now();
+    stats.elapsed_sec = std::chrono::duration<double>(t1 - t0).count();
+    stats.render_fps = (stats.elapsed_sec > 1e-6) ? (total_frames / stats.elapsed_sec) : 0.0;
+
+    if (!cfg.json_output) {
+        std::cerr << "\n";
+    }
+
+    gl::deleteBuffers(2, pbos);
+    gl::deleteTextures(1, &fbo_tex);
+    gl::deleteFramebuffers(1, &fbo);
+    renderer.destroy();
+    glfwDestroyWindow(win);
+
+    if (!write_ok || !close_ok) {
+        stats.error_message = "FFmpeg encoding failed or pipe closed unexpectedly.";
+        return stats;
+    }
+
+    stats.ok = true;
+    return stats;
+}
+
+int run_preview(const Project& project, float scale) {
+    if (!init_glfw_once()) {
+        std::cerr << "[lvc] Failed to initialize GLFW.\n";
+        return 1;
+    }
+
+    int win_w = make_even(static_cast<int>(std::round(project.width * scale)));
+    int win_h = make_even(static_cast<int>(std::round(project.height * scale)));
+
+    // Fit nicely on screen if larger than 1280x720 and user didn't pass custom scale
+    if (std::abs(scale - 1.0f) < 1e-4f) {
+        const GLFWvidmode* mode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+        if (mode) {
+            float fit = std::min(1.0f, std::min(
+                (mode->width * 0.85f) / project.width,
+                (mode->height * 0.85f) / project.height));
+            win_w = make_even(static_cast<int>(std::round(project.width * fit)));
+            win_h = make_even(static_cast<int>(std::round(project.height * fit)));
+        }
+    }
+
+    configure_gl_hints();
+    glfwWindowHint(GLFW_VISIBLE, GLFW_TRUE);
+    glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
+
+    std::string title = "lvc preview — " + project.title + " [Space: Pause | Left/Right: Scrub | R: Restart | Esc: Quit]";
+    GLFWwindow* win = glfwCreateWindow(win_w, win_h, title.c_str(), nullptr, nullptr);
+    if (!win) {
+        std::cerr << "[lvc] Failed to create preview window.\n";
+        return 1;
+    }
+    glfwMakeContextCurrent(win);
+    glfwSwapInterval(1);
+
+    if (!gl::load()) {
+        glfwDestroyWindow(win);
+        return 1;
+    }
+
+    Renderer renderer;
+    if (!renderer.init(project.width, project.height)) {
+        glfwDestroyWindow(win);
+        return 1;
+    }
+    renderer.preload_assets(project);
+
+    // For preview we render to an FBO at native project resolution and blit to the window
+    GLuint fbo = 0, fbo_tex = 0;
+    gl::genFramebuffers(1, &fbo);
+    gl::bindFramebuffer(GL_FRAMEBUFFER, fbo);
+    gl::genTextures(1, &fbo_tex);
+    gl::bindTexture(GL_TEXTURE_2D, fbo_tex);
+    gl::texImage2D(GL_TEXTURE_2D, 0, GL_RGBA, project.width, project.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+    gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    gl::framebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, fbo_tex, 0);
+
+    struct PreviewState {
+        bool paused = false;
+        double time_sec = 0.0;
+        double duration = 5.0;
+    } state;
+    state.duration = project.duration;
+
+    glfwSetWindowUserPointer(win, &state);
+    glfwSetKeyCallback(win, [](GLFWwindow* w, int key, int, int action, int) {
+        if (action != GLFW_PRESS && action != GLFW_REPEAT) return;
+        auto* st = static_cast<PreviewState*>(glfwGetWindowUserPointer(w));
+        if (key == GLFW_KEY_ESCAPE || key == GLFW_KEY_Q) {
+            glfwSetWindowShouldClose(w, GLFW_TRUE);
+        } else if (key == GLFW_KEY_SPACE && action == GLFW_PRESS) {
+            st->paused = !st->paused;
+        } else if (key == GLFW_KEY_R && action == GLFW_PRESS) {
+            st->time_sec = 0.0;
+        } else if (key == GLFW_KEY_LEFT) {
+            st->time_sec = std::max(0.0, st->time_sec - 0.5);
+        } else if (key == GLFW_KEY_RIGHT) {
+            st->time_sec = std::min(st->duration, st->time_sec + 0.5);
+        }
+    });
+
+    auto last = std::chrono::steady_clock::now();
+    while (!glfwWindowShouldClose(win)) {
+        auto now = std::chrono::steady_clock::now();
+        double dt = std::chrono::duration<double>(now - last).count();
+        last = now;
+
+        if (!state.paused) {
+            state.time_sec += dt;
+            if (state.time_sec > project.duration) state.time_sec = 0.0; // loop
+        }
+
+        // Render full-res scene to FBO
+        gl::bindFramebuffer(GL_FRAMEBUFFER, fbo);
+        renderer.render_frame(project, state.time_sec, /*flip_y=*/false);
+
+        // Blit to window framebuffer (scales cleanly on resize!)
+        int fb_w = 0, fb_h = 0;
+        glfwGetFramebufferSize(win, &fb_w, &fb_h);
+        gl::bindFramebuffer(GL_READ_FRAMEBUFFER, fbo);
+        gl::bindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        gl::blitFramebuffer(0, 0, project.width, project.height, 0, 0, fb_w, fb_h, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+
+        glfwSwapBuffers(win);
+        glfwPollEvents();
+    }
+
+    gl::deleteTextures(1, &fbo_tex);
+    gl::deleteFramebuffers(1, &fbo);
+    renderer.destroy();
+    glfwDestroyWindow(win);
+    return 0;
+}
+
+} // namespace lv

@@ -1,0 +1,52 @@
+{
+  "title": "Vertical Short Demo",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "background": "#090D16",
+  "scenes": [
+    {
+      "duration": 2.0,
+      "background": "#0F172A",
+      "background2": "#1E1B4B",
+      "elements": [
+        {
+          "type": "text",
+          "anchor": "center",
+          "x": 540,
+          "y": 920,
+          "text": "AI İLE HIZLI\nVİDEO TASLAĞI",
+          "font_size": 92,
+          "color": "#F8FAFC",
+          "align": "center",
+          "max_width": 900
+        }
+      ]
+    },
+    {
+      "duration": 2.0,
+      "background": "#064E3B",
+      "background2": "#0F172A",
+      "elements": [
+        {
+          "type": "circle",
+          "anchor": "center",
+          "x": 540,
+          "y": 780,
+          "r": 120,
+          "color": "#10B981"
+        },
+        {
+          "type": "text",
+          "anchor": "center",
+          "x": 540,
+          "y": 1060,
+          "text": "lvc build short.lv",
+          "font_size": 68,
+          "color": "#ECFDF5",
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+cmake-build-*/
+out/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+
+# Rendered outputs
+*.mp4
+*.webm
+*.mov
+*.gif
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+#pragma once
+
+#include "scene.hpp"
+
+#include <string>
+
+namespace lv {
+
+struct BuildConfig {
+    std::string input_path;
+    std::string output_path;
+    std::string format;        // mp4, webm, mov, gif
+    int fps_override = 0;      // 0 = use .lv fps
+    float scale = 1.0f;        // resolution multiplier (e.g. 0.5 for fast draft)
+    bool preview = false;      // show live OpenGL window after/during
+    bool no_render = false;    // preview only, skip file render
+    std::string hwaccel = "auto";
+    std::string preset = "ultrafast";
+    int crf = 23;
+    bool json_output = false;
+};
+
+struct BuildStats {
+    bool ok = false;
+    int width = 0;
+    int height = 0;
+    int fps = 0;
+    int frames = 0;
+    double elapsed_sec = 0.0;
+    double render_fps = 0.0;
+    std::string output_path;
+    std::string codec;
+    std::string gl_renderer;
+    std::string error_message;
+};
+
+BuildStats run_render(const Project& project, const BuildConfig& cfg);
+int run_preview(const Project& project, float scale = 1.0f);
+
+} // namespace lv

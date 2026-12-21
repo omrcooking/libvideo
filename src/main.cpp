@@ -1,0 +1,326 @@
+#include "ai_docs.hpp"
+#include "app.hpp"
+#include "encoder.hpp"
+#include "scene.hpp"
+
+#include "../third_party/json.hpp"
+
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <string>
+
+namespace fs = std::filesystem;
+using json = nlohmann::json;
+
+namespace {
+
+constexpr const char* kVersion = "0.1.0";
+
+void print_usage() {
+    std::cout <<
+        "libvideo (lvc) v" << kVersion << " — Fast OpenGL draft video compiler for AIs\n\n"
+        "Usage:\n"
+        "  lvc build <file.lv> [options]      Render .lv file to MP4/WebM/MOV/GIF (and optionally preview)\n"
+        "  lvc preview <file.lv> [--scale F]  Open real-time OpenGL preview window\n"
+        "  lvc validate <file.lv> [--json]    Validate .lv file with AI-friendly diagnostics\n"
+        "  lvc info <file.lv> [--json]        Show duration, resolution, elements & assets\n"
+        "  lvc init [file.lv] [--preset P]    Create starter .lv file (presets: hello, shorts)\n"
+        "  lvc schema                         Print JSON Schema for .lv files\n"
+        "  lvc docs                           Print concise AI quick-reference guide\n"
+        "  lvc version                        Print version and environment capabilities\n\n"
+        "Build options:\n"
+        "  -o, --output <path>       Output video path (default: <name>.mp4)\n"
+        "  --format <fmt>            Output format: mp4, webm, mov, gif\n"
+        "  --fps <N>                 Override FPS from .lv file\n"
+        "  --scale <F>               Resolution multiplier (e.g. 0.5 for ultra-fast draft)\n"
+        "  --preview                 Show live OpenGL window while rendering\n"
+        "  --no-render               Skip video file export (preview only)\n"
+        "  --hwaccel <mode>          auto, none, nvenc, qsv, amf, videotoolbox\n"
+        "  --preset <p>              x264 preset (default: ultrafast)\n"
+        "  --crf <N>                 Quality factor (lower = better, default: 23)\n"
+        "  --json                    Machine-readable JSON output\n";
+}
+
+void print_diagnostics_text(const std::vector<lv::Diagnostic>& diags) {
+    for (const auto& d : diags) {
+        std::cerr << "[" << d.severity << "] " << d.path << ": " << d.message;
+        if (!d.suggestion.empty()) std::cerr << "\n  hint: " << d.suggestion;
+        std::cerr << "\n";
+    }
+}
+
+json diagnostics_to_json(const std::vector<lv::Diagnostic>& diags) {
+    json arr = json::array();
+    for (const auto& d : diags) {
+        json o;
+        o["severity"] = d.severity;
+        o["path"] = d.path;
+        o["message"] = d.message;
+        if (!d.suggestion.empty()) o["suggestion"] = d.suggestion;
+        arr.push_back(o);
+    }
+    return arr;
+}
+
+std::string default_output_for(const lv::Project& proj, const std::string& input_path, const std::string& fmt) {
+    if (!proj.output.empty()) return lv::resolve_asset_path(proj.base_dir, proj.output);
+    fs::path p(input_path);
+    std::string ext = fmt.empty() ? ".mp4" : ("." + fmt);
+    p.replace_extension(ext);
+    return p.string();
+}
+
+int cmd_validate(const std::string& path, bool as_json) {
+    auto res = lv::load_project(path);
+    if (as_json) {
+        json out;
+        out["ok"] = res.ok;
+        out["file"] = path;
+        out["diagnostics"] = diagnostics_to_json(res.diagnostics);
+        if (res.ok) {
+            out["summary"] = {
+                {"title", res.project.title},
+                {"width", res.project.width},
+                {"height", res.project.height},
+                {"fps", res.project.fps},
+                {"duration", res.project.duration},
+                {"elements", res.project.elements.size()},
+                {"audio_tracks", res.project.audio.size()}
+            };
+        }
+        std::cout << out.dump(2) << "\n";
+    } else {
+        print_diagnostics_text(res.diagnostics);
+        if (res.ok) {
+            std::cout << "OK: " << path << " (" << res.project.width << "x" << res.project.height
+                      << " @ " << res.project.fps << "fps, " << res.project.duration << "s, "
+                      << res.project.elements.size() << " elements, "
+                      << res.project.audio.size() << " audio tracks)\n";
+        }
+    }
+    return res.ok ? 0 : 1;
+}
+
+int cmd_info(const std::string& path, bool as_json) {
+    auto res = lv::load_project(path);
+    if (!res.ok) {
+        if (as_json) {
+            std::cout << json{{"ok", false}, {"diagnostics", diagnostics_to_json(res.diagnostics)}}.dump(2) << "\n";
+        } else {
+            print_diagnostics_text(res.diagnostics);
+        }
+        return 1;
+    }
+    const auto& p = res.project;
+    int total_frames = std::max(1, static_cast<int>(p.duration * p.fps + 0.5));
+    if (as_json) {
+        json out = {
+            {"ok", true},
+            {"title", p.title},
+            {"width", p.width},
+            {"height", p.height},
+            {"fps", p.fps},
+            {"duration", p.duration},
+            {"total_frames", total_frames},
+            {"elements", p.elements.size()},
+            {"audio_tracks", p.audio.size()}
+        };
+        std::cout << out.dump(2) << "\n";
+    } else {
+        std::cout << "Title:    " << p.title << "\n"
+                  << "Size:     " << p.width << "x" << p.height << "\n"
+                  << "FPS:      " << p.fps << "\n"
+                  << "Duration: " << p.duration << "s (" << total_frames << " frames)\n"
+                  << "Elements: " << p.elements.size() << "\n"
+                  << "Audio:    " << p.audio.size() << " tracks\n";
+    }
+    return 0;
+}
+
+int cmd_init(const std::string& out_path, const std::string& preset) {
+    if (fs::exists(out_path)) {
+        std::cerr << "[lvc] File already exists: " << out_path << "\n";
+        return 1;
+    }
+    fs::path p(out_path);
+    if (p.has_parent_path()) {
+        std::error_code ec;
+        fs::create_directories(p.parent_path(), ec);
+    }
+    std::ofstream ofs(out_path);
+    if (!ofs.is_open()) {
+        std::cerr << "[lvc] Cannot write file: " << out_path << "\n";
+        return 1;
+    }
+    if (preset == "shorts" || preset == "vertical") {
+        ofs << lv::docs::kTemplateShorts;
+    } else {
+        ofs << lv::docs::kTemplateHello;
+    }
+    std::cout << "Created " << out_path << " (preset: " << preset << ")\n"
+              << "Next:\n"
+              << "  lvc validate " << out_path << "\n"
+              << "  lvc build " << out_path << "\n";
+    return 0;
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        print_usage();
+        return 0;
+    }
+
+    std::string cmd = argv[1];
+    if (cmd == "-h" || cmd == "--help" || cmd == "help") {
+        print_usage();
+        return 0;
+    }
+    if (cmd == "schema") {
+        std::cout << lv::docs::kSchemaJson;
+        return 0;
+    }
+    if (cmd == "docs" || cmd == "ai-docs") {
+        std::cout << lv::docs::kAiGuide;
+        return 0;
+    }
+    if (cmd == "version" || cmd == "--version" || cmd == "-v") {
+        std::cout << "libvideo (lvc) v" << kVersion << "\n"
+                  << "ffmpeg: " << (lv::FFmpegEncoder::is_ffmpeg_available() ? "available" : "MISSING") << "\n";
+        if (lv::FFmpegEncoder::is_ffmpeg_available()) {
+            std::cout << "default h264 encoder: " << lv::FFmpegEncoder::detect_best_h264_encoder("auto") << "\n";
+        }
+        return 0;
+    }
+
+    if (cmd == "init") {
+        std::string target = "video.lv";
+        std::string preset = "hello";
+        for (int i = 2; i < argc; ++i) {
+            std::string a = argv[i];
+            if (a == "--preset" && i + 1 < argc) preset = argv[++i];
+            else if (a.rfind("--", 0) != 0) target = a;
+        }
+        return cmd_init(target, preset);
+    }
+
+    if (cmd == "validate" || cmd == "info") {
+        std::string file;
+        bool as_json = false;
+        for (int i = 2; i < argc; ++i) {
+            std::string a = argv[i];
+            if (a == "--json") as_json = true;
+            else if (a.rfind("-", 0) != 0) file = a;
+        }
+        if (file.empty()) {
+            std::cerr << "[lvc] Missing <file.lv> argument.\n";
+            return 1;
+        }
+        return (cmd == "validate") ? cmd_validate(file, as_json) : cmd_info(file, as_json);
+    }
+
+    if (cmd == "preview") {
+        std::string file;
+        float scale = 1.0f;
+        for (int i = 2; i < argc; ++i) {
+            std::string a = argv[i];
+            if (a == "--scale" && i + 1 < argc) scale = std::stof(argv[++i]);
+            else if (a.rfind("-", 0) != 0) file = a;
+        }
+        if (file.empty()) {
+            std::cerr << "[lvc] Missing <file.lv> argument.\n";
+            return 1;
+        }
+        auto res = lv::load_project(file);
+        print_diagnostics_text(res.diagnostics);
+        if (!res.ok) return 1;
+        return lv::run_preview(res.project, scale);
+    }
+
+    if (cmd == "build") {
+        lv::BuildConfig cfg;
+        for (int i = 2; i < argc; ++i) {
+            std::string a = argv[i];
+            if ((a == "-o" || a == "--output") && i + 1 < argc) cfg.output_path = argv[++i];
+            else if (a == "--format" && i + 1 < argc) cfg.format = argv[++i];
+            else if (a == "--fps" && i + 1 < argc) cfg.fps_override = std::stoi(argv[++i]);
+            else if (a == "--scale" && i + 1 < argc) cfg.scale = std::stof(argv[++i]);
+            else if (a == "--hwaccel" && i + 1 < argc) cfg.hwaccel = argv[++i];
+            else if (a == "--preset" && i + 1 < argc) cfg.preset = argv[++i];
+            else if (a == "--crf" && i + 1 < argc) cfg.crf = std::stoi(argv[++i]);
+            else if (a == "--preview") cfg.preview = true;
+            else if (a == "--no-render") cfg.no_render = true;
+            else if (a == "--json") cfg.json_output = true;
+            else if (a.rfind("-", 0) != 0 && cfg.input_path.empty()) cfg.input_path = a;
+            else {
+                std::cerr << "[lvc] Unknown option: " << a << "\n";
+                return 1;
+            }
+        }
+        if (cfg.input_path.empty()) {
+            std::cerr << "[lvc] Missing <file.lv> argument.\n";
+            return 1;
+        }
+
+        auto res = lv::load_project(cfg.input_path);
+        if (!res.ok) {
+            if (cfg.json_output) {
+                std::cout << json{{"ok", false}, {"diagnostics", diagnostics_to_json(res.diagnostics)}}.dump(2) << "\n";
+            } else {
+                print_diagnostics_text(res.diagnostics);
+            }
+            return 1;
+        }
+        if (!cfg.json_output && !res.diagnostics.empty()) {
+            print_diagnostics_text(res.diagnostics);
+        }
+
+        if (cfg.no_render) {
+            return lv::run_preview(res.project, cfg.scale);
+        }
+
+        if (cfg.output_path.empty()) {
+            cfg.output_path = default_output_for(res.project, cfg.input_path, cfg.format);
+        }
+
+        auto stats = lv::run_render(res.project, cfg);
+        if (cfg.json_output) {
+            json out = {
+                {"ok", stats.ok},
+                {"output", stats.output_path},
+                {"width", stats.width},
+                {"height", stats.height},
+                {"fps", stats.fps},
+                {"frames", stats.frames},
+                {"elapsed_sec", stats.elapsed_sec},
+                {"render_fps", stats.render_fps},
+                {"codec", stats.codec},
+                {"gl_renderer", stats.gl_renderer}
+            };
+            if (!stats.ok) out["error"] = stats.error_message;
+            std::cout << out.dump(2) << "\n";
+        } else {
+            if (!stats.ok) {
+                std::cerr << "[lvc] Error: " << stats.error_message << "\n";
+                return 1;
+            }
+            std::cout << std::fixed << std::setprecision(2)
+                      << "Rendered " << stats.output_path
+                      << " (" << stats.width << "x" << stats.height
+                      << " @ " << stats.fps << "fps, " << stats.frames << " frames)\n"
+                      << "Time: " << stats.elapsed_sec << "s (" << stats.render_fps << " render fps)"
+                      << " | Codec: " << stats.codec
+                      << (stats.gl_renderer.empty() ? "" : (" | GPU: " + stats.gl_renderer))
+                      << "\n";
+        }
+        return stats.ok ? 0 : 1;
+    }
+
+    std::cerr << "[lvc] Unknown command: " << cmd << "\n";
+    print_usage();
+    return 1;
+}
