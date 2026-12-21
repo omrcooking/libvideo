@@ -1,0 +1,2389 @@
+{
+  "title": "Altın Baklava Tanıtım — Direct3D 12",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 6.0,
+  "background": "#04120B",
+  "background2": "#1F1206",
+  "background_angle": 120,
+  "ambient": 0.28,
+  "camera": {
+    "pos": [
+      4.6,
+      2.9,
+      5.2
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fov": 40,
+    "keyframes": [
+      {
+        "t": 0.0,
+        "pos": [
+          -4.8,
+          3.3,
+          5.4
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ]
+      },
+      {
+        "t": 2.0,
+        "pos": [
+          0.0,
+          2.35,
+          5.8
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "easing": "ease_in_out"
+      },
+      {
+        "t": 4.0,
+        "pos": [
+          4.6,
+          3.0,
+          4.9
+        ],
+        "target": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "easing": "ease_in_out"
+      },
+      {
+        "t": 6.0,
+        "pos": [
+          2.2,
+          4.4,
+          4.6
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "lights": [
+    {
+      "type": "directional",
+      "pos": [
+        5.0,
+        8.0,
+        5.0
+      ],
+      "color": "#FEF3C7",
+      "intensity": 1.55
+    },
+    {
+      "type": "point",
+      "pos": [
+        -3.0,
+        2.8,
+        2.6
+      ],
+      "color": "#F59E0B",
+      "intensity": 2.4
+    },
+    {
+      "type": "point",
+      "pos": [
+        3.2,
+        2.0,
+        2.2
+      ],
+      "color": "#4ADE80",
+      "intensity": 1.6
+    },
+    {
+      "type": "directional",
+      "pos": [
+        0.0,
+        4.0,
+        -6.0
+      ],
+      "color": "#FBBF24",
+      "intensity": 0.85
+    }
+  ],
+  "elements": [
+    {
+      "id": "table",
+      "type": "plane",
+      "pos": [
+        0,
+        -0.55,
+        0
+      ],
+      "w": 28,
+      "d": 28,
+      "color": "#0F1A14",
+      "metallic": 0.25,
+      "roughness": 0.35
+    },
+    {
+      "id": "tray_base",
+      "type": "cylinder",
+      "pos": [
+        0,
+        -0.44,
+        0
+      ],
+      "r": 2.95,
+      "h": 0.14,
+      "segments": 64,
+      "color": "#B45309",
+      "metallic": 0.88,
+      "roughness": 0.22
+    },
+    {
+      "id": "tray_inner",
+      "type": "cylinder",
+      "pos": [
+        0,
+        -0.36,
+        0
+      ],
+      "r": 2.75,
+      "h": 0.04,
+      "segments": 64,
+      "color": "#D97706",
+      "metallic": 0.82,
+      "roughness": 0.26
+    },
+    {
+      "id": "tray_rim",
+      "type": "torus",
+      "pos": [
+        0,
+        -0.28,
+        0
+      ],
+      "r": 2.86,
+      "tube": 0.11,
+      "segments": 64,
+      "color": "#F59E0B",
+      "metallic": 0.92,
+      "roughness": 0.18
+    },
+    {
+      "id": "bk_hero_bot",
+      "type": "box",
+      "pos": [
+        0.0,
+        -0.19,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        1.121,
+        0.19,
+        1.121
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_hero_pist1",
+      "type": "box",
+      "pos": [
+        0.0,
+        -0.03,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        1.133,
+        0.15,
+        1.133
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_hero_mid",
+      "type": "box",
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        1.121,
+        0.11,
+        1.121
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_hero_pist2",
+      "type": "box",
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        1.133,
+        0.09,
+        1.133
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_hero_top",
+      "type": "box",
+      "pos": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        1.109,
+        0.16,
+        1.109
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_hero_garnish_c",
+      "type": "sphere",
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_hero_nut_0",
+      "type": "sphere",
+      "pos": [
+        -0.18,
+        0.44,
+        -0.14
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_hero_nut_1",
+      "type": "sphere",
+      "pos": [
+        0.16,
+        0.44,
+        -0.12
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_hero_nut_2",
+      "type": "sphere",
+      "pos": [
+        -0.12,
+        0.44,
+        0.16
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_hero_nut_3",
+      "type": "sphere",
+      "pos": [
+        0.18,
+        0.44,
+        0.15
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_0_bot",
+      "type": "box",
+      "pos": [
+        1.68,
+        -0.24,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.19,
+        0.874
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_ring_0_pist1",
+      "type": "box",
+      "pos": [
+        1.68,
+        -0.08,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.15,
+        0.883
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_ring_0_mid",
+      "type": "box",
+      "pos": [
+        1.68,
+        0.05,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.11,
+        0.874
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_ring_0_pist2",
+      "type": "box",
+      "pos": [
+        1.68,
+        0.15,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.09,
+        0.883
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_ring_0_top",
+      "type": "box",
+      "pos": [
+        1.68,
+        0.27,
+        0.0
+      ],
+      "rot": [
+        0,
+        45.0,
+        0
+      ],
+      "size": [
+        0.865,
+        0.16,
+        0.865
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_ring_0_garnish_c",
+      "type": "sphere",
+      "pos": [
+        1.68,
+        0.38,
+        0.0
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_ring_0_nut_0",
+      "type": "sphere",
+      "pos": [
+        1.5,
+        0.39,
+        -0.14
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_0_nut_1",
+      "type": "sphere",
+      "pos": [
+        1.84,
+        0.39,
+        -0.12
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_0_nut_2",
+      "type": "sphere",
+      "pos": [
+        1.56,
+        0.39,
+        0.16
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_0_nut_3",
+      "type": "sphere",
+      "pos": [
+        1.86,
+        0.39,
+        0.15
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_1_bot",
+      "type": "box",
+      "pos": [
+        0.84,
+        -0.24,
+        1.455
+      ],
+      "rot": [
+        0,
+        -15.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.19,
+        0.874
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_ring_1_pist1",
+      "type": "box",
+      "pos": [
+        0.84,
+        -0.08,
+        1.455
+      ],
+      "rot": [
+        0,
+        -15.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.15,
+        0.883
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_ring_1_mid",
+      "type": "box",
+      "pos": [
+        0.84,
+        0.05,
+        1.455
+      ],
+      "rot": [
+        0,
+        -15.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.11,
+        0.874
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_ring_1_pist2",
+      "type": "box",
+      "pos": [
+        0.84,
+        0.15,
+        1.455
+      ],
+      "rot": [
+        0,
+        -15.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.09,
+        0.883
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_ring_1_top",
+      "type": "box",
+      "pos": [
+        0.84,
+        0.27,
+        1.455
+      ],
+      "rot": [
+        0,
+        -15.0,
+        0
+      ],
+      "size": [
+        0.865,
+        0.16,
+        0.865
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_ring_1_garnish_c",
+      "type": "sphere",
+      "pos": [
+        0.84,
+        0.38,
+        1.455
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_ring_1_nut_0",
+      "type": "sphere",
+      "pos": [
+        0.66,
+        0.39,
+        1.315
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_1_nut_1",
+      "type": "sphere",
+      "pos": [
+        1.0,
+        0.39,
+        1.335
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_1_nut_2",
+      "type": "sphere",
+      "pos": [
+        0.72,
+        0.39,
+        1.615
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_1_nut_3",
+      "type": "sphere",
+      "pos": [
+        1.02,
+        0.39,
+        1.605
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_2_bot",
+      "type": "box",
+      "pos": [
+        -0.84,
+        -0.24,
+        1.455
+      ],
+      "rot": [
+        0,
+        -75.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.19,
+        0.874
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_ring_2_pist1",
+      "type": "box",
+      "pos": [
+        -0.84,
+        -0.08,
+        1.455
+      ],
+      "rot": [
+        0,
+        -75.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.15,
+        0.883
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_ring_2_mid",
+      "type": "box",
+      "pos": [
+        -0.84,
+        0.05,
+        1.455
+      ],
+      "rot": [
+        0,
+        -75.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.11,
+        0.874
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_ring_2_pist2",
+      "type": "box",
+      "pos": [
+        -0.84,
+        0.15,
+        1.455
+      ],
+      "rot": [
+        0,
+        -75.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.09,
+        0.883
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_ring_2_top",
+      "type": "box",
+      "pos": [
+        -0.84,
+        0.27,
+        1.455
+      ],
+      "rot": [
+        0,
+        -75.0,
+        0
+      ],
+      "size": [
+        0.865,
+        0.16,
+        0.865
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_ring_2_garnish_c",
+      "type": "sphere",
+      "pos": [
+        -0.84,
+        0.38,
+        1.455
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_ring_2_nut_0",
+      "type": "sphere",
+      "pos": [
+        -1.02,
+        0.39,
+        1.315
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_2_nut_1",
+      "type": "sphere",
+      "pos": [
+        -0.68,
+        0.39,
+        1.335
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_2_nut_2",
+      "type": "sphere",
+      "pos": [
+        -0.96,
+        0.39,
+        1.615
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_2_nut_3",
+      "type": "sphere",
+      "pos": [
+        -0.66,
+        0.39,
+        1.605
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_3_bot",
+      "type": "box",
+      "pos": [
+        -1.68,
+        -0.24,
+        0.0
+      ],
+      "rot": [
+        0,
+        -135.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.19,
+        0.874
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_ring_3_pist1",
+      "type": "box",
+      "pos": [
+        -1.68,
+        -0.08,
+        0.0
+      ],
+      "rot": [
+        0,
+        -135.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.15,
+        0.883
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_ring_3_mid",
+      "type": "box",
+      "pos": [
+        -1.68,
+        0.05,
+        0.0
+      ],
+      "rot": [
+        0,
+        -135.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.11,
+        0.874
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_ring_3_pist2",
+      "type": "box",
+      "pos": [
+        -1.68,
+        0.15,
+        0.0
+      ],
+      "rot": [
+        0,
+        -135.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.09,
+        0.883
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_ring_3_top",
+      "type": "box",
+      "pos": [
+        -1.68,
+        0.27,
+        0.0
+      ],
+      "rot": [
+        0,
+        -135.0,
+        0
+      ],
+      "size": [
+        0.865,
+        0.16,
+        0.865
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_ring_3_garnish_c",
+      "type": "sphere",
+      "pos": [
+        -1.68,
+        0.38,
+        0.0
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_ring_3_nut_0",
+      "type": "sphere",
+      "pos": [
+        -1.86,
+        0.39,
+        -0.14
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_3_nut_1",
+      "type": "sphere",
+      "pos": [
+        -1.52,
+        0.39,
+        -0.12
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_3_nut_2",
+      "type": "sphere",
+      "pos": [
+        -1.8,
+        0.39,
+        0.16
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_3_nut_3",
+      "type": "sphere",
+      "pos": [
+        -1.5,
+        0.39,
+        0.15
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_4_bot",
+      "type": "box",
+      "pos": [
+        -0.84,
+        -0.24,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -195.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.19,
+        0.874
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_ring_4_pist1",
+      "type": "box",
+      "pos": [
+        -0.84,
+        -0.08,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -195.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.15,
+        0.883
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_ring_4_mid",
+      "type": "box",
+      "pos": [
+        -0.84,
+        0.05,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -195.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.11,
+        0.874
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_ring_4_pist2",
+      "type": "box",
+      "pos": [
+        -0.84,
+        0.15,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -195.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.09,
+        0.883
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_ring_4_top",
+      "type": "box",
+      "pos": [
+        -0.84,
+        0.27,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -195.0,
+        0
+      ],
+      "size": [
+        0.865,
+        0.16,
+        0.865
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_ring_4_garnish_c",
+      "type": "sphere",
+      "pos": [
+        -0.84,
+        0.38,
+        -1.455
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_ring_4_nut_0",
+      "type": "sphere",
+      "pos": [
+        -1.02,
+        0.39,
+        -1.595
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_4_nut_1",
+      "type": "sphere",
+      "pos": [
+        -0.68,
+        0.39,
+        -1.575
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_4_nut_2",
+      "type": "sphere",
+      "pos": [
+        -0.96,
+        0.39,
+        -1.295
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_4_nut_3",
+      "type": "sphere",
+      "pos": [
+        -0.66,
+        0.39,
+        -1.305
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_5_bot",
+      "type": "box",
+      "pos": [
+        0.84,
+        -0.24,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -255.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.19,
+        0.874
+      ],
+      "color": "#B45309",
+      "metallic": 0.22,
+      "roughness": 0.36
+    },
+    {
+      "id": "bk_ring_5_pist1",
+      "type": "box",
+      "pos": [
+        0.84,
+        -0.08,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -255.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.15,
+        0.883
+      ],
+      "color": "#16A34A",
+      "metallic": 0.08,
+      "roughness": 0.55,
+      "emissive": "#15803D",
+      "emissive_strength": 0.15
+    },
+    {
+      "id": "bk_ring_5_mid",
+      "type": "box",
+      "pos": [
+        0.84,
+        0.05,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -255.0,
+        0
+      ],
+      "size": [
+        0.874,
+        0.11,
+        0.874
+      ],
+      "color": "#D97706",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "bk_ring_5_pist2",
+      "type": "box",
+      "pos": [
+        0.84,
+        0.15,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -255.0,
+        0
+      ],
+      "size": [
+        0.883,
+        0.09,
+        0.883
+      ],
+      "color": "#22C55E",
+      "metallic": 0.06,
+      "roughness": 0.58,
+      "emissive": "#16A34A",
+      "emissive_strength": 0.12
+    },
+    {
+      "id": "bk_ring_5_top",
+      "type": "box",
+      "pos": [
+        0.84,
+        0.27,
+        -1.455
+      ],
+      "rot": [
+        0,
+        -255.0,
+        0
+      ],
+      "size": [
+        0.865,
+        0.16,
+        0.865
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.38,
+      "roughness": 0.16
+    },
+    {
+      "id": "bk_ring_5_garnish_c",
+      "type": "sphere",
+      "pos": [
+        0.84,
+        0.38,
+        -1.455
+      ],
+      "r": 0.22,
+      "scale3": [
+        1.35,
+        0.36,
+        1.35
+      ],
+      "segments": 16,
+      "color": "#4ADE80",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    {
+      "id": "bk_ring_5_nut_0",
+      "type": "sphere",
+      "pos": [
+        0.66,
+        0.39,
+        -1.595
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_5_nut_1",
+      "type": "sphere",
+      "pos": [
+        1.0,
+        0.39,
+        -1.575
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_5_nut_2",
+      "type": "sphere",
+      "pos": [
+        0.72,
+        0.39,
+        -1.295
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "bk_ring_5_nut_3",
+      "type": "sphere",
+      "pos": [
+        1.02,
+        0.39,
+        -1.305
+      ],
+      "r": 0.075,
+      "scale3": [
+        1.2,
+        0.55,
+        1.0
+      ],
+      "segments": 10,
+      "color": "#15803D",
+      "roughness": 0.65
+    },
+    {
+      "id": "spark_0",
+      "type": "sphere",
+      "pos": [
+        2.2,
+        -0.2,
+        0.0
+      ],
+      "r": 0.045,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            2.2,
+            -0.2,
+            0.0
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            2.2,
+            0.95,
+            0.0
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            2.2,
+            1.9,
+            0.0
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_1",
+      "type": "sphere",
+      "pos": [
+        -2.028,
+        0.15,
+        1.858
+      ],
+      "r": 0.06,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -2.028,
+            0.15,
+            1.858
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            -2.028,
+            1.3,
+            1.858
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -2.028,
+            2.25,
+            1.858
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_2",
+      "type": "sphere",
+      "pos": [
+        0.289,
+        0.5,
+        -3.287
+      ],
+      "r": 0.075,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.289,
+            0.5,
+            -3.287
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.289,
+            1.65,
+            -3.287
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.289,
+            2.6,
+            -3.287
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_3",
+      "type": "sphere",
+      "pos": [
+        2.342,
+        0.85,
+        3.056
+      ],
+      "r": 0.045,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            2.342,
+            0.85,
+            3.056
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            2.342,
+            2.0,
+            3.056
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            2.342,
+            2.95,
+            3.056
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_4",
+      "type": "sphere",
+      "pos": [
+        -2.166,
+        1.2,
+        -0.384
+      ],
+      "r": 0.06,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -2.166,
+            1.2,
+            -0.384
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            -2.166,
+            2.35,
+            -0.384
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -2.166,
+            3.3,
+            -0.384
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_5",
+      "type": "sphere",
+      "pos": [
+        2.321,
+        -0.2,
+        -1.476
+      ],
+      "r": 0.075,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            2.321,
+            -0.2,
+            -1.476
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            2.321,
+            0.95,
+            -1.476
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            2.321,
+            1.9,
+            -1.476
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_6",
+      "type": "sphere",
+      "pos": [
+        -0.857,
+        0.15,
+        3.187
+      ],
+      "r": 0.045,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -0.857,
+            0.15,
+            3.187
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            -0.857,
+            1.3,
+            3.187
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -0.857,
+            2.25,
+            3.187
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_7",
+      "type": "sphere",
+      "pos": [
+        -1.774,
+        0.5,
+        -3.417
+      ],
+      "r": 0.06,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -1.774,
+            0.5,
+            -3.417
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            -1.774,
+            1.65,
+            -3.417
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -1.774,
+            2.6,
+            -3.417
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_8",
+      "type": "sphere",
+      "pos": [
+        2.066,
+        0.85,
+        0.755
+      ],
+      "r": 0.075,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            2.066,
+            0.85,
+            0.755
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            2.066,
+            2.0,
+            0.755
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            2.066,
+            2.95,
+            0.755
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_9",
+      "type": "sphere",
+      "pos": [
+        -2.542,
+        1.2,
+        1.048
+      ],
+      "r": 0.045,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -2.542,
+            1.2,
+            1.048
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            -2.542,
+            2.35,
+            1.048
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -2.542,
+            3.3,
+            1.048
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_10",
+      "type": "sphere",
+      "pos": [
+        1.4,
+        -0.2,
+        -2.988
+      ],
+      "r": 0.06,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            1.4,
+            -0.2,
+            -2.988
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            1.4,
+            0.95,
+            -2.988
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            1.4,
+            1.9,
+            -2.988
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_11",
+      "type": "sphere",
+      "pos": [
+        1.151,
+        0.15,
+        3.674
+      ],
+      "r": 0.075,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            1.151,
+            0.15,
+            3.674
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            1.151,
+            1.3,
+            3.674
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            1.151,
+            2.25,
+            3.674
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_12",
+      "type": "sphere",
+      "pos": [
+        -1.903,
+        0.5,
+        -1.104
+      ],
+      "r": 0.045,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -1.903,
+            0.5,
+            -1.104
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            -1.903,
+            1.65,
+            -1.104
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -1.903,
+            2.6,
+            -1.104
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "spark_13",
+      "type": "sphere",
+      "pos": [
+        2.686,
+        0.85,
+        -0.589
+      ],
+      "r": 0.06,
+      "segments": 10,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.6,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            2.686,
+            0.85,
+            -0.589
+          ],
+          "opacity": 0.25
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            2.686,
+            2.0,
+            -0.589
+          ],
+          "opacity": 0.95,
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            2.686,
+            2.95,
+            -0.589
+          ],
+          "opacity": 0.15,
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "badge_bg",
+      "type": "rounded_rect",
+      "anchor": "top-center",
+      "x": 640,
+      "y": 46,
+      "w": 460,
+      "h": 42,
+      "radius": 21,
+      "color": "#052E16DD",
+      "stroke_width": 1.5,
+      "stroke_color": "#F59E0B",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "opacity": 0.0,
+          "y": 28
+        },
+        {
+          "t": 0.7,
+          "opacity": 1.0,
+          "y": 46,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "id": "badge_txt",
+      "type": "text",
+      "anchor": "top-center",
+      "x": 640,
+      "y": 56,
+      "text": "GAZİANTEP USULÜ  •  %100 ANTEP FISTIĞI",
+      "font_size": 17,
+      "color": "#FDE68A",
+      "align": "center",
+      "keyframes": [
+        {
+          "t": 0.15,
+          "opacity": 0.0
+        },
+        {
+          "t": 0.85,
+          "opacity": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "anchor": "bottom-center",
+      "x": 640,
+      "y": 635,
+      "text": "ALTIN BAKLAVA",
+      "font_size": 68,
+      "color": "#FEF3C7",
+      "align": "center",
+      "keyframes": [
+        {
+          "t": 0.25,
+          "opacity": 0.0,
+          "y": 665
+        },
+        {
+          "t": 0.95,
+          "opacity": 1.0,
+          "y": 635,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "id": "sub",
+      "type": "text",
+      "anchor": "bottom-center",
+      "x": 640,
+      "y": 672,
+      "text": "40 Kat İnce Yufka  •  Doğal Şerbet  •  Günlük Taze Üretim",
+      "font_size": 22,
+      "color": "#86EFAC",
+      "align": "center",
+      "keyframes": [
+        {
+          "t": 0.5,
+          "opacity": 0.0
+        },
+        {
+          "t": 1.15,
+          "opacity": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "id": "dx12_pill",
+      "type": "rounded_rect",
+      "anchor": "bottom-right",
+      "x": 1246,
+      "y": 690,
+      "w": 220,
+      "h": 34,
+      "radius": 17,
+      "color": "#0F172ACC",
+      "stroke_width": 1.2,
+      "stroke_color": "#22C55E",
+      "keyframes": [
+        {
+          "t": 0.8,
+          "opacity": 0.0
+        },
+        {
+          "t": 1.4,
+          "opacity": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "id": "dx12_txt",
+      "type": "text",
+      "anchor": "bottom-right",
+      "x": 1228,
+      "y": 683,
+      "text": "vcli  •  Direct3D 12",
+      "font_size": 15,
+      "color": "#4ADE80",
+      "align": "right",
+      "keyframes": [
+        {
+          "t": 0.8,
+          "opacity": 0.0
+        },
+        {
+          "t": 1.4,
+          "opacity": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ]
+}

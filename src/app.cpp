@@ -3,6 +3,7 @@
 #include "encoder.hpp"
 #include "gl_loader.hpp"
 #include "renderer.hpp"
+#include "renderer_dx.hpp"
 
 #include <GLFW/glfw3.h>
 
@@ -116,6 +117,18 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
             std::cerr << "[vcli warning] " << ws.str() << "\n";
         }
     }
+
+#if defined(_WIN32)
+    if (!cfg.preview && (bsel.active == RenderBackend::DX11 || bsel.active == RenderBackend::DX12)) {
+        BuildConfig adj = cfg;
+        adj.fps_override = fps;
+        BuildStats ds = (bsel.active == RenderBackend::DX12)
+                            ? run_render_dx12(project, adj)
+                            : run_render_dx11(project, adj);
+        ds.warnings.insert(ds.warnings.begin(), stats.warnings.begin(), stats.warnings.end());
+        return ds;
+    }
+#endif
 
     stats.width = out_w;
     stats.height = out_h;

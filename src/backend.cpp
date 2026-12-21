@@ -40,9 +40,9 @@ std::vector<BackendInfo> detect_backends() {
     bool has_vk   = can_load_lib("vulkan-1.dll");
     bool has_dx11 = can_load_lib("d3d11.dll");
     bool has_dx12 = can_load_lib("d3d12.dll");
-    list.push_back({"vulkan", "Vulkan",     has_vk,   false});
-    list.push_back({"dx11",   "Direct3D 11", has_dx11, false});
-    list.push_back({"dx12",   "Direct3D 12", has_dx12, false});
+    list.push_back({"vulkan", "Vulkan",      has_vk,   false});
+    list.push_back({"dx11",   "Direct3D 11", has_dx11, has_dx11});
+    list.push_back({"dx12",   "Direct3D 12", has_dx12, has_dx12});
 #elif defined(__APPLE__)
     bool has_vk = can_load_lib("libvulkan.1.dylib") || can_load_lib("/usr/local/lib/libMoltenVK.dylib");
     list.push_back({"vulkan", "Vulkan (MoltenVK)", has_vk, false});
@@ -95,19 +95,27 @@ BackendSelection resolve_backend(RenderBackend requested) {
     auto infos = detect_backends();
     std::string req_id = backend_to_string(requested);
     bool detected = false;
+    bool native = false;
     std::string disp = req_id;
     for (const auto& info : infos) {
         if (info.id == req_id) {
             detected = info.api_detected;
+            native = info.native_implemented;
             disp = info.name;
             break;
         }
     }
 
+    if (native) {
+        sel.active = requested;
+        sel.used_fallback = false;
+        return sel;
+    }
+
     sel.used_fallback = true;
     if (detected) {
         sel.note = disp + " runtime detected, native " + disp +
-                   " render pass is not yet implemented — using OpenGL 3.3 Core backend.";
+                   " SDK headers not linked in this build — using OpenGL 3.3 Core backend.";
     } else {
         sel.note = disp + " runtime not available on this system — using OpenGL 3.3 Core backend.";
     }

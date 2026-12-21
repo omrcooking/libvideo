@@ -32,6 +32,8 @@ add_executable(vcli
     src/font_atlas.cpp
     src/mesh3d.cpp
     src/renderer.cpp
+    src/renderer_dx11.cpp
+    src/renderer_dx12.cpp
     src/encoder.cpp
     src/app.cpp
     third_party/ufbx.c
@@ -45,7 +47,7 @@ target_include_directories(vcli PRIVATE
 target_link_libraries(vcli PRIVATE glfw OpenGL::GL)
 
 if(WIN32)
-    target_link_libraries(vcli PRIVATE gdi32 user32 shell32)
+    target_link_libraries(vcli PRIVATE gdi32 user32 shell32 d3d11 d3d12 dxgi d3dcompiler)
     if(MINGW)
         # Prefer static libgcc/libstdc++ so vcli.exe runs cleanly anywhere on Windows
         target_link_options(vcli PRIVATE -static-libgcc -static-libstdc++)
