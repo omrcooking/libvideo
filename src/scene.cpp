@@ -835,6 +835,13 @@ EvaluatedElement evaluate_element(const Element& elem, double time_sec) {
     out.color = elem.color;
     out.color2 = elem.color2;
 
+    out.pos = elem.pos;
+    out.rot = elem.rot;
+    out.scale3 = elem.scale3;
+    out.metallic = elem.metallic;
+    out.roughness = elem.roughness;
+    out.emissive_strength = elem.emissive_strength;
+
     if (elem.keyframes.empty()) return out;
 
     double t = elem.relative_keyframes ? (time_sec - elem.start) : time_sec;
