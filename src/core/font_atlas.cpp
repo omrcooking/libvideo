@@ -1,7 +1,7 @@
 #include "font_atlas.hpp"
 
 #define STB_TRUETYPE_IMPLEMENTATION
-#include "../third_party/stb_truetype.h"
+#include "stb_truetype.h"
 
 #include <algorithm>
 #include <cstring>

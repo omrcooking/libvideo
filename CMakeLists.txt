@@ -36,19 +36,29 @@ endif()
 find_package(Vulkan QUIET)
 
 add_executable(vcli
-    src/main.cpp
-    src/gl_loader.cpp
-    src/backend.cpp
-    src/scene.cpp
-    src/font_atlas.cpp
-    src/mesh3d.cpp
-    src/renderer.cpp
-    src/renderer_dx11.cpp
-    src/renderer_dx12.cpp
-    src/renderer_vk.cpp
-    src/encoder.cpp
-    src/app.cpp
+    src/cli/main.cpp
+    src/core/app.cpp
+    src/core/backend.cpp
+    src/core/encoder.cpp
+    src/core/font_atlas.cpp
+    src/core/mesh3d.cpp
+    src/core/scene.cpp
+    src/backends/opengl/gl_loader.cpp
+    src/backends/opengl/renderer.cpp
+    src/backends/dx/renderer_dx11.cpp
+    src/backends/dx/renderer_dx12.cpp
+    src/backends/vulkan/renderer_vk.cpp
     third_party/ufbx.c
+)
+
+target_include_directories(vcli PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/cli
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/backends/opengl
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/backends/dx
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/backends/vulkan
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/backends/metal
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party
 )
 
 if(Vulkan_FOUND)
@@ -58,25 +68,19 @@ if(Vulkan_FOUND)
     target_link_libraries(vcli PRIVATE Vulkan::Vulkan)
 endif()
 
-target_include_directories(vcli PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party
-)
-
 target_link_libraries(vcli PRIVATE glfw OpenGL::GL)
 
 if(WIN32)
     target_sources(vcli PRIVATE src/assets/vcli.rc)
     target_link_libraries(vcli PRIVATE gdi32 user32 shell32 d3d11 d3d12 dxgi d3dcompiler)
     if(MINGW)
-        # Prefer static libgcc/libstdc++ so vcli.exe runs cleanly anywhere on Windows
         target_link_options(vcli PRIVATE -static-libgcc -static-libstdc++)
     endif()
 elseif(APPLE)
     enable_language(OBJCXX)
-    target_sources(vcli PRIVATE src/renderer_metal.mm)
+    target_sources(vcli PRIVATE src/backends/metal/renderer_metal.mm)
     target_compile_definitions(vcli PRIVATE LV_ENABLE_METAL=1)
-    set_source_files_properties(src/renderer_metal.mm PROPERTIES COMPILE_FLAGS "-fobjc-arc")
+    set_source_files_properties(src/backends/metal/renderer_metal.mm PROPERTIES COMPILE_FLAGS "-fobjc-arc")
     target_link_libraries(vcli PRIVATE
         "-framework Cocoa"
         "-framework IOKit"
@@ -100,8 +104,8 @@ endif()
 
 install(TARGETS vcli RUNTIME DESTINATION bin)
 
-# Companion CLI tool: vcutter (splits videos into peak-motion middle frames + .zip bundle for AI/vcli)
-add_executable(vcutter src/vcutter_main.cpp)
+# Companion CLI tool: vcutter (peak-motion middle-frame splitter & ZIP packager)
+add_executable(vcutter src/vcutter/vcutter_main.cpp)
 target_include_directories(vcutter PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
 if(WIN32)
     target_sources(vcutter PRIVATE src/assets/vcutter.rc)

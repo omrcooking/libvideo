@@ -2,8 +2,8 @@
 #include "math3d.hpp"
 
 #define CGLTF_IMPLEMENTATION
-#include "../third_party/cgltf.h"
-#include "../third_party/ufbx.h"
+#include "cgltf.h"
+#include "ufbx.h"
 
 #include <algorithm>
 #include <cctype>

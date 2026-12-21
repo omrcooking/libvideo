@@ -8,7 +8,7 @@
 #include "mesh3d.hpp"
 #include "scene.hpp"
 
-#include "../third_party/stb_truetype.h"
+#include "stb_truetype.h"
 
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>

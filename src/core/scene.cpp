@@ -1,6 +1,6 @@
 #include "scene.hpp"
 
-#include "../third_party/json.hpp"
+#include "json.hpp"
 
 #include <algorithm>
 #include <cctype>

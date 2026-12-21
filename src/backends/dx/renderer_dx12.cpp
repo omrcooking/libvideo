@@ -17,8 +17,8 @@
 #include <dxgi1_4.h>
 #include <wrl/client.h>
 
-#include "../third_party/stb_image.h"
-#include "../third_party/stb_truetype.h"
+#include "stb_image.h"
+#include "stb_truetype.h"
 
 #include <algorithm>
 #include <chrono>

@@ -9,7 +9,7 @@
 #include "scene.hpp"
 #include "vk_shaders.hpp"
 
-#include "../third_party/stb_truetype.h"
+#include "stb_truetype.h"
 
 #include <vulkan/vulkan.h>
 
