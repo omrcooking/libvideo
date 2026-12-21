@@ -32,6 +32,14 @@ A single C++20 & GPU binary that turns declarative `.lv` files into **144p → 8
 
 ---
 
+## Our Goal
+
+**Make video drafting instant and effortless for AI agents.**
+
+When an AI needs to storyboard, preview, or iterate on a 2D/3D video, waiting minutes for a headless browser breaks the feedback loop. `vcli` gives AI agents a small, self-documenting `.lv` format and a native GPU compiler so they can **draft, validate, inspect, and re-render videos in a couple of seconds** — across OpenGL, Vulkan, Metal, Direct3D 11, and Direct3D 12.
+
+---
+
 ## ⚡ Why `vcli`?
 
 Most programmatic video tools spin up a headless Chromium browser, render HTML/CSS on the CPU, screenshot hundreds of PNGs to disk, and stitch them together. That takes minutes for a 5-second clip.
