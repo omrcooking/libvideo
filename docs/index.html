@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vcli — Fast 2D &amp; 3D Draft Video Compiler for AI Agents</title>
+  <meta name="description" content="Single C++20 CLI binary for AI agents to render 2D &amp; 3D video drafts on the GPU (OpenGL, Vulkan, Direct3D 11, Direct3D 12). 1080p60 in 2.5s." />
+  <link rel="icon" type="image/png" href="images/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1411;
+      --surface: #111D18;
+      --surface-2: #16261F;
+      --border: #1F332A;
+      --text: #F5EFE2;
+      --muted: #9AB0A5;
+      --coral: #DE4560;
+      --emerald: #0E7C5A;
+      --emerald-bright: #16A075;
+      --cream: #F5EFE2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 20, 17, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 18px; letter-spacing: -0.02em;
+    }
+    .brand img { width: 30px; height: 30px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px;
+      font-size: 14px; font-weight: 500;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--coral); color: #FFF9F5; }
+    .btn-primary:hover { background: #C93A53; }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--cream); }
+    .btn-secondary:hover { border-color: var(--emerald-bright); }
+    .btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .hero-logo {
+      width: 96px; height: 96px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--cream);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .eyebrow span { color: var(--coral); }
+    h1 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: clamp(38px, 6vw, 62px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center; margin-bottom: 28px;
+    }
+    .cmd-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-align: left;
+    }
+    .cmd-box code { font-size: 13.5px; color: var(--cream); overflow-x: auto; white-space: nowrap; }
+    .cmd-box .prompt { color: var(--emerald-bright); margin-right: 6px; user-select: none; }
+    .copy-btn {
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover { color: var(--cream); border-color: var(--emerald-bright); }
+
+    /* Hero preview */
+    .hero-preview {
+      margin-top: 44px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .hero-preview img { width: 100%; display: block; }
+    .hero-caption {
+      padding: 12px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Section */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-head { margin-bottom: 36px; }
+    .section-head h2 {
+      font-size: 32px; font-weight: 600; letter-spacing: -0.028em;
+      color: var(--cream); margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); max-width: 620px; }
+
+    /* Backends strip */
+    .grid-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card-tag {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(14, 124, 90, 0.22); color: #6EE7B7;
+      margin-bottom: 12px;
+    }
+    .card h3 { font-size: 17px; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Benchmarks */
+    .bench-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .bench-row { margin-bottom: 16px; }
+    .bench-row:last-child { margin-bottom: 0; }
+    .bench-meta {
+      display: flex; justify-content: space-between;
+      font-size: 13px; margin-bottom: 6px;
+    }
+    .bench-meta strong { color: var(--cream); font-weight: 500; }
+    .bench-meta span { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .bar-bg {
+      height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px; background: var(--emerald-bright);
+    }
+    .bar-fill.coral { background: var(--coral); }
+    .stat-big {
+      font-size: 42px; font-weight: 600; letter-spacing: -0.03em; color: var(--cream); line-height: 1.1;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
+
+    /* Gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .shot {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; cursor: zoom-in;
+      transition: border-color 0.15s ease;
+    }
+    .shot:hover { border-color: var(--coral); }
+    .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .shot-info {
+      padding: 12px 16px; font-size: 13.5px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .shot-info strong { color: var(--cream); font-weight: 500; }
+    .shot-info span { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+    /* Code section */
+    .code-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--cream);
+    }
+    .k { color: var(--coral); }
+    .s { color: #86EFAC; }
+    .n { color: #FDE68A; }
+    .step {
+      display: flex; gap: 14px; margin-bottom: 20px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; color: var(--coral);
+    }
+    .step h4 { font-size: 15px; font-weight: 600; color: var(--cream); margin-bottom: 3px; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .foot a:hover { color: var(--cream); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(5, 10, 8, 0.92);
+      align-items: center; justify-content: center; padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; border: 1px solid var(--border); }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .bench-wrap, .code-grid, .gallery { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">
+      <img src="images/logo-mark.png" alt="vcli" />
+      <span>vcli</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#backends">Backends</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#workflow">AI Workflow</a>
+      <a class="btn btn-secondary btn-sm" href="https://github.com/omrcooking/libvideo" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container hero">
+    <img class="hero-logo" src="images/logo-mark.png" alt="vcli viper logo" />
+    <div class="eyebrow">C++20 <span>•</span> GPU Draft Video Compiler</div>
+    <h1>Render 2D &amp; 3D video drafts<br/>straight from AI agents.</h1>
+    <p class="subtitle">
+      One native binary. Zero headless browser, zero Node.js, zero temp PNGs.
+      Write a clean <code>.lv</code> file and export 144p–8K video in seconds.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/omrcooking/libvideo" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn btn-secondary" href="#workflow">Read .lv Example</a>
+    </div>
+    <div class="cmd-box">
+      <code><span class="prompt">$</span>vcli build draft.lv -o out.mp4 --res 1080p --fps 60 --backend dx12</code>
+      <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+    </div>
+
+    <div class="hero-preview">
+      <img src="images/motorcycle-3d.png" alt="3D motorcycle sunset render created with vcli" />
+      <div class="hero-caption">
+        <span><code>examples/motorcycle.lv</code> — 278 connected 3D &amp; 2D elements</span>
+        <span>1280×720 @ 30fps · rendered in 1.85s on RTX 4060</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="backends">
+    <div class="container">
+      <div class="section-head">
+        <h2>Four native GPU backends</h2>
+        <p>Switch rendering APIs with a single <code>--backend</code> flag. Raw frames pipe directly from the GPU readback buffer into FFmpeg.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-tag">NATIVE READY</div>
+          <h3>OpenGL 3.3 Core</h3>
+          <p>Cross-platform baseline on Windows, Linux, and macOS with double-buffered async PBO readback.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">NATIVE READY</div>
+          <h3>Vulkan (SPIR-V)</h3>
+          <p>Pre-compiled GLSL 450 shaders and <code>HOST_CACHED</code> readback for 140+ fps 1080p60 rendering.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">NATIVE READY</div>
+          <h3>Direct3D 11</h3>
+          <p>HLSL 5.0 offscreen render target and depth pass on Windows with minimal overhead.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">NATIVE READY</div>
+          <h3>Direct3D 12</h3>
+          <p>Modern command-list pipeline, persistent CBV ring buffer, and 144 fps 1080p60 3D output.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks">
+    <div class="container">
+      <div class="section-head">
+        <h2>Measured render speed</h2>
+        <p>5-second renders on an NVIDIA GeForce RTX 4060 using <code>libx264 -preset ultrafast</code>. Every number is captured directly from <code>vcli</code>.</p>
+      </div>
+      <div class="bench-wrap">
+        <div class="card">
+          <div class="bench-row">
+            <div class="bench-meta"><strong>144p @ 24 fps</strong><span>0.10 s · 1,233.6 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 100%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-meta"><strong>480p @ 30 fps</strong><span>0.34 s · 442.4 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 36%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-meta"><strong>720p @ 120 fps</strong><span>1.82 s · 329.6 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 27%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-meta"><strong>1080p @ 60 fps (DX12 3D)</strong><span>2.50 s · 144.0 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill coral" style="width: 18%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-meta"><strong>1080p @ 60 fps (Vulkan 3D)</strong><span>2.56 s · 140.7 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill coral" style="width: 17%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-meta"><strong>2K @ 60 fps</strong><span>4.08 s · 73.5 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 10%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-meta"><strong>4K @ 30 fps</strong><span>4.50 s · 33.4 fps</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 6%"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="stat-big">2.50 s</div>
+          <div class="stat-label">1080p60 3D scene (360 frames) on Direct3D 12</div>
+          <div class="stat-big">144p–8K</div>
+          <div class="stat-label">Built-in presets plus custom <code>WxH</code> and safe 1–1000 FPS</div>
+          <div class="stat-big">0 PNGs</div>
+          <div class="stat-label">Raw RGBA frames stream straight into FFmpeg stdin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <div class="container">
+      <div class="section-head">
+        <h2>Rendered with vcli</h2>
+        <p>Click any frame to inspect full resolution. Mix crisp 2D SDF UI, UTF-8 text, images, and 3D models in the same <code>.lv</code> file.</p>
+      </div>
+      <div class="gallery">
+        <div class="shot" onclick="openBox('images/baklava-dx12.png')">
+          <img src="images/baklava-dx12.png" alt="Baklava 3D promo rendered on Direct3D 12" />
+          <div class="shot-info"><strong>Baklava 3D Promo (DX12)</strong><span>1080p60 · 2.50 s</span></div>
+        </div>
+        <div class="shot" onclick="openBox('images/models-obj-glb-fbx.png')">
+          <img src="images/models-obj-glb-fbx.png" alt="Native OBJ GLB FBX model import" />
+          <div class="shot-info"><strong>Native .OBJ / .GLB / .FBX Import</strong><span>cgltf + ufbx</span></div>
+        </div>
+        <div class="shot" onclick="openBox('images/demo-3d.png')">
+          <img src="images/demo-3d.png" alt="3D studio primitives and wireframe" />
+          <div class="shot-info"><strong>3D Studio Lighting &amp; Wireframe</strong><span>720p30 · 0.52 s</span></div>
+        </div>
+        <div class="shot" onclick="openBox('images/demo-2d.png')">
+          <img src="images/demo-2d.png" alt="2D SDF graphics and Unicode text" />
+          <div class="shot-info"><strong>2D SDF Cards &amp; Unicode Text</strong><span>720p30 · 0.54 s</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <h2>Designed for AI agents</h2>
+        <p>Readable JSON-with-comments format, built-in schema, and structured validation errors with fix suggestions.</p>
+      </div>
+      <div class="code-grid">
+<pre>{
+  <span class="k">"title"</span>: <span class="s">"Product Draft"</span>,
+  <span class="k">"width"</span>: <span class="n">1920</span>, <span class="k">"height"</span>: <span class="n">1080</span>, <span class="k">"fps"</span>: <span class="n">60</span>,
+  <span class="k">"duration"</span>: <span class="n">5.0</span>,
+  <span class="k">"camera"</span>: { <span class="k">"pos"</span>: [<span class="n">0</span>, <span class="n">1.8</span>, <span class="n">6</span>], <span class="k">"target"</span>: [<span class="n">0</span>, <span class="n">0.5</span>, <span class="n">0</span>] },
+  <span class="k">"elements"</span>: [
+    {
+      <span class="k">"type"</span>: <span class="s">"model"</span>,
+      <span class="k">"src"</span>: <span class="s">"models/product.glb"</span>,
+      <span class="k">"color"</span>: <span class="s">"#DE4560"</span>,
+      <span class="k">"keyframes"</span>: [
+        { <span class="k">"t"</span>: <span class="n">0.0</span>, <span class="k">"rot"</span>: [<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>] },
+        { <span class="k">"t"</span>: <span class="n">5.0</span>, <span class="k">"rot"</span>: [<span class="n">0</span>, <span class="n">360</span>, <span class="n">0</span>], <span class="k">"easing"</span>: <span class="s">"linear"</span> }
+      ]
+    },
+    {
+      <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"anchor"</span>: <span class="s">"bottom-center"</span>,
+      <span class="k">"x"</span>: <span class="n">960</span>, <span class="k">"y"</span>: <span class="n">980</span>, <span class="k">"font_size"</span>: <span class="n">52</span>,
+      <span class="k">"text"</span>: <span class="s">"Built with vcli"</span>, <span class="k">"color"</span>: <span class="s">"#F5EFE2"</span>
+    }
+  ]
+}</pre>
+        <div>
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Scaffold or author</h4>
+              <p>Run <code>vcli init draft.lv --preset 3d</code> or hand your AI <code>vcli docs</code> and <code>vcli schema</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Validate with JSON hints</h4>
+              <p><code>vcli validate draft.lv --json</code> catches bad types, missing assets, and gives exact fix hints.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Draft fast, export sharp</h4>
+              <p>Iterate at <code>--res 480p --fps 24</code> in 0.3s, then render the final master at <code>--res 4k --fps 60</code>.</p>
+            </div>
+          </div>
+          <div style="margin-top: 24px;">
+            <a class="btn btn-primary" href="https://github.com/omrcooking/libvideo/blob/main/docs/AI_GUIDE.md" target="_blank" rel="noopener">Open AI Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>vcli (libvideo) · MIT License · Created with AI</span>
+    <span>
+      <a href="https://github.com/omrcooking/libvideo" target="_blank" rel="noopener">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/omrcooking/libvideo/blob/main/docs/schema.json" target="_blank" rel="noopener">JSON Schema</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/omrcooking/libvideo/blob/main/docs/AI_GUIDE.md" target="_blank" rel="noopener">AI Guide</a>
+    </span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+  <img id="lb-img" src="" alt="Preview" />
+</div>
+
+<script>
+  function copyCmd(btn) {
+    navigator.clipboard.writeText('vcli build draft.lv -o out.mp4 --res 1080p --fps 60 --backend dx12');
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+  function openBox(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb').classList.add('open');
+  }
+</script>
+</body>
+</html>
