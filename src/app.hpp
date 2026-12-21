@@ -22,6 +22,8 @@ struct BuildConfig {
     std::string hwaccel = "auto";
     std::string preset = "ultrafast";
     int crf = 23;
+    bool raytrace = false;          // --rt / --raytrace analytical shadows & reflections
+    std::string upscale = "off";    // --upscale / --dlss: off|quality|balanced|performance|ultra_performance
     bool json_output = false;
 };
 
@@ -38,6 +40,10 @@ struct BuildStats {
     std::string backend_requested;
     std::string backend_active;
     bool backend_fallback = false;
+    bool raytrace = false;
+    std::string upscale_mode = "off";
+    int internal_width = 0;
+    int internal_height = 0;
     std::string gl_renderer;
     std::string error_message;
     std::vector<std::string> warnings;

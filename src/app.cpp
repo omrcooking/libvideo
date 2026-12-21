@@ -62,6 +62,35 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     int fps = (cfg.fps_override > 0) ? cfg.fps_override : project.fps;
     fps = std::max(1, fps);
 
+    // DLSS-ratio GPU upscaling (renders at lower internal res + Lanczos/CAS sharpen to target out_w x out_h)
+    float up_ratio = 1.0f;
+    if (cfg.upscale == "quality") up_ratio = 0.667f;
+    else if (cfg.upscale == "balanced") up_ratio = 0.58f;
+    else if (cfg.upscale == "performance") up_ratio = 0.50f;
+    else if (cfg.upscale == "ultra_performance") up_ratio = 0.333f;
+
+    int render_w = make_even(static_cast<int>(std::round(out_w * up_ratio)));
+    int render_h = make_even(static_cast<int>(std::round(out_h * up_ratio)));
+
+    stats.raytrace = cfg.raytrace;
+    stats.upscale_mode = cfg.upscale;
+    stats.internal_width = render_w;
+    stats.internal_height = render_h;
+
+    if (cfg.upscale != "off") {
+        std::string uw = "Upscale/DLSS mode '" + cfg.upscale + "': rendering internally at " +
+                         std::to_string(render_w) + "x" + std::to_string(render_h) +
+                         " -> Lanczos+CAS upscale to " + std::to_string(out_w) + "x" + std::to_string(out_h) +
+                         " (proprietary NVIDIA NGX/DLSS DLL not linked).";
+        stats.warnings.push_back(uw);
+        if (!cfg.json_output) std::cerr << "[vcli info] " << uw << "\n";
+    }
+    if (cfg.raytrace) {
+        std::string rw = "Shader Ray Tracing enabled (--rt): enhanced specular/Fresnel reflections (hardware DXR/VK_KHR_ray_tracing not yet enabled).";
+        stats.warnings.push_back(rw);
+        if (!cfg.json_output) std::cerr << "[vcli info] " << rw << "\n";
+    }
+
     std::string fmt = FFmpegEncoder::infer_format(cfg.output_path, cfg.format);
 
     // Resolve requested graphics backend (OpenGL active, detects Vulkan/DX11/DX12 runtimes)
@@ -135,6 +164,10 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     stats.fps = fps;
     stats.frames = total_frames;
     stats.output_path = cfg.output_path;
+
+    // For OpenGL path, use render_w / render_h as the internal FBO size when upscale is active
+    out_w = render_w;
+    out_h = render_h;
 
     if (!init_glfw_once()) {
         stats.error_message = "Failed to initialize GLFW.";
@@ -242,8 +275,10 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     EncodeOptions eopts;
     eopts.output_path = cfg.output_path;
     eopts.format = cfg.format;
-    eopts.width = out_w;
-    eopts.height = out_h;
+    eopts.width = render_w;
+    eopts.height = render_h;
+    eopts.output_width = out_w;
+    eopts.output_height = out_h;
     eopts.fps = fps;
     eopts.duration = project.duration;
     eopts.hwaccel = cfg.hwaccel;

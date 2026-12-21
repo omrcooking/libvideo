@@ -13,6 +13,8 @@ struct EncodeOptions {
     std::string format;        // "mp4", "webm", "mov", "gif" (auto-detected from extension if empty)
     int width = 1280;
     int height = 720;
+    int output_width = 0;   // If > 0 and != width, apply high-quality Lanczos + CAS-style upscale
+    int output_height = 0;
     int fps = 30;
     double duration = 5.0;
     std::string hwaccel = "auto"; // "auto", "none", "nvenc", "qsv", "amf", "videotoolbox"

@@ -41,6 +41,8 @@ void print_usage() {
         "  --res, --quality <preset> 8k, 4k, 2k, 1440p, 1080p, 720p, 480p, 240p, 144p, or WxH\n"
         "  --fps <N>                 Safe FPS: 1..1000 for video (GIF max 50; warns >60 / >240)\n"
         "  --backend <api>           auto, opengl, vulkan, dx11, dx12 (Vulkan/DX fallback to GL)\n"
+        "  --rt, --raytrace          Enable shader ray-tracing quality boost (soft shadows/reflections)\n"
+        "  --dlss, --upscale <mode>  off, quality (0.67x), balanced (0.58x), performance (0.5x), ultra (0.33x)\n"
         "  --scale <F>               Resolution multiplier (e.g. 0.5 for ultra-fast draft)\n"
         "  --preview                 Show live OpenGL window while rendering\n"
         "  --no-render               Skip video file export (preview only)\n"
@@ -362,6 +364,20 @@ int main(int argc, char** argv) {
                     return 1;
                 }
             }
+            else if (a == "--rt" || a == "--raytrace") {
+                cfg.raytrace = true;
+            }
+            else if ((a == "--dlss" || a == "--upscale") && i + 1 < argc) {
+                std::string m = argv[++i];
+                std::transform(m.begin(), m.end(), m.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+                if (m == "ultra") m = "ultra_performance";
+                if (m != "off" && m != "quality" && m != "balanced" && m != "performance" && m != "ultra_performance") {
+                    std::cerr << "[vcli] Unknown upscale/dlss mode '" << m
+                              << "'. Use: off, quality, balanced, performance, ultra_performance\n";
+                    return 1;
+                }
+                cfg.upscale = m;
+            }
             else if (a == "--scale" && i + 1 < argc) cfg.scale = std::stof(argv[++i]);
             else if (a == "--hwaccel" && i + 1 < argc) cfg.hwaccel = argv[++i];
             else if (a == "--preset" && i + 1 < argc) cfg.preset = argv[++i];
@@ -416,6 +432,10 @@ int main(int argc, char** argv) {
                 {"backend_requested", stats.backend_requested},
                 {"backend_active", stats.backend_active},
                 {"backend_fallback", stats.backend_fallback},
+                {"raytrace", stats.raytrace},
+                {"upscale_mode", stats.upscale_mode},
+                {"internal_width", stats.internal_width},
+                {"internal_height", stats.internal_height},
                 {"gl_renderer", stats.gl_renderer},
                 {"warnings", stats.warnings}
             };

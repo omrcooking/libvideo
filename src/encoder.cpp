@@ -214,6 +214,12 @@ bool FFmpegEncoder::open(const EncodeOptions& opts, const Project& project) {
     // Video codec selection per format
     if (fmt == "webm") {
         chosen_codec_ = "libvpx-vp9";
+        if (opts.output_width > 0 && opts.output_height > 0 &&
+            (opts.output_width != opts.width || opts.output_height != opts.height)) {
+            cmd << " -vf " << shell_quote(
+                "scale=" + std::to_string(opts.output_width) + ":" + std::to_string(opts.output_height) +
+                ":flags=lanczos,unsharp=5:5:0.45:5:5:0.0");
+        }
         cmd << " -c:v libvpx-vp9 -pix_fmt yuv420p"
             << " -crf " << opts.crf
             << " -b:v 0 -deadline realtime -cpu-used 8 -row-mt 1";
@@ -222,9 +228,21 @@ bool FFmpegEncoder::open(const EncodeOptions& opts, const Project& project) {
         }
     } else if (fmt == "gif") {
         chosen_codec_ = "gif";
-        cmd << " -vf " << shell_quote("split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=single[p];[s1][p]paletteuse=dither=bayer")
-            << " -loop 0";
+        std::string vf = "split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=single[p];[s1][p]paletteuse=dither=bayer";
+        if (opts.output_width > 0 && opts.output_height > 0 &&
+            (opts.output_width != opts.width || opts.output_height != opts.height)) {
+            vf = "scale=" + std::to_string(opts.output_width) + ":" + std::to_string(opts.output_height) +
+                 ":flags=lanczos,unsharp=5:5:0.45:5:5:0.0," + vf;
+        }
+        cmd << " -vf " << shell_quote(vf) << " -loop 0";
     } else {
+        // Optional GPU render-scale -> high-quality Lanczos + CAS-style sharpening upscale (DLSS-ratio mode)
+        if (opts.output_width > 0 && opts.output_height > 0 &&
+            (opts.output_width != opts.width || opts.output_height != opts.height)) {
+            cmd << " -vf " << shell_quote(
+                "scale=" + std::to_string(opts.output_width) + ":" + std::to_string(opts.output_height) +
+                ":flags=lanczos,unsharp=5:5:0.45:5:5:0.0");
+        }
         // mp4 / mov
         std::string enc = detect_best_h264_encoder(opts.hwaccel);
         chosen_codec_ = enc;
