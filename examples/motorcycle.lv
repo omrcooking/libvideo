@@ -7,7 +7,7 @@
   "background": "#0F172A",
   "background2": "#9A3412",
   "background_angle": 90,
-  "ambient": 0.28,
+  "ambient": 0.22,
   "camera": {
     "pos": [
       4.2,
@@ -80,44 +80,44 @@
   },
   "lights": [
     {
-      "type": "directional",
+      "type": "point",
       "pos": [
         0.0,
-        4.0,
-        -10.0
+        1.05,
+        -2.6
       ],
-      "color": "#FB923C",
-      "intensity": 1.65
-    },
-    {
-      "type": "directional",
-      "pos": [
-        5.0,
-        7.0,
-        6.0
-      ],
-      "color": "#FFF7ED",
-      "intensity": 1.25
+      "color": "#FEF08A",
+      "intensity": 4.8
     },
     {
       "type": "point",
       "pos": [
         0.0,
-        1.4,
-        -1.8
+        1.2,
+        2.2
       ],
-      "color": "#FEF08A",
-      "intensity": 2.3
+      "color": "#EF4444",
+      "intensity": 2.2
+    },
+    {
+      "type": "directional",
+      "pos": [
+        0.0,
+        3.8,
+        -10.0
+      ],
+      "color": "#FB923C",
+      "intensity": 1.85
     },
     {
       "type": "directional",
       "pos": [
         -6.0,
-        3.0,
-        2.0
+        3.5,
+        4.0
       ],
       "color": "#38BDF8",
-      "intensity": 0.8
+      "intensity": 0.95
     }
   ],
   "elements": [
@@ -146,8 +146,8 @@
       "w": 7.8,
       "d": 150,
       "color": "#18181B",
-      "metallic": 0.22,
-      "roughness": 0.45
+      "metallic": 0.42,
+      "roughness": 0.28
     },
     {
       "id": "edge_l",
@@ -7670,6 +7670,1536 @@
           "t": 0.95,
           "opacity": 1.0,
           "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "id": "hl_halo_inner",
+      "type": "sphere",
+      "pos": [
+        0,
+        1.16,
+        -1.037
+      ],
+      "r": 0.28,
+      "segments": 20,
+      "color": "#FEF9C3",
+      "emissive": "#FEF08A",
+      "emissive_strength": 2.0,
+      "opacity": 0.28
+    },
+    {
+      "id": "hl_halo_outer",
+      "type": "sphere",
+      "pos": [
+        0,
+        1.16,
+        -1.097
+      ],
+      "r": 0.56,
+      "segments": 20,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.3,
+      "opacity": 0.11
+    },
+    {
+      "id": "hl_beam_inner",
+      "type": "cone",
+      "pos": [
+        0,
+        0.72,
+        -3.55
+      ],
+      "rot": [
+        78,
+        0,
+        0
+      ],
+      "r": 1.05,
+      "h": 5.2,
+      "segments": 28,
+      "color": "#FEF08A",
+      "emissive": "#FDE047",
+      "emissive_strength": 1.35,
+      "opacity": 0.11
+    },
+    {
+      "id": "hl_beam_outer",
+      "type": "cone",
+      "pos": [
+        0,
+        0.65,
+        -4.45
+      ],
+      "rot": [
+        80,
+        0,
+        0
+      ],
+      "r": 1.75,
+      "h": 7.2,
+      "segments": 28,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.0,
+      "opacity": 0.06
+    },
+    {
+      "id": "hl_pool_near",
+      "type": "cylinder",
+      "pos": [
+        0,
+        0.008,
+        -3.4
+      ],
+      "r": 1.35,
+      "h": 0.006,
+      "scale3": [
+        1.0,
+        1.0,
+        1.9
+      ],
+      "segments": 28,
+      "color": "#FEF08A",
+      "emissive": "#FDE047",
+      "emissive_strength": 1.2,
+      "opacity": 0.24
+    },
+    {
+      "id": "hl_pool_far",
+      "type": "cylinder",
+      "pos": [
+        0,
+        0.006,
+        -5.8
+      ],
+      "r": 2.15,
+      "h": 0.005,
+      "scale3": [
+        1.0,
+        1.0,
+        2.2
+      ],
+      "segments": 28,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.9,
+      "opacity": 0.13
+    },
+    {
+      "id": "tl_halo",
+      "type": "sphere",
+      "pos": [
+        0,
+        1.218,
+        1.269
+      ],
+      "r": 0.34,
+      "segments": 16,
+      "color": "#FCA5A5",
+      "emissive": "#EF4444",
+      "emissive_strength": 1.8,
+      "opacity": 0.2
+    },
+    {
+      "id": "tl_pool",
+      "type": "cylinder",
+      "pos": [
+        0,
+        0.009,
+        2.45
+      ],
+      "r": 1.15,
+      "h": 0.005,
+      "scale3": [
+        1.0,
+        1.0,
+        1.6
+      ],
+      "segments": 24,
+      "color": "#F87171",
+      "emissive": "#DC2626",
+      "emissive_strength": 1.3,
+      "opacity": 0.2
+    },
+    {
+      "id": "lh_l_0",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        -56.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            -56.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            6.399999999999999
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_0",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        -56.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            -56.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            6.399999999999999
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_0",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        -56.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            -56.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            6.399999999999999
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_0",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        -56.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            -56.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            6.399999999999999
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_1",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        -44.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            -44.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            18.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_1",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        -44.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            -44.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            18.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_1",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        -44.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            -44.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            18.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_1",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        -44.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            -44.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            18.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_2",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        -32.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            -32.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            30.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_2",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        -32.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            -32.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            30.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_2",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        -32.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            -32.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            30.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_2",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        -32.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            -32.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            30.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_3",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        -20.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            -20.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            42.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_3",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        -20.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            -20.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            42.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_3",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        -20.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            -20.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            42.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_3",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        -20.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            -20.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            42.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_4",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        -8.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            -8.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            54.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_4",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        -8.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            -8.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            54.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_4",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        -8.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            -8.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            54.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_4",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        -8.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            -8.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            54.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_5",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        4.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            4.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            66.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_5",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        4.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            4.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            66.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_5",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        4.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            4.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            66.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_5",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        4.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            4.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            66.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_6",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        16.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            16.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            78.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_6",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        16.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            16.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            78.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_6",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        16.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            16.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            78.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_6",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        16.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            16.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            78.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_7",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        28.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            28.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            90.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_7",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        28.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            28.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            90.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_7",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        28.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            28.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            90.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_7",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        28.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            28.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            90.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_8",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        40.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            40.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            102.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_8",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        40.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            40.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            102.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_8",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        40.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            40.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            102.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_8",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        40.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            40.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            102.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_l_9",
+      "type": "sphere",
+      "pos": [
+        -3.3999999999999995,
+        5.2,
+        52.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            52.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            5.2,
+            114.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_l_9",
+      "type": "cylinder",
+      "pos": [
+        -3.3999999999999995,
+        0.007,
+        52.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            52.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            -3.3999999999999995,
+            0.007,
+            114.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lh_r_9",
+      "type": "sphere",
+      "pos": [
+        3.3999999999999995,
+        5.2,
+        52.0
+      ],
+      "r": 0.82,
+      "segments": 14,
+      "color": "#FDE68A",
+      "emissive": "#F59E0B",
+      "emissive_strength": 1.4,
+      "opacity": 0.13,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            52.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            5.2,
+            114.4
+          ],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "lp_r_9",
+      "type": "cylinder",
+      "pos": [
+        3.3999999999999995,
+        0.007,
+        52.0
+      ],
+      "r": 2.6,
+      "h": 0.004,
+      "segments": 24,
+      "color": "#FCD34D",
+      "emissive": "#F59E0B",
+      "emissive_strength": 0.95,
+      "opacity": 0.11,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            52.0
+          ]
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            3.3999999999999995,
+            0.007,
+            114.4
+          ],
+          "easing": "linear"
         }
       ]
     }

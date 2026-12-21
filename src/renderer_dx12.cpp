@@ -428,7 +428,7 @@ BuildStats run_render_dx12(const Project& project, const BuildConfig& cfg) {
     };
 
     auto make_pso = [&](ID3DBlob* vs, ID3DBlob* ps, const D3D12_INPUT_ELEMENT_DESC* il, UINT il_count,
-                        bool depth_on, bool wire) -> ComPtr<ID3D12PipelineState> {
+                        bool depth_on, bool wire, bool depth_write = true, bool additive = false) -> ComPtr<ID3D12PipelineState> {
         D3D12_GRAPHICS_PIPELINE_STATE_DESC p = {};
         p.pRootSignature = root_sig.Get();
         p.VS = {vs->GetBufferPointer(), vs->GetBufferSize()};
@@ -441,18 +441,18 @@ BuildStats run_render_dx12(const Project& project, const BuildConfig& cfg) {
         p.SampleDesc.Count = 1;
         p.SampleMask = UINT_MAX;
         p.RasterizerState.FillMode = wire ? D3D12_FILL_MODE_WIREFRAME : D3D12_FILL_MODE_SOLID;
-        p.RasterizerState.CullMode = D3D12_CULL_MODE_NONE;
+        p.RasterizerState.CullMode = additive ? D3D12_CULL_MODE_BACK : D3D12_CULL_MODE_NONE;
         p.RasterizerState.DepthClipEnable = TRUE;
         p.DepthStencilState.DepthEnable = depth_on ? TRUE : FALSE;
-        p.DepthStencilState.DepthWriteMask = depth_on ? D3D12_DEPTH_WRITE_MASK_ALL : D3D12_DEPTH_WRITE_MASK_ZERO;
+        p.DepthStencilState.DepthWriteMask = (depth_on && depth_write) ? D3D12_DEPTH_WRITE_MASK_ALL : D3D12_DEPTH_WRITE_MASK_ZERO;
         p.DepthStencilState.DepthFunc = D3D12_COMPARISON_FUNC_LESS;
         auto& rt = p.BlendState.RenderTarget[0];
         rt.BlendEnable = TRUE;
         rt.SrcBlend = D3D12_BLEND_SRC_ALPHA;
-        rt.DestBlend = D3D12_BLEND_INV_SRC_ALPHA;
+        rt.DestBlend = additive ? D3D12_BLEND_ONE : D3D12_BLEND_INV_SRC_ALPHA;
         rt.BlendOp = D3D12_BLEND_OP_ADD;
         rt.SrcBlendAlpha = D3D12_BLEND_ONE;
-        rt.DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
+        rt.DestBlendAlpha = additive ? D3D12_BLEND_ONE : D3D12_BLEND_INV_SRC_ALPHA;
         rt.BlendOpAlpha = D3D12_BLEND_OP_ADD;
         rt.RenderTargetWriteMask = D3D12_COLOR_WRITE_ENABLE_ALL;
         ComPtr<ID3D12PipelineState> pso;
@@ -463,8 +463,9 @@ BuildStats run_render_dx12(const Project& project, const BuildConfig& cfg) {
     auto pso_shape     = make_pso(qvs_b.Get(), sps_b.Get(), q_il, 2, false, false);
     auto pso_image     = make_pso(qvs_b.Get(), ips_b.Get(), q_il, 2, false, false);
     auto pso_text      = make_pso(tvs_b.Get(), tps_b.Get(), q_il, 2, false, false);
-    auto pso_3d_solid  = make_pso(mvs_b.Get(), mps_b.Get(), m_il, 3, true,  false);
-    auto pso_3d_wire   = make_pso(mvs_b.Get(), mps_b.Get(), m_il, 3, true,  true);
+    auto pso_3d_solid  = make_pso(mvs_b.Get(), mps_b.Get(), m_il, 3, true,  false, true,  false);
+    auto pso_3d_wire   = make_pso(mvs_b.Get(), mps_b.Get(), m_il, 3, true,  true,  true,  false);
+    auto pso_3d_glow   = make_pso(mvs_b.Get(), mps_b.Get(), m_il, 3, true,  false, false, true);
 
     // 7. Static quad VB + persistent constant buffer ring (4 MB per frame, plenty for 1000+ draw calls!)
     const float qv[] = {
@@ -718,35 +719,41 @@ BuildStats run_render_dx12(const Project& project, const BuildConfig& cfg) {
         float aspect = (float)out_w / std::max(1.0f, (float)out_h);
         m3d::Mat4 vp3d = m3d::Mat4::multiply(perspective_12(cam.fov, aspect, cam.near_plane, cam.far_plane),
                                              m3d::Mat4::look_at(cam.pos, cam.target, cam.up));
-        for (const auto& elem : rp.elements) {
-            if (!is_3d_type(elem.type) || time_sec < elem.start || time_sec > elem.end) continue;
-            EvaluatedElement ev = evaluate_element(elem, time_sec);
-            if (ev.opacity <= 0.001f) continue;
-            Mesh12* m = get_mesh(elem);
-            if (!m || m->index_count == 0) continue;
+        // Pass 1a: Opaque 3D meshes (depth write ON)
+        // Pass 1b: Translucent / additive 3D glow halos & light cones (depth write OFF, back-face culled)
+        for (int pass = 0; pass < 2; ++pass) {
+            for (const auto& elem : rp.elements) {
+                if (!is_3d_type(elem.type) || time_sec < elem.start || time_sec > elem.end) continue;
+                EvaluatedElement ev = evaluate_element(elem, time_sec);
+                if (ev.opacity <= 0.001f) continue;
+                bool is_glow = (ev.opacity < 0.85f && !elem.wireframe);
+                if ((pass == 0 && is_glow) || (pass == 1 && !is_glow)) continue;
+                Mesh12* m = get_mesh(elem);
+                if (!m || m->index_count == 0) continue;
 
-            m3d::Mat4 model = m3d::Mat4::trs(ev.pos, ev.rot, ev.scale3);
-            hlsl::MeshCB cb = {};
-            std::memcpy(cb.model, model.m, sizeof(model.m));
-            std::memcpy(cb.view_proj, vp3d.m, sizeof(vp3d.m));
-            cb.cam_pos_ambient[0]=cam.pos.x; cb.cam_pos_ambient[1]=cam.pos.y; cb.cam_pos_ambient[2]=cam.pos.z; cb.cam_pos_ambient[3]=rp.ambient;
-            cb.albedo[0]=ev.color.r; cb.albedo[1]=ev.color.g; cb.albedo[2]=ev.color.b; cb.albedo[3]=ev.color.a;
-            int lc = std::min(4, (int)rp.lights.size());
-            cb.mat_params[0]=ev.metallic; cb.mat_params[1]=ev.roughness; cb.mat_params[2]=ev.opacity; cb.mat_params[3]=(float)lc;
-            Color em = elem.emissive.value_or(Color{0,0,0,1});
-            float es = elem.emissive.has_value() ? ev.emissive_strength : 0.0f;
-            cb.emissive[0]=em.r*es; cb.emissive[1]=em.g*es; cb.emissive[2]=em.b*es;
-            for (int li = 0; li < lc; ++li) {
-                const auto& l = rp.lights[li];
-                cb.light_pos[li][0]=l.pos.x; cb.light_pos[li][1]=l.pos.y; cb.light_pos[li][2]=l.pos.z; cb.light_pos[li][3]=l.is_point ? 1.0f : 0.0f;
-                cb.light_color[li][0]=l.color.r*l.intensity; cb.light_color[li][1]=l.color.g*l.intensity; cb.light_color[li][2]=l.color.b*l.intensity;
+                m3d::Mat4 model = m3d::Mat4::trs(ev.pos, ev.rot, ev.scale3);
+                hlsl::MeshCB cb = {};
+                std::memcpy(cb.model, model.m, sizeof(model.m));
+                std::memcpy(cb.view_proj, vp3d.m, sizeof(vp3d.m));
+                cb.cam_pos_ambient[0]=cam.pos.x; cb.cam_pos_ambient[1]=cam.pos.y; cb.cam_pos_ambient[2]=cam.pos.z; cb.cam_pos_ambient[3]=rp.ambient;
+                cb.albedo[0]=ev.color.r; cb.albedo[1]=ev.color.g; cb.albedo[2]=ev.color.b; cb.albedo[3]=ev.color.a;
+                int lc = std::min(4, (int)rp.lights.size());
+                cb.mat_params[0]=ev.metallic; cb.mat_params[1]=ev.roughness; cb.mat_params[2]=ev.opacity; cb.mat_params[3]=(float)lc;
+                Color em = elem.emissive.value_or(Color{0,0,0,1});
+                float es = elem.emissive.has_value() ? ev.emissive_strength : 0.0f;
+                cb.emissive[0]=em.r*es; cb.emissive[1]=em.g*es; cb.emissive[2]=em.b*es;
+                for (int li = 0; li < lc; ++li) {
+                    const auto& l = rp.lights[li];
+                    cb.light_pos[li][0]=l.pos.x; cb.light_pos[li][1]=l.pos.y; cb.light_pos[li][2]=l.pos.z; cb.light_pos[li][3]=l.is_point ? 1.0f : 0.0f;
+                    cb.light_color[li][0]=l.color.r*l.intensity; cb.light_color[li][1]=l.color.g*l.intensity; cb.light_color[li][2]=l.color.b*l.intensity;
+                }
+                cl->SetPipelineState(elem.wireframe ? pso_3d_wire.Get() : (is_glow ? pso_3d_glow.Get() : pso_3d_solid.Get()));
+                cl->SetGraphicsRootConstantBufferView(0, alloc_cb(&cb, sizeof(cb)));
+                cl->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+                cl->IASetVertexBuffers(0, 1, &m->vbv);
+                cl->IASetIndexBuffer(&m->ibv);
+                cl->DrawIndexedInstanced(m->index_count, 1, 0, 0, 0);
             }
-            cl->SetPipelineState(elem.wireframe ? pso_3d_wire.Get() : pso_3d_solid.Get());
-            cl->SetGraphicsRootConstantBufferView(0, alloc_cb(&cb, sizeof(cb)));
-            cl->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-            cl->IASetVertexBuffers(0, 1, &m->vbv);
-            cl->IASetIndexBuffer(&m->ibv);
-            cl->DrawIndexedInstanced(m->index_count, 1, 0, 0, 0);
         }
 
         // Pass 2: 2D overlays

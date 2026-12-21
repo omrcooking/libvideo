@@ -299,22 +299,31 @@ float4 main(PSIn i) : SV_TARGET {
             float3 toL = uLightPos[li].xyz - i.worldPos;
             float dist = length(toL);
             L = toL / max(dist, 1e-4);
-            atten = 1.0 / (1.0 + 0.045 * dist + 0.0075 * dist * dist);
+            // Smooth long-range falloff so headlights & street lamps spread broadly across the road
+            atten = 1.0 / (1.0 + 0.022 * dist + 0.0022 * dist * dist);
         } else {
             L = normalize(uLightPos[li].xyz);
         }
         float NdotL = max(dot(N, L), 0.0);
+        float wrapDiff = (dot(N, L) + 0.35) / 1.35;
+        wrapDiff = max(wrapDiff, 0.0);
+        float diff = lerp(NdotL, wrapDiff, 0.35);
         float3 H = normalize(L + V);
-        float spec = pow(max(dot(N, H), 0.0), shininess) * lerp(0.35, 1.4, metallic + (1.0 - roughness) * 0.5);
-        color += (diffScale * NdotL + specTint * spec) * uLightColor[li].rgb * atten;
+        float spec = pow(max(dot(N, H), 0.0), shininess) * lerp(0.55, 1.85, metallic + (1.0 - roughness) * 0.55);
+        color += (diffScale * diff + specTint * spec) * uLightColor[li].rgb * atten;
     }
 
-    float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-    color += lerp(float3(0.18, 0.28, 0.45), base, 0.4) * fres * 0.55;
+    float fres = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+    color += lerp(float3(0.22, 0.30, 0.48), base, 0.42) * fres * 0.62;
     color += uEmissive.rgb;
 
-    color = color / (color + float3(0.85, 0.85, 0.85)) * 1.15;
-    float a = uAlbedo.a * opacity;
+    color = color / (color + float3(0.78, 0.78, 0.78)) * 1.18;
+    float edgeFade = 1.0;
+    if (opacity < 0.85) {
+        // Soft radial volumetric falloff for transparent glow halos / light cones (zero hard edges!)
+        edgeFade = pow(saturate(abs(dot(N, V))), 2.2);
+    }
+    float a = uAlbedo.a * opacity * edgeFade;
     if (a <= 0.002) discard;
     return float4(clamp(color, 0.0, 1.0), a);
 }

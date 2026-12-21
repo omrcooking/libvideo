@@ -297,26 +297,32 @@ void main() {
             vec3 toL = uLightPos[i] - vWorldPos;
             float dist = length(toL);
             L = toL / max(dist, 1e-4);
-            atten = 1.0 / (1.0 + 0.045 * dist + 0.0075 * dist * dist);
+            atten = 1.0 / (1.0 + 0.022 * dist + 0.0022 * dist * dist);
         } else {
             L = normalize(uLightPos[i]);
         }
         float NdotL = max(dot(N, L), 0.0);
+        float wrapDiff = max((dot(N, L) + 0.35) / 1.35, 0.0);
+        float diff = mix(NdotL, wrapDiff, 0.35);
         vec3 H = normalize(L + V);
-        float spec = pow(max(dot(N, H), 0.0), shininess) * mix(0.35, 1.4, uMetallic + (1.0 - uRoughness) * 0.5);
-        color += (diffScale * NdotL + specTint * spec) * uLightColor[i] * atten;
+        float spec = pow(max(dot(N, H), 0.0), shininess) * mix(0.55, 1.85, uMetallic + (1.0 - uRoughness) * 0.55);
+        color += (diffScale * diff + specTint * spec) * uLightColor[i] * atten;
     }
 
     // Subtle Fresnel rim light for crisp 3D silhouettes
-    float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-    color += mix(vec3(0.18, 0.28, 0.45), base, 0.4) * fres * 0.55;
+    float fres = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+    color += mix(vec3(0.22, 0.30, 0.48), base, 0.42) * fres * 0.62;
 
     color += uEmissive;
 
     // Soft ACES-ish tone curve
-    color = color / (color + vec3(0.85)) * 1.15;
+    color = color / (color + vec3(0.78)) * 1.18;
 
-    float a = uAlbedo.a * uOpacity;
+    float edgeFade = 1.0;
+    if (uOpacity < 0.85) {
+        edgeFade = pow(clamp(abs(dot(N, V)), 0.0, 1.0), 2.2);
+    }
+    float a = uAlbedo.a * uOpacity * edgeFade;
     if (a <= 0.002) discard;
     FragColor = vec4(clamp(color, 0.0, 1.0), a);
 }
