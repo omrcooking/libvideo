@@ -24,6 +24,17 @@ FetchContent_MakeAvailable(glfw)
 
 find_package(OpenGL REQUIRED)
 
+# Optional Vulkan SDK auto-detection (Windows C:/VulkanSDK/* fallback when VULKAN_SDK env is unset)
+if(NOT DEFINED ENV{VULKAN_SDK} AND WIN32 AND EXISTS "C:/VulkanSDK")
+    file(GLOB _lv_vk_dirs "C:/VulkanSDK/*")
+    list(SORT _lv_vk_dirs ORDER DESCENDING)
+    if(_lv_vk_dirs)
+        list(GET _lv_vk_dirs 0 _lv_vk_sdk)
+        set(ENV{VULKAN_SDK} "${_lv_vk_sdk}")
+    endif()
+endif()
+find_package(Vulkan QUIET)
+
 add_executable(vcli
     src/main.cpp
     src/gl_loader.cpp
@@ -34,10 +45,18 @@ add_executable(vcli
     src/renderer.cpp
     src/renderer_dx11.cpp
     src/renderer_dx12.cpp
+    src/renderer_vk.cpp
     src/encoder.cpp
     src/app.cpp
     third_party/ufbx.c
 )
+
+if(Vulkan_FOUND)
+    message(STATUS "Vulkan SDK found: ${Vulkan_INCLUDE_DIRS} — enabling native Vulkan backend")
+    target_compile_definitions(vcli PRIVATE LV_ENABLE_VULKAN=1)
+    target_include_directories(vcli PRIVATE ${Vulkan_INCLUDE_DIRS})
+    target_link_libraries(vcli PRIVATE Vulkan::Vulkan)
+endif()
 
 target_include_directories(vcli PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src

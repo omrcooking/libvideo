@@ -4,6 +4,7 @@
 #include "gl_loader.hpp"
 #include "renderer.hpp"
 #include "renderer_dx.hpp"
+#include "renderer_vk.hpp"
 
 #include <GLFW/glfw3.h>
 
@@ -158,6 +159,16 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
             std::cerr << "[vcli warning] " << ws.str() << "\n";
         }
     }
+
+#if defined(LV_ENABLE_VULKAN)
+    if (!cfg.preview && bsel.active == RenderBackend::Vulkan) {
+        BuildConfig adj = cfg;
+        adj.fps_override = fps;
+        BuildStats vs = run_render_vulkan(project, adj);
+        vs.warnings.insert(vs.warnings.begin(), stats.warnings.begin(), stats.warnings.end());
+        return vs;
+    }
+#endif
 
 #if defined(_WIN32)
     if (!cfg.preview && (bsel.active == RenderBackend::DX11 || bsel.active == RenderBackend::DX12)) {

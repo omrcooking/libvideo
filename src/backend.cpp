@@ -43,17 +43,29 @@ std::vector<BackendInfo> detect_backends() {
     bool has_vk   = can_load_lib("vulkan-1.dll");
     bool has_dx11 = can_load_lib("d3d11.dll");
     bool has_dx12 = can_load_lib("d3d12.dll");
+#if defined(LV_ENABLE_VULKAN)
+    list.push_back({"vulkan", "Vulkan",      has_vk,   has_vk});
+#else
     list.push_back({"vulkan", "Vulkan",      has_vk,   false});
+#endif
     list.push_back({"dx11",   "Direct3D 11", has_dx11, has_dx11});
     list.push_back({"dx12",   "Direct3D 12", has_dx12, has_dx12});
 #elif defined(__APPLE__)
     bool has_vk = can_load_lib("libvulkan.1.dylib") || can_load_lib("/usr/local/lib/libMoltenVK.dylib");
+#if defined(LV_ENABLE_VULKAN)
+    list.push_back({"vulkan", "Vulkan (MoltenVK)", has_vk, has_vk});
+#else
     list.push_back({"vulkan", "Vulkan (MoltenVK)", has_vk, false});
+#endif
     list.push_back({"dx11",   "Direct3D 11",       false,  false});
     list.push_back({"dx12",   "Direct3D 12",       false,  false});
 #else
     bool has_vk = can_load_lib("libvulkan.so.1") || can_load_lib("libvulkan.so");
+#if defined(LV_ENABLE_VULKAN)
+    list.push_back({"vulkan", "Vulkan",      has_vk, has_vk});
+#else
     list.push_back({"vulkan", "Vulkan",      has_vk, false});
+#endif
     list.push_back({"dx11",   "Direct3D 11", false,  false});
     list.push_back({"dx12",   "Direct3D 12", false,  false});
 #endif
