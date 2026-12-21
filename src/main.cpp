@@ -5,6 +5,8 @@
 
 #include "../third_party/json.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -34,7 +36,8 @@ void print_usage() {
         "Build options:\n"
         "  -o, --output <path>       Output video path (default: <name>.mp4)\n"
         "  --format <fmt>            Output format: mp4, webm, mov, gif\n"
-        "  --fps <N>                 Override FPS from .lv file\n"
+        "  --res, --quality <preset> 8k, 4k, 2k, 1440p, 1080p, 720p, 480p, 240p, 144p, or WxH\n"
+        "  --fps <N>                 Any FPS from 1 to unlimited (24, 30, 60, 90, 120, 240, ...)\n"
         "  --scale <F>               Resolution multiplier (e.g. 0.5 for ultra-fast draft)\n"
         "  --preview                 Show live OpenGL window while rendering\n"
         "  --no-render               Skip video file export (preview only)\n"
@@ -42,6 +45,35 @@ void print_usage() {
         "  --preset <p>              x264 preset (default: ultrafast)\n"
         "  --crf <N>                 Quality factor (lower = better, default: 23)\n"
         "  --json                    Machine-readable JSON output\n";
+}
+
+bool parse_resolution_preset(const std::string& raw, int& out_w, int& out_h) {
+    std::string k = raw;
+    std::transform(k.begin(), k.end(), k.begin(), [](unsigned char c) {
+        return static_cast<char>(std::tolower(c));
+    });
+    if (k == "8k" || k == "4320p")  { out_w = 7680; out_h = 4320; return true; }
+    if (k == "4k" || k == "2160p" || k == "uhd") { out_w = 3840; out_h = 2160; return true; }
+    if (k == "2k" || k == "1440p" || k == "qhd") { out_w = 2560; out_h = 1440; return true; }
+    if (k == "1080p" || k == "fhd") { out_w = 1920; out_h = 1080; return true; }
+    if (k == "720p"  || k == "hd")  { out_w = 1280; out_h = 720;  return true; }
+    if (k == "480p"  || k == "sd")  { out_w = 854;  out_h = 480;  return true; }
+    if (k == "240p")                { out_w = 426;  out_h = 240;  return true; }
+    if (k == "144p")                { out_w = 256;  out_h = 144;  return true; }
+
+    size_t xpos = k.find('x');
+    if (xpos != std::string::npos) {
+        try {
+            int w = std::stoi(k.substr(0, xpos));
+            int h = std::stoi(k.substr(xpos + 1));
+            if (w >= 16 && w <= 16384 && h >= 16 && h <= 16384) {
+                out_w = w;
+                out_h = h;
+                return true;
+            }
+        } catch (...) {}
+    }
+    return false;
 }
 
 void print_diagnostics_text(const std::vector<lv::Diagnostic>& diags) {
@@ -287,7 +319,21 @@ int main(int argc, char** argv) {
             std::string a = argv[i];
             if ((a == "-o" || a == "--output") && i + 1 < argc) cfg.output_path = argv[++i];
             else if (a == "--format" && i + 1 < argc) cfg.format = argv[++i];
-            else if (a == "--fps" && i + 1 < argc) cfg.fps_override = std::stoi(argv[++i]);
+            else if (a == "--fps" && i + 1 < argc) {
+                cfg.fps_override = std::stoi(argv[++i]);
+                if (cfg.fps_override < 1) {
+                    std::cerr << "[vcli] Invalid --fps value (must be >= 1)\n";
+                    return 1;
+                }
+            }
+            else if ((a == "--res" || a == "--quality" || a == "--resolution") && i + 1 < argc) {
+                std::string r = argv[++i];
+                if (!parse_resolution_preset(r, cfg.width_override, cfg.height_override)) {
+                    std::cerr << "[vcli] Unknown resolution '" << r
+                              << "'. Use: 8k, 4k, 2k, 1440p, 1080p, 720p, 480p, 240p, 144p, or WxH\n";
+                    return 1;
+                }
+            }
             else if (a == "--scale" && i + 1 < argc) cfg.scale = std::stof(argv[++i]);
             else if (a == "--hwaccel" && i + 1 < argc) cfg.hwaccel = argv[++i];
             else if (a == "--preset" && i + 1 < argc) cfg.preset = argv[++i];

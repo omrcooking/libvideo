@@ -5,9 +5,9 @@
   "required": ["width", "height", "fps", "duration"],
   "properties": {
     "title": { "type": "string", "description": "Project title" },
-    "width": { "type": "integer", "minimum": 16, "maximum": 7680, "default": 1280 },
-    "height": { "type": "integer", "minimum": 16, "maximum": 4320, "default": 720 },
-    "fps": { "type": "integer", "minimum": 1, "maximum": 240, "default": 30 },
+    "width": { "type": "integer", "minimum": 16, "maximum": 16384, "default": 1280 },
+    "height": { "type": "integer", "minimum": 16, "maximum": 16384, "default": 720 },
+    "fps": { "type": "integer", "minimum": 1, "default": 30, "description": "Any FPS >= 1 (24, 30, 60, 90, 120, 240, ...)" },
     "duration": { "type": "number", "exclusiveMinimum": 0, "description": "Total video duration in seconds" },
     "background": { "type": "string", "description": "Hex color (#RRGGBB or #RRGGBBAA)" },
     "background2": { "type": "string", "description": "Optional gradient end hex color" },

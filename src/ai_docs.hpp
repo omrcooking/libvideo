@@ -9,9 +9,9 @@ inline constexpr const char* kSchemaJson = R"JSON({
   "required": ["width", "height", "fps", "duration"],
   "properties": {
     "title": { "type": "string", "description": "Project title" },
-    "width": { "type": "integer", "minimum": 16, "maximum": 7680, "default": 1280 },
-    "height": { "type": "integer", "minimum": 16, "maximum": 4320, "default": 720 },
-    "fps": { "type": "integer", "minimum": 1, "maximum": 240, "default": 30 },
+    "width": { "type": "integer", "minimum": 16, "maximum": 16384, "default": 1280 },
+    "height": { "type": "integer", "minimum": 16, "maximum": 16384, "default": 720 },
+    "fps": { "type": "integer", "minimum": 1, "default": 30, "description": "Any FPS >= 1 (24, 30, 60, 90, 120, 240, ...)" },
     "duration": { "type": "number", "exclusiveMinimum": 0, "description": "Total video duration in seconds" },
     "background": { "type": "string", "description": "Hex color (#RRGGBB or #RRGGBBAA)" },
     "background2": { "type": "string", "description": "Optional gradient end hex color" },
@@ -178,7 +178,7 @@ CLI workflow for AI agents:
   1. vcli init draft.lv                # create starter file (presets: hello, shorts, 3d)
   2. vcli validate draft.lv --json     # verify schema & asset paths (JSON errors + suggestions)
   3. vcli build draft.lv -o out.mp4    # fast GPU OpenGL render -> MP4/WebM/MOV/GIF
-     Flags: --format mp4|webm|mov|gif  --fps 30  --scale 0.5  --preview  --hwaccel auto|nvenc|qsv|amf|videotoolbox|none  --preset ultrafast  --crf 23  --json
+     Flags: --res 8k|4k|2k|1080p|720p|480p|240p|144p|WxH  --fps 1..N  --format mp4|webm|mov|gif  --scale 0.5  --preview  --hwaccel auto|nvenc|qsv|amf|videotoolbox|none  --preset ultrafast  --crf 23  --json
   4. vcli preview draft.lv             # interactive OpenGL preview window
   5. vcli schema                       # full JSON Schema
 )MD";

@@ -560,13 +560,13 @@ LoadResult load_project(const std::string& file_path) {
     if (doc.contains("output") && doc["output"].is_string()) p.output = doc["output"].get<std::string>();
     if (doc.contains("font") && doc["font"].is_string()) p.default_font = doc["font"].get<std::string>();
 
-    if (p.width < 16 || p.width > 7680 || p.height < 16 || p.height > 4320) {
-        push_err(res.diagnostics, "$.width/height", "Resolution out of range (16..7680 x 16..4320)");
+    if (p.width < 16 || p.width > 16384 || p.height < 16 || p.height > 16384) {
+        push_err(res.diagnostics, "$.width/height", "Resolution out of range (16..16384)");
     }
-    if (p.fps < 1 || p.fps > 240) {
-        push_err(res.diagnostics, "$.fps", "FPS out of range (1..240)");
+    if (p.fps < 1) {
+        push_err(res.diagnostics, "$.fps", "FPS must be >= 1");
     }
-    if (p.duration <= 0.0 || p.duration > 36000.0) {
+    if (p.duration <= 0.0 || p.duration > 86400.0) {
         push_err(res.diagnostics, "$.duration", "Duration must be > 0 seconds");
     }
 

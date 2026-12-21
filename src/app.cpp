@@ -53,9 +53,12 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
         return stats;
     }
 
-    int out_w = make_even(static_cast<int>(std::round(project.width * cfg.scale)));
-    int out_h = make_even(static_cast<int>(std::round(project.height * cfg.scale)));
+    int base_w = (cfg.width_override > 0) ? cfg.width_override : project.width;
+    int base_h = (cfg.height_override > 0) ? cfg.height_override : project.height;
+    int out_w = make_even(static_cast<int>(std::round(base_w * cfg.scale)));
+    int out_h = make_even(static_cast<int>(std::round(base_h * cfg.scale)));
     int fps = (cfg.fps_override > 0) ? cfg.fps_override : project.fps;
+    fps = std::max(1, fps);
     int total_frames = std::max(1, static_cast<int>(std::round(project.duration * fps)));
 
     stats.width = out_w;
@@ -91,9 +94,9 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     const GLubyte* renderer_str = gl::getString(GL_RENDERER);
     if (renderer_str) stats.gl_renderer = reinterpret_cast<const char*>(renderer_str);
 
-    // Create scaled copy of project if scale != 1.0
+    // Create scaled copy of project if output resolution differs from .lv resolution
     Project render_proj = project;
-    if (std::abs(cfg.scale - 1.0f) > 1e-4f) {
+    if (out_w != project.width || out_h != project.height) {
         float sx = static_cast<float>(out_w) / static_cast<float>(project.width);
         float sy = static_cast<float>(out_h) / static_cast<float>(project.height);
         float s = std::min(sx, sy);

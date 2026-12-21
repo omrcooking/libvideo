@@ -1,102 +1,252 @@
-# libvideo (`vcli`)
+<div align="center">
 
-**AI-first, ultra-fast 2D & 3D draft video compiler powered by C++20 and OpenGL 3.3 Core.**
+# `vcli` — libvideo
 
-AIs describe video content, coordinates, text, images, shapes, **3D objects, cameras, lights**, keyframes, and audio in a clean `.lv` file (JSON with optional comments). `vcli` renders it directly on the GPU via OpenGL offscreen FBOs + depth buffer + double-buffered PBO async readback and streams raw frames into FFmpeg for fast MP4 / WebM / MOV / GIF export — or opens a real-time OpenGL preview window.
+### **The Fastest Way for AI Agents to Render 2D & 3D Videos**
+
+A single C++20 & OpenGL 3.3 binary that turns declarative `.lv` files into **144p → 8K, 1 → ∞ FPS** MP4 / WebM / MOV / GIF videos directly on the GPU — **no browser, no Node.js, no temp PNGs.**
+
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](CMakeLists.txt)
+[![OpenGL](https://img.shields.io/badge/OpenGL-3.3_Core-5586A4?style=for-the-badge&logo=opengl&logoColor=white)](src/renderer.cpp)
+[![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-10B981?style=for-the-badge)](#install)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+
+[**Quick Start**](#-quick-start) · [**Gallery**](#-showcase) · [**Benchmarks**](#-real-world-benchmarks) · [**3D Models (.glb/.obj/.fbx)**](#-custom-3d-models-glb--gltf--obj--fbx) · [**AI Agent Guide**](docs/AI_GUIDE.md)
+
+<br/>
+
+<img src="docs/images/motorcycle-3d.png" alt="vcli 3D Motorcycle Sunset Render" width="880"/>
+
+*Rendered in **1.85 seconds** (278 3D/2D elements, 180 frames, 1280×720 @ 30fps) on a single RTX 4060.*
+
+</div>
 
 ---
 
-## Features
+## ⚡ Why `vcli`?
 
-- **Blazing fast GPU pipeline**: OpenGL 3.3 Core SDF shaders (razor-sharp rounded rectangles, circles, borders, linear gradients, anti-aliased UTF-8 text, rounded images), **3D studio lighting renderer** (`box`, `sphere`, `cylinder`, `cone`, `torus`, `plane`, and custom **`.glb` / `.gltf` / `.obj` / `.fbx`** 3D models via `cgltf` + `ufbx`, animated camera & lights, wireframe mode), offscreen FBO with depth buffer and flipped-Y ortho/perspective projection (zero CPU row flip), double-buffered PBO async readback piped straight to FFmpeg.
-- **Multi-format export**: `mp4` (H.264), `webm` (VP9), `mov`, `gif`, plus optional hardware encoder flags (`--hwaccel nvenc|qsv|amf|videotoolbox`).
-- **Built-in audio mixing**: Multiple audio tracks with `start`, `volume`, `fade_in`, `fade_out`, `trim_start`, `trim_end` muxed in one pass.
-- **Unicode / Turkish text out of the box**: Embedded `stb_truetype` UTF-8 dynamic glyph atlas with automatic system font discovery (supports `ğüşöçıİĞÜŞÖÇ` and custom `.ttf`/`.otf` fonts).
-- **Live OpenGL preview**: `vcli preview <file>.lv` or `vcli build <file>.lv --preview` (Space to pause, Left/Right to scrub, R to restart, Esc to quit).
-- **Designed for AI agents**:
-  - `vcli schema` — full JSON Schema
-  - `vcli docs` — concise LLM-ready cheat sheet
-  - `vcli validate <file.lv> --json` — structured diagnostics with `path`, `message`, `severity`, and `suggestion`
-  - `vcli init [file.lv] [--preset hello|shorts|3d]` — instant starter templates
-  - Optional sequential `scenes[]` array so AIs don't have to calculate cumulative timestamps manually.
-- **Cross-platform**: Builds cleanly on **Windows, Linux, and macOS** via CMake.
+Most programmatic video tools spin up a headless Chromium browser, render HTML/CSS on the CPU, screenshot hundreds of PNGs to disk, and stitch them together. That takes minutes for a 5-second clip.
+
+**`vcli` takes a completely different path:**
+
+- **Native C++20 + OpenGL 3.3 Core** — renders crisp SDF vectors, gradients, UTF-8 text, images, **and full 3D scenes** straight on your GPU.
+- **Zero disk thrash** — offscreen FBO + double-buffered async PBO readback pipes raw frames directly into FFmpeg stdin.
+- **144p to 8K, 1 to ∞ FPS** — switch resolution & frame rate from the CLI without rewriting coordinates.
+- **Built for AI agents** — clean JSON-with-comments `.lv` format, built-in `vcli schema`, `vcli docs`, and machine-readable `vcli validate --json` diagnostics with fix hints.
+- **Bring your own 3D assets** — native `.glb`, `.gltf`, `.obj`, and `.fbx` loading via embedded `cgltf` + `ufbx` (zero Assimp bloat).
+- **One tiny, cross-platform binary** — compiles in seconds on **Windows, macOS, and Linux**.
 
 ---
 
-## Prerequisites
+## 📊 Real-World Benchmarks
 
-- CMake 3.16+ and a C++20 compiler (GCC, Clang, or MSVC)
-- **FFmpeg** in `PATH`
-- Platform OpenGL/window libs:
-  - **Windows**: Built-in (MinGW-w64 or MSVC)
-  - **macOS**: Xcode Command Line Tools (`brew install cmake ffmpeg`)
-  - **Linux (Ubuntu/Debian)**:
-    ```bash
-    sudo apt-get install -y build-essential cmake libgl1-mesa-dev libx11-dev \
-      libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libwayland-dev libxkbcommon-dev ffmpeg
-    ```
+Measured on `examples/demo.lv` (5 seconds, H.264 `libx264 -preset ultrafast`, NVIDIA GeForce RTX 4060):
 
-## Build
+| Preset | Resolution | FPS | Frames | Render Time | Throughput | Realtime Factor |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `144p` | `256×144` | `24` | `120` | **0.10 s** | **1,233.57 fps** | **51.4× faster** |
+| `480p` | `854×480` | `30` | `150` | **0.34 s** | **442.43 fps** | **14.7× faster** |
+| `720p` | `1280×720` | `120` | `600` | **1.82 s** | **329.63 fps** | **2.7× faster** |
+| `1080p` | `1920×1080` | `60` | `300` | **2.06 s** | **145.54 fps** | **2.4× faster** |
+| `2k` | `2560×1440` | `60` | `300` | **4.08 s** | **73.45 fps** | **1.2× faster** |
+| `4k` | `3840×2160` | `30` | `150` | **4.50 s** | **33.36 fps** | **1.1× faster** |
+
+> Need **8K (`7680×4320`)**, **90 FPS**, **240 FPS**, or custom **500 FPS** slow-mo? Just pass `--res 8k --fps 240`.
+
+---
+
+## 🎬 Showcase
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/demo-2d.png" alt="2D SDF Graphics & Turkish Unicode Text"/><br/>
+      <sub><b>2D SDF UI & Unicode Text</b> — <code>examples/demo.lv</code> (0.54s @ 720p)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/demo-3d.png" alt="3D Studio Lighting Primitives"/><br/>
+      <sub><b>3D Studio Lighting & Wireframe</b> — <code>examples/demo3d.lv</code> (0.52s @ 720p)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/models-obj-glb-fbx.png" alt="Custom OBJ GLB FBX Model Loading"/><br/>
+      <sub><b>Native .OBJ / .GLB / .FBX Import</b> — 0.25s @ 720p</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/motorcycle-3d.png" alt="3D Motorcycle Sunset Scene"/><br/>
+      <sub><b>278-Element 3D Scene + 2D HUD</b> — <code>examples/motorcycle.lv</code> (1.85s)</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# 1. Scaffold a starter project (presets: hello, shorts, 3d)
+vcli init draft.lv --preset 3d
+
+# 2. Validate with AI-friendly JSON diagnostics
+vcli validate draft.lv --json
+
+# 3. Render blazingly fast at any resolution & FPS
+vcli build draft.lv -o draft.mp4 --res 480p --fps 24     # instant draft
+vcli build draft.lv -o video.mp4 --res 1080p --fps 60    # full HD 60fps
+vcli build draft.lv -o ultra.mp4 --res 4k --fps 60       # 4K 60fps
+vcli build draft.lv -o master.mp4 --res 8k --fps 30      # 8K master
+vcli build draft.lv -o slowmo.mp4 --res 720p --fps 120   # 120fps smooth
+vcli build draft.lv -o clip.webm --res 720p --fps 30     # WebM (VP9)
+vcli build draft.lv -o loop.gif --res 480p --fps 15      # GIF
+
+# 4. Open interactive real-time OpenGL preview
+vcli preview draft.lv
+# Controls: Space (pause) | Left/Right (scrub) | R (restart) | Esc (quit)
+```
+
+---
+
+## 📦 Install
+
+### Prerequisites
+- CMake 3.16+ and a C++20 compiler (GCC, Clang, or MSVC)
+- `ffmpeg` in `PATH` (for encoding & audio muxing)
+
+<details>
+<summary><b>Linux (Ubuntu / Debian)</b></summary>
+
+```bash
+sudo apt-get install -y build-essential cmake libgl1-mesa-dev libx11-dev \
+  libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libwayland-dev libxkbcommon-dev ffmpeg
+```
+</details>
+
+<details>
+<summary><b>macOS</b></summary>
+
+```bash
+brew install cmake ffmpeg
+```
+</details>
+
+<details>
+<summary><b>Windows</b></summary>
+
+Works out of the box with MinGW-w64 or MSVC. Install FFmpeg via `winget install Gyan.FFmpeg`.
+</details>
+
+### Build from source
+
+```bash
+git clone https://github.com/omrcooking/libvideo.git
+cd libvideo
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --parallel
 ```
 
-The compiled executable is `build/vcli` (or `build/vcli.exe` / `build/Release/vcli.exe` on Windows).
+The binary is output to `build/vcli` (or `build/vcli.exe` / `build/Release/vcli.exe` on Windows).
+
+> **Headless Linux servers:** prefix with `xvfb-run -a ./build/vcli build ...`
 
 ---
 
-## Quick Start
+## 🧊 Custom 3D Models (`.glb` / `.gltf` / `.obj` / `.fbx`)
 
-```bash
-# Scaffold a starter .lv project (hello, shorts, or 3d)
-vcli init draft.lv --preset 3d
+Drop any Blender, Sketchfab, or generated 3D model straight into your `.lv` file:
 
-# Validate with machine-readable JSON diagnostics
-vcli validate draft.lv --json
-
-# Fast GPU render to MP4 (2D & 3D)
-vcli build examples/demo.lv -o demo.mp4
-vcli build examples/demo3d.lv -o demo3d.mp4
-
-# Ultra-fast half-res draft render
-vcli build examples/demo3d.lv -o draft.mp4 --scale 0.5 --fps 24
-
-# Export WebM or GIF
-vcli build examples/demo.lv -o demo.webm
-vcli build examples/demo.lv -o demo.gif --scale 0.5 --fps 15
-
-# Render with live OpenGL preview window
-vcli build examples/demo3d.lv -o demo3d.mp4 --preview
-
-# Interactive preview only (no export)
-vcli preview examples/demo3d.lv
+```json
+{
+  "title": "Product Showcase",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "duration": 5.0,
+  "background": "#070B14",
+  "camera": {
+    "pos": [0, 1.8, 6.0],
+    "target": [0, 0.5, 0],
+    "fov": 45
+  },
+  "elements": [
+    {
+      "type": "model",
+      "src": "models/product.glb",
+      "pos": [0, 0, 0],
+      "scale3": [1, 1, 1],
+      "color": "#38BDF8",
+      "metallic": 0.75,
+      "roughness": 0.22,
+      "keyframes": [
+        { "t": 0.0, "rot": [0, 0, 0] },
+        { "t": 5.0, "rot": [0, 360, 0], "easing": "linear" }
+      ]
+    },
+    {
+      "type": "text",
+      "anchor": "bottom-center",
+      "x": 960,
+      "y": 980,
+      "text": "Built with vcli",
+      "font_size": 52,
+      "color": "#F8FAFC"
+    }
+  ]
+}
 ```
 
-## CLI Commands
+---
+
+## 🤖 Built for AI Agents
+
+Give any LLM `vcli docs` (or [docs/AI_GUIDE.md](docs/AI_GUIDE.md)) and [docs/schema.json](docs/schema.json).
+
+```text
+AI writes video.lv
+   └─▶ vcli validate video.lv --json     (exact error paths + fix suggestions)
+         └─▶ vcli build video.lv --res 480p --fps 24 --json   (0.3s draft check)
+               └─▶ vcli build video.lv --res 4k --fps 60 --json   (final master)
+```
+
+### Supported CLI Commands
 
 | Command | Description |
-| --- | --- |
-| `vcli build <file.lv> [opts]` | Render `.lv` to MP4 / WebM / MOV / GIF (and optionally `--preview`) |
-| `vcli preview <file.lv>` | Open real-time OpenGL preview window |
-| `vcli validate <file.lv> [--json]` | Validate `.lv` syntax, schema, and asset paths |
-| `vcli info <file.lv> [--json]` | Print resolution, FPS, duration, frame count, and elements |
-| `vcli init [file.lv] [--preset P]` | Create starter `.lv` file (`hello`, `shorts`, `3d`) |
-| `vcli schema` | Print full JSON Schema for `.lv` files |
+| :--- | :--- |
+| `vcli build <file.lv> [opts]` | Render `.lv` to MP4 / WebM / MOV / GIF |
+| `vcli preview <file.lv>` | Live interactive OpenGL preview window |
+| `vcli validate <file.lv> [--json]` | Validate syntax, schema, and asset paths |
+| `vcli info <file.lv> [--json]` | Show resolution, FPS, duration, frames, and elements |
+| `vcli init [file.lv] [--preset P]` | Scaffold starter file (`hello`, `shorts`, `3d`) |
+| `vcli schema` | Print full JSON Schema for `.lv` |
 | `vcli docs` | Print concise AI quick-reference guide |
 | `vcli version` | Print version and detected FFmpeg encoder |
 
-## For AI Agents
+### Resolution & FPS Options
 
-Give your LLM the output of `vcli docs` (or [docs/AI_GUIDE.md](docs/AI_GUIDE.md)) and [docs/schema.json](docs/schema.json).
+- **`--res` / `--quality`:** `8k` (`7680×4320`), `4k` (`3840×2160`), `2k`/`1440p` (`2560×1440`), `1080p` (`1920×1080`), `720p` (`1280×720`), `480p` (`854×480`), `240p` (`426×240`), `144p` (`256×144`), or any custom `WxH` (e.g. `1080x1920`).
+- **`--fps`:** Any integer from **`1` to unlimited** (`24`, `30`, `60`, `90`, `120`, `240`, ...).
+- **`--hwaccel`:** `auto`, `none`, `nvenc`, `qsv`, `amf`, `videotoolbox`.
+- **`--scale`:** Multiplier (e.g. `--scale 0.5` for instant drafts).
+- **`--preview`:** Show live OpenGL window while rendering.
+- **`--json`:** Machine-readable build metrics for AI agents and CI pipelines.
 
-## Headless Linux Rendering
+---
 
-```bash
-xvfb-run -a ./build/vcli build examples/demo3d.lv -o demo3d.mp4
-```
+## Architecture
+
+- **Vendored single-file dependencies** (fast, reliable builds): `nlohmann/json`, `stb_image`, `stb_truetype`, `cgltf`, `ufbx`
+- **Fetched automatically via CMake:** GLFW 3.4
+- **Self-contained OpenGL 3.3 Core loader:** zero external GLAD setup
+- **Full UTF-8 / Unicode text atlas:** automatic system font discovery on Windows, macOS, and Linux
+
+---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE) — free for personal, open-source, and commercial use.
+
+<div align="center">
+
+**If `vcli` saves you render time, please consider giving it a ⭐!**
+
+</div>

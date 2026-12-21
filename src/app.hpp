@@ -10,7 +10,9 @@ struct BuildConfig {
     std::string input_path;
     std::string output_path;
     std::string format;        // mp4, webm, mov, gif
-    int fps_override = 0;      // 0 = use .lv fps
+    int fps_override = 0;      // 0 = use .lv fps (1..unlimited supported!)
+    int width_override = 0;    // 0 = use .lv width
+    int height_override = 0;   // 0 = use .lv height
     float scale = 1.0f;        // resolution multiplier (e.g. 0.5 for fast draft)
     bool preview = false;      // show live OpenGL window after/during
     bool no_render = false;    // preview only, skip file render
