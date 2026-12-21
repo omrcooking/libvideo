@@ -57,7 +57,7 @@
       "required": ["type"],
       "properties": {
         "id": { "type": "string" },
-        "type": { "enum": ["rect", "rounded_rect", "circle", "line", "text", "image"] },
+        "type": { "enum": ["rect", "rounded_rect", "circle", "line", "text", "image", "box", "sphere", "cylinder", "cone", "torus", "plane", "mesh"] },
         "start": { "type": "number", "default": 0 },
         "end": { "type": "number", "description": "Defaults to project/scene end" },
         "duration": { "type": "number", "description": "Alternative to end: start + duration" },
@@ -89,8 +89,20 @@
         "align": { "enum": ["left", "center", "right"], "default": "left" },
         "line_height": { "type": "number", "default": 1.25 },
         "max_width": { "type": "number", "default": 0, "description": "Word wrap width (0 = no wrap)" },
-        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) for type=image" },
+        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) or 3D Wavefront OBJ path for type=mesh" },
         "fit": { "enum": ["cover", "contain", "stretch"], "default": "cover" },
+        "pos": { "type": "array", "items": { "type": "number" }, "description": "3D position [x, y, z]" },
+        "rot": { "type": "array", "items": { "type": "number" }, "description": "3D rotation [rx, ry, rz] in degrees" },
+        "scale3": { "type": "array", "items": { "type": "number" }, "description": "3D scale [sx, sy, sz]" },
+        "size": { "type": "array", "items": { "type": "number" }, "description": "3D box size [w, h, d]" },
+        "d": { "type": "number", "description": "3D depth for box/plane" },
+        "tube": { "type": "number", "description": "Minor radius for torus" },
+        "segments": { "type": "integer", "default": 32, "description": "Tessellation segments for 3D primitives" },
+        "metallic": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.15 },
+        "roughness": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.45 },
+        "emissive": { "type": "string", "description": "Optional 3D emissive glow hex color" },
+        "emissive_strength": { "type": "number", "default": 0.0 },
+        "wireframe": { "type": "boolean", "default": false },
         "relative_keyframes": { "type": "boolean", "default": false },
         "keyframes": {
           "type": "array",
@@ -110,7 +122,13 @@
               "scale": { "type": "number" },
               "font_size": { "type": "number" },
               "color": { "type": "string" },
-              "color2": { "type": "string" }
+              "color2": { "type": "string" },
+              "pos": { "type": "array", "items": { "type": "number" } },
+              "rot": { "type": "array", "items": { "type": "number" } },
+              "scale3": { "type": "array", "items": { "type": "number" } },
+              "metallic": { "type": "number" },
+              "roughness": { "type": "number" },
+              "emissive_strength": { "type": "number" }
             }
           }
         }

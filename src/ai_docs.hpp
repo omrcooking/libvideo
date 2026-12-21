@@ -61,7 +61,7 @@ inline constexpr const char* kSchemaJson = R"JSON({
       "required": ["type"],
       "properties": {
         "id": { "type": "string" },
-        "type": { "enum": ["rect", "rounded_rect", "circle", "line", "text", "image"] },
+        "type": { "enum": ["rect", "rounded_rect", "circle", "line", "text", "image", "box", "sphere", "cylinder", "cone", "torus", "plane", "mesh"] },
         "start": { "type": "number", "default": 0 },
         "end": { "type": "number", "description": "Defaults to project/scene end" },
         "duration": { "type": "number", "description": "Alternative to end: start + duration" },
@@ -93,8 +93,20 @@ inline constexpr const char* kSchemaJson = R"JSON({
         "align": { "enum": ["left", "center", "right"], "default": "left" },
         "line_height": { "type": "number", "default": 1.25 },
         "max_width": { "type": "number", "default": 0, "description": "Word wrap width (0 = no wrap)" },
-        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) for type=image" },
+        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) or 3D Wavefront OBJ path for type=mesh" },
         "fit": { "enum": ["cover", "contain", "stretch"], "default": "cover" },
+        "pos": { "type": "array", "items": { "type": "number" }, "description": "3D position [x, y, z]" },
+        "rot": { "type": "array", "items": { "type": "number" }, "description": "3D rotation [rx, ry, rz] in degrees" },
+        "scale3": { "type": "array", "items": { "type": "number" }, "description": "3D scale [sx, sy, sz]" },
+        "size": { "type": "array", "items": { "type": "number" }, "description": "3D box size [w, h, d]" },
+        "d": { "type": "number", "description": "3D depth for box/plane" },
+        "tube": { "type": "number", "description": "Minor radius for torus" },
+        "segments": { "type": "integer", "default": 32, "description": "Tessellation segments for 3D primitives" },
+        "metallic": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.15 },
+        "roughness": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.45 },
+        "emissive": { "type": "string", "description": "Optional 3D emissive glow hex color" },
+        "emissive_strength": { "type": "number", "default": 0.0 },
+        "wireframe": { "type": "boolean", "default": false },
         "relative_keyframes": { "type": "boolean", "default": false },
         "keyframes": {
           "type": "array",
@@ -114,7 +126,13 @@ inline constexpr const char* kSchemaJson = R"JSON({
               "scale": { "type": "number" },
               "font_size": { "type": "number" },
               "color": { "type": "string" },
-              "color2": { "type": "string" }
+              "color2": { "type": "string" },
+              "pos": { "type": "array", "items": { "type": "number" } },
+              "rot": { "type": "array", "items": { "type": "number" } },
+              "scale3": { "type": "array", "items": { "type": "number" } },
+              "metallic": { "type": "number" },
+              "roughness": { "type": "number" },
+              "emissive_strength": { "type": "number" }
             }
           }
         }
@@ -124,8 +142,8 @@ inline constexpr const char* kSchemaJson = R"JSON({
 }
 )JSON";
 
-inline constexpr const char* kAiGuide = R"MD(libvideo (lvc) — AI Quick Reference
-====================================
+inline constexpr const char* kAiGuide = R"MD(libvideo (vcli) — AI Quick Reference
+=====================================
 Coordinate system: Top-left (0, 0) in pixels, bottom-right (width, height).
 Format: .lv files are JSON (optional // and /* */ comments allowed).
 
@@ -135,6 +153,14 @@ Element types:
   line                -> x, y, x2, y2, stroke_width, color
   text                -> x, y, text (UTF-8), font_size, color, align (left|center|right), max_width, line_height, font
   image               -> x, y, w, h, src, fit (cover|contain|stretch), radius
+
+3D element types (right-handed world: +X right, +Y up, +Z toward camera):
+  box, sphere, cylinder, cone, torus, plane, mesh (.obj via src)
+  Props: pos [x,y,z], rot [rx,ry,rz], scale3 [sx,sy,sz], size [w,h,d], r, tube, segments,
+         color, metallic (0..1), roughness (0..1), emissive, emissive_strength, wireframe
+  Camera: "camera": { "pos": [0,2,7], "target": [0,0,0], "fov": 45, "keyframes": [...] }
+  Lights: "lights": [{ "type": "directional|point", "pos": [x,y,z], "color": "#FFF", "intensity": 1.2 }]
+  (3D objects render first with depth buffer; 2D text/UI overlays cleanly on top!)
 
 Common properties:
   start, end (or duration), z (layer order), anchor (top-left|center|...), opacity (0..1), rotation (deg), scale
@@ -149,12 +175,12 @@ Audio (optional, muxed via ffmpeg):
   "audio": [{ "src": "bgm.mp3", "start": 0.0, "volume": 0.7, "fade_in": 0.5, "fade_out": 1.0 }]
 
 CLI workflow for AI agents:
-  1. lvc init draft.lv                # create starter file
-  2. lvc validate draft.lv --json     # verify schema & asset paths (JSON errors + suggestions)
-  3. lvc build draft.lv -o out.mp4    # fast GPU OpenGL render -> MP4/WebM/MOV/GIF
+  1. vcli init draft.lv                # create starter file (presets: hello, shorts, 3d)
+  2. vcli validate draft.lv --json     # verify schema & asset paths (JSON errors + suggestions)
+  3. vcli build draft.lv -o out.mp4    # fast GPU OpenGL render -> MP4/WebM/MOV/GIF
      Flags: --format mp4|webm|mov|gif  --fps 30  --scale 0.5  --preview  --hwaccel auto|nvenc|qsv|amf|videotoolbox|none  --preset ultrafast  --crf 23  --json
-  4. lvc preview draft.lv             # interactive OpenGL preview window
-  5. lvc schema                       # full JSON Schema
+  4. vcli preview draft.lv             # interactive OpenGL preview window
+  5. vcli schema                       # full JSON Schema
 )MD";
 
 inline constexpr const char* kTemplateHello = R"JSON({

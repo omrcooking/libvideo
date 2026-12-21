@@ -24,44 +24,45 @@ FetchContent_MakeAvailable(glfw)
 
 find_package(OpenGL REQUIRED)
 
-add_executable(lvc
+add_executable(vcli
     src/main.cpp
     src/gl_loader.cpp
     src/scene.cpp
     src/font_atlas.cpp
+    src/mesh3d.cpp
     src/renderer.cpp
     src/encoder.cpp
     src/app.cpp
 )
 
-target_include_directories(lvc PRIVATE
+target_include_directories(vcli PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/third_party
 )
 
-target_link_libraries(lvc PRIVATE glfw OpenGL::GL)
+target_link_libraries(vcli PRIVATE glfw OpenGL::GL)
 
 if(WIN32)
-    target_link_libraries(lvc PRIVATE gdi32 user32 shell32)
+    target_link_libraries(vcli PRIVATE gdi32 user32 shell32)
     if(MINGW)
-        # Prefer static libgcc/libstdc++ so lvc.exe runs cleanly anywhere on Windows
-        target_link_options(lvc PRIVATE -static-libgcc -static-libstdc++)
+        # Prefer static libgcc/libstdc++ so vcli.exe runs cleanly anywhere on Windows
+        target_link_options(vcli PRIVATE -static-libgcc -static-libstdc++)
     endif()
 elseif(APPLE)
-    target_link_libraries(lvc PRIVATE
+    target_link_libraries(vcli PRIVATE
         "-framework Cocoa"
         "-framework IOKit"
         "-framework CoreVideo"
         "-framework OpenGL"
     )
 else()
-    target_link_libraries(lvc PRIVATE dl pthread m)
+    target_link_libraries(vcli PRIVATE dl pthread m)
 endif()
 
 if(MSVC)
-    target_compile_options(lvc PRIVATE /W4 /O2 /utf-8)
+    target_compile_options(vcli PRIVATE /W4 /O2 /utf-8)
 else()
-    target_compile_options(lvc PRIVATE -Wall -Wextra -Wno-unused-parameter -O3)
+    target_compile_options(vcli PRIVATE -Wall -Wextra -Wno-unused-parameter -O3)
 endif()
 
-install(TARGETS lvc RUNTIME DESTINATION bin)
+install(TARGETS vcli RUNTIME DESTINATION bin)

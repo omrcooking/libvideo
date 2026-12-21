@@ -1,0 +1,134 @@
+{
+  // 3D studio demo — animated camera, PBR-inspired lighting, 3D primitives + 2D HUD text
+  "title": "libvideo 3D Showcase",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 5.0,
+  "background": "#050812",
+  "background2": "#101B36",
+  "background_angle": 180,
+  "ambient": 0.2,
+  "camera": {
+    "pos": [0.0, 2.3, 7.5],
+    "target": [0.0, 0.2, 0.0],
+    "fov": 44,
+    "keyframes": [
+      { "t": 0.0, "pos": [-3.6, 2.4, 7.2], "target": [0.0, 0.2, 0.0] },
+      { "t": 2.5, "pos": [0.0, 2.0, 6.2],  "target": [0.0, 0.2, 0.0], "easing": "ease_in_out" },
+      { "t": 5.0, "pos": [3.6, 2.5, 7.2],  "target": [0.0, 0.2, 0.0], "easing": "ease_in_out" }
+    ]
+  },
+  "lights": [
+    { "type": "directional", "pos": [5.0, 8.0, 5.0],   "color": "#FFF7ED", "intensity": 1.35 },
+    { "type": "point",       "pos": [-4.0, 2.5, 3.0],  "color": "#38BDF8", "intensity": 2.4 },
+    { "type": "point",       "pos": [4.0, 2.0, 2.5],   "color": "#A855F7", "intensity": 2.2 },
+    { "type": "directional", "pos": [0.0, 3.0, -6.0],  "color": "#F472B6", "intensity": 0.7 }
+  ],
+  "elements": [
+    {
+      "id": "floor",
+      "type": "plane",
+      "pos": [0.0, -1.35, 0.0],
+      "w": 22.0,
+      "d": 22.0,
+      "color": "#0F172A",
+      "metallic": 0.35,
+      "roughness": 0.25
+    },
+    {
+      "id": "torus_ring",
+      "type": "torus",
+      "pos": [0.0, 0.25, 0.0],
+      "r": 1.35,
+      "tube": 0.34,
+      "segments": 48,
+      "color": "#38BDF8",
+      "metallic": 0.85,
+      "roughness": 0.22,
+      "keyframes": [
+        { "t": 0.0, "rot": [18, 0, 0] },
+        { "t": 5.0, "rot": [378, 360, 0], "easing": "linear" }
+      ]
+    },
+    {
+      "id": "core_sphere",
+      "type": "sphere",
+      "pos": [0.0, 0.25, 0.0],
+      "r": 0.62,
+      "segments": 36,
+      "color": "#F8FAFC",
+      "emissive": "#6366F1",
+      "emissive_strength": 0.45,
+      "metallic": 0.2,
+      "roughness": 0.15,
+      "keyframes": [
+        { "t": 0.0, "scale3": [0.88, 0.88, 0.88] },
+        { "t": 2.5, "scale3": [1.08, 1.08, 1.08], "easing": "ease_in_out" },
+        { "t": 5.0, "scale3": [0.88, 0.88, 0.88], "easing": "ease_in_out" }
+      ]
+    },
+    {
+      "id": "cube_left",
+      "type": "box",
+      "pos": [-2.7, 0.15, -0.6],
+      "size": [0.95, 0.95, 0.95],
+      "color": "#EC4899",
+      "metallic": 0.55,
+      "roughness": 0.3,
+      "keyframes": [
+        { "t": 0.0, "pos": [-2.7, -0.2, -0.6], "rot": [0, 0, 0] },
+        { "t": 2.5, "pos": [-2.7, 0.75, -0.6], "rot": [180, 180, 90], "easing": "ease_in_out" },
+        { "t": 5.0, "pos": [-2.7, -0.2, -0.6], "rot": [360, 360, 180], "easing": "ease_in_out" }
+      ]
+    },
+    {
+      "id": "wire_cone",
+      "type": "cone",
+      "pos": [2.7, 0.15, -0.4],
+      "r": 0.65,
+      "h": 1.45,
+      "segments": 24,
+      "color": "#22D3EE",
+      "emissive": "#22D3EE",
+      "emissive_strength": 0.35,
+      "wireframe": true,
+      "keyframes": [
+        { "t": 0.0, "rot": [0, 0, 0] },
+        { "t": 5.0, "rot": [20, -360, 0], "easing": "linear" }
+      ]
+    },
+    {
+      "id": "title_overlay",
+      "type": "text",
+      "anchor": "bottom-center",
+      "x": 640,
+      "y": 655,
+      "text": "libvideo 3D • OpenGL Studio Engine",
+      "font_size": 36,
+      "color": "#F8FAFC",
+      "align": "center",
+      "keyframes": [
+        { "t": 0.0, "opacity": 0.0 },
+        { "t": 0.6, "opacity": 1.0, "easing": "ease_out" },
+        { "t": 4.4, "opacity": 1.0 },
+        { "t": 5.0, "opacity": 0.0, "easing": "ease_in" }
+      ]
+    },
+    {
+      "id": "sub_overlay",
+      "type": "text",
+      "anchor": "bottom-center",
+      "x": 640,
+      "y": 692,
+      "text": "Kamera, ışık, gölge ve 3D objeler — tek .lv dosyasında",
+      "font_size": 20,
+      "color": "#94A3B8",
+      "align": "center",
+      "keyframes": [
+        { "t": 0.25, "opacity": 0.0 },
+        { "t": 0.85, "opacity": 1.0, "easing": "ease_out" }
+      ]
+    }
+  ]
+}

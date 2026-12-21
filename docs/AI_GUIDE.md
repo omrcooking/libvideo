@@ -1,6 +1,6 @@
 # AI Authoring Guide for `libvideo` (`.lv` format)
 
-Use this guide whenever generating or editing `.lv` video files for `lvc`.
+Use this guide whenever generating or editing `.lv` video files for `vcli`.
 
 ## 1. Core Concepts
 
@@ -85,9 +85,19 @@ Set `"relative_keyframes": true` if `t` should be measured from the element's `s
 ]
 ```
 
-## 6. Recommended AI Workflow
+## 6. 3D Scenes, Camera & Lights
 
-1. Generate `video.lv`.
-2. Run `lvc validate video.lv --json`. Fix any diagnostics returned.
-3. Run `lvc build video.lv -o preview.mp4 --scale 0.5 --fps 24 --json` for a fast draft check.
-4. Run `lvc build video.lv -o final.mp4 --json` for full-resolution output.
+Right-handed world coordinates: `(0, 0, 0)` center, `+X` right, `+Y` up, `+Z` toward viewer.
+
+- **3D element types:** `box` (`cube`), `sphere`, `cylinder`, `cone`, `torus`, `plane`, `mesh` (Wavefront `.obj` via `src`).
+- **Properties:** `pos: [x,y,z]`, `rot: [rx,ry,rz]` (degrees), `scale3: [sx,sy,sz]`, `size: [w,h,d]`, `r`, `h`, `d`, `tube`, `segments`, `color`, `metallic` (`0..1`), `roughness` (`0..1`), `emissive`, `emissive_strength`, `wireframe`.
+- **Camera:** `"camera": { "pos": [0, 2, 7], "target": [0, 0, 0], "fov": 45, "keyframes": [{ "t": 0, "pos": [...] }, ...] }`
+- **Lights:** `"lights": [{ "type": "directional"|"point", "pos": [x,y,z], "color": "#FFF", "intensity": 1.2 }]` (default 3-point studio lighting if omitted).
+- **Layering:** 3D objects render first with a depth buffer; 2D elements (`text`, `rounded_rect`, `image`) overlay cleanly on top.
+
+## 7. Recommended AI Workflow
+
+1. Generate `video.lv` (or `vcli init video.lv --preset 3d`).
+2. Run `vcli validate video.lv --json`. Fix any diagnostics returned.
+3. Run `vcli build video.lv -o preview.mp4 --scale 0.5 --fps 24 --json` for a fast draft check.
+4. Run `vcli build video.lv -o final.mp4 --json` for full-resolution output.

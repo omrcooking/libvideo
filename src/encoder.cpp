@@ -267,7 +267,7 @@ bool FFmpegEncoder::open(const EncodeOptions& opts, const Project& project) {
 #endif
 
     if (!pipe_) {
-        std::cerr << "[lvc] Failed to start ffmpeg pipe.\n";
+        std::cerr << "[vcli] Failed to start ffmpeg pipe.\n";
         return false;
     }
     return true;

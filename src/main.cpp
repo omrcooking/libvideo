@@ -21,16 +21,16 @@ constexpr const char* kVersion = "0.1.0";
 
 void print_usage() {
     std::cout <<
-        "libvideo (lvc) v" << kVersion << " — Fast OpenGL draft video compiler for AIs\n\n"
+        "libvideo (vcli) v" << kVersion << " — Fast 2D & 3D OpenGL draft video compiler for AIs\n\n"
         "Usage:\n"
-        "  lvc build <file.lv> [options]      Render .lv file to MP4/WebM/MOV/GIF (and optionally preview)\n"
-        "  lvc preview <file.lv> [--scale F]  Open real-time OpenGL preview window\n"
-        "  lvc validate <file.lv> [--json]    Validate .lv file with AI-friendly diagnostics\n"
-        "  lvc info <file.lv> [--json]        Show duration, resolution, elements & assets\n"
-        "  lvc init [file.lv] [--preset P]    Create starter .lv file (presets: hello, shorts)\n"
-        "  lvc schema                         Print JSON Schema for .lv files\n"
-        "  lvc docs                           Print concise AI quick-reference guide\n"
-        "  lvc version                        Print version and environment capabilities\n\n"
+        "  vcli build <file.lv> [options]      Render .lv file to MP4/WebM/MOV/GIF (and optionally preview)\n"
+        "  vcli preview <file.lv> [--scale F]  Open real-time OpenGL preview window\n"
+        "  vcli validate <file.lv> [--json]    Validate .lv file with AI-friendly diagnostics\n"
+        "  vcli info <file.lv> [--json]        Show duration, resolution, elements & assets\n"
+        "  vcli init [file.lv] [--preset P]    Create starter .lv file (presets: hello, shorts, 3d)\n"
+        "  vcli schema                         Print JSON Schema for .lv files\n"
+        "  vcli docs                           Print concise AI quick-reference guide\n"
+        "  vcli version                        Print version and environment capabilities\n\n"
         "Build options:\n"
         "  -o, --output <path>       Output video path (default: <name>.mp4)\n"
         "  --format <fmt>            Output format: mp4, webm, mov, gif\n"
@@ -142,7 +142,7 @@ int cmd_info(const std::string& path, bool as_json) {
 
 int cmd_init(const std::string& out_path, const std::string& preset) {
     if (fs::exists(out_path)) {
-        std::cerr << "[lvc] File already exists: " << out_path << "\n";
+        std::cerr << "[vcli] File already exists: " << out_path << "\n";
         return 1;
     }
     fs::path p(out_path);
@@ -152,18 +152,58 @@ int cmd_init(const std::string& out_path, const std::string& preset) {
     }
     std::ofstream ofs(out_path);
     if (!ofs.is_open()) {
-        std::cerr << "[lvc] Cannot write file: " << out_path << "\n";
+        std::cerr << "[vcli] Cannot write file: " << out_path << "\n";
         return 1;
     }
     if (preset == "shorts" || preset == "vertical") {
         ofs << lv::docs::kTemplateShorts;
+    } else if (preset == "3d") {
+        ofs << R"JSON({
+  "title": "3D Draft Video",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 4.0,
+  "background": "#070B14",
+  "camera": {
+    "pos": [0, 1.8, 6.0],
+    "target": [0, 0, 0],
+    "fov": 45
+  },
+  "elements": [
+    {
+      "type": "torus",
+      "pos": [0, 0, 0],
+      "r": 1.2,
+      "tube": 0.35,
+      "color": "#38BDF8",
+      "metallic": 0.8,
+      "roughness": 0.25,
+      "keyframes": [
+        { "t": 0.0, "rot": [15, 0, 0] },
+        { "t": 4.0, "rot": [375, 360, 0], "easing": "linear" }
+      ]
+    },
+    {
+      "type": "text",
+      "anchor": "bottom-center",
+      "x": 640,
+      "y": 670,
+      "text": "libvideo 3D",
+      "font_size": 40,
+      "color": "#F8FAFC",
+      "align": "center"
+    }
+  ]
+}
+)JSON";
     } else {
         ofs << lv::docs::kTemplateHello;
     }
     std::cout << "Created " << out_path << " (preset: " << preset << ")\n"
               << "Next:\n"
-              << "  lvc validate " << out_path << "\n"
-              << "  lvc build " << out_path << "\n";
+              << "  vcli validate " << out_path << "\n"
+              << "  vcli build " << out_path << "\n";
     return 0;
 }
 
@@ -189,7 +229,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     if (cmd == "version" || cmd == "--version" || cmd == "-v") {
-        std::cout << "libvideo (lvc) v" << kVersion << "\n"
+        std::cout << "libvideo (vcli) v" << kVersion << "\n"
                   << "ffmpeg: " << (lv::FFmpegEncoder::is_ffmpeg_available() ? "available" : "MISSING") << "\n";
         if (lv::FFmpegEncoder::is_ffmpeg_available()) {
             std::cout << "default h264 encoder: " << lv::FFmpegEncoder::detect_best_h264_encoder("auto") << "\n";
@@ -217,7 +257,7 @@ int main(int argc, char** argv) {
             else if (a.rfind("-", 0) != 0) file = a;
         }
         if (file.empty()) {
-            std::cerr << "[lvc] Missing <file.lv> argument.\n";
+            std::cerr << "[vcli] Missing <file.lv> argument.\n";
             return 1;
         }
         return (cmd == "validate") ? cmd_validate(file, as_json) : cmd_info(file, as_json);
@@ -232,7 +272,7 @@ int main(int argc, char** argv) {
             else if (a.rfind("-", 0) != 0) file = a;
         }
         if (file.empty()) {
-            std::cerr << "[lvc] Missing <file.lv> argument.\n";
+            std::cerr << "[vcli] Missing <file.lv> argument.\n";
             return 1;
         }
         auto res = lv::load_project(file);
@@ -257,12 +297,12 @@ int main(int argc, char** argv) {
             else if (a == "--json") cfg.json_output = true;
             else if (a.rfind("-", 0) != 0 && cfg.input_path.empty()) cfg.input_path = a;
             else {
-                std::cerr << "[lvc] Unknown option: " << a << "\n";
+                std::cerr << "[vcli] Unknown option: " << a << "\n";
                 return 1;
             }
         }
         if (cfg.input_path.empty()) {
-            std::cerr << "[lvc] Missing <file.lv> argument.\n";
+            std::cerr << "[vcli] Missing <file.lv> argument.\n";
             return 1;
         }
 
@@ -305,7 +345,7 @@ int main(int argc, char** argv) {
             std::cout << out.dump(2) << "\n";
         } else {
             if (!stats.ok) {
-                std::cerr << "[lvc] Error: " << stats.error_message << "\n";
+                std::cerr << "[vcli] Error: " << stats.error_message << "\n";
                 return 1;
             }
             std::cout << std::fixed << std::setprecision(2)
@@ -320,7 +360,7 @@ int main(int argc, char** argv) {
         return stats.ok ? 0 : 1;
     }
 
-    std::cerr << "[lvc] Unknown command: " << cmd << "\n";
+    std::cerr << "[vcli] Unknown command: " << cmd << "\n";
     print_usage();
     return 1;
 }

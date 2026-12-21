@@ -17,6 +17,10 @@ PFNGLGETERRORPROC getError = nullptr;
 PFNGLGETSTRINGPROC getString = nullptr;
 PFNGLREADPIXELSPROC readPixels = nullptr;
 PFNGLDRAWARRAYSPROC drawArrays = nullptr;
+PFNGLDRAWELEMENTSPROC drawElements = nullptr;
+PFNGLDEPTHMASKPROC depthMask = nullptr;
+PFNGLDEPTHFUNCPROC depthFunc = nullptr;
+PFNGLPOLYGONMODEPROC polygonMode = nullptr;
 
 PFNGLGENBUFFERSPROC genBuffers = nullptr;
 PFNGLDELETEBUFFERSPROC deleteBuffers = nullptr;
@@ -50,6 +54,7 @@ PFNGLGETUNIFORMLOCATIONPROC getUniformLocation = nullptr;
 PFNGLUNIFORM1IPROC uniform1i = nullptr;
 PFNGLUNIFORM1FPROC uniform1f = nullptr;
 PFNGLUNIFORM2FPROC uniform2f = nullptr;
+PFNGLUNIFORM3FPROC uniform3f = nullptr;
 PFNGLUNIFORM4FPROC uniform4f = nullptr;
 PFNGLUNIFORMMATRIX4FVPROC uniformMatrix4fv = nullptr;
 
@@ -68,11 +73,17 @@ PFNGLFRAMEBUFFERTEXTURE2DPROC framebufferTexture2D = nullptr;
 PFNGLCHECKFRAMEBUFFERSTATUSPROC checkFramebufferStatus = nullptr;
 PFNGLBLITFRAMEBUFFERPROC blitFramebuffer = nullptr;
 
+PFNGLGENRENDERBUFFERSPROC genRenderbuffers = nullptr;
+PFNGLDELETERENDERBUFFERSPROC deleteRenderbuffers = nullptr;
+PFNGLBINDRENDERBUFFERPROC bindRenderbuffer = nullptr;
+PFNGLRENDERBUFFERSTORAGEPROC renderbufferStorage = nullptr;
+PFNGLFRAMEBUFFERRENDERBUFFERPROC framebufferRenderbuffer = nullptr;
+
 template <typename T>
 static bool load_fn(T& out, const char* name) {
     out = reinterpret_cast<T>(glfwGetProcAddress(name));
     if (!out) {
-        std::cerr << "[lvc] Missing OpenGL function: " << name << "\n";
+        std::cerr << "[vcli] Missing OpenGL function: " << name << "\n";
         return false;
     }
     return true;
@@ -92,6 +103,10 @@ bool load() {
     ok &= load_fn(getString, "glGetString");
     ok &= load_fn(readPixels, "glReadPixels");
     ok &= load_fn(drawArrays, "glDrawArrays");
+    ok &= load_fn(drawElements, "glDrawElements");
+    ok &= load_fn(depthMask, "glDepthMask");
+    ok &= load_fn(depthFunc, "glDepthFunc");
+    ok &= load_fn(polygonMode, "glPolygonMode");
 
     ok &= load_fn(genBuffers, "glGenBuffers");
     ok &= load_fn(deleteBuffers, "glDeleteBuffers");
@@ -125,6 +140,7 @@ bool load() {
     ok &= load_fn(uniform1i, "glUniform1i");
     ok &= load_fn(uniform1f, "glUniform1f");
     ok &= load_fn(uniform2f, "glUniform2f");
+    ok &= load_fn(uniform3f, "glUniform3f");
     ok &= load_fn(uniform4f, "glUniform4f");
     ok &= load_fn(uniformMatrix4fv, "glUniformMatrix4fv");
 
@@ -142,6 +158,12 @@ bool load() {
     ok &= load_fn(framebufferTexture2D, "glFramebufferTexture2D");
     ok &= load_fn(checkFramebufferStatus, "glCheckFramebufferStatus");
     ok &= load_fn(blitFramebuffer, "glBlitFramebuffer");
+
+    ok &= load_fn(genRenderbuffers, "glGenRenderbuffers");
+    ok &= load_fn(deleteRenderbuffers, "glDeleteRenderbuffers");
+    ok &= load_fn(bindRenderbuffer, "glBindRenderbuffer");
+    ok &= load_fn(renderbufferStorage, "glRenderbufferStorage");
+    ok &= load_fn(framebufferRenderbuffer, "glFramebufferRenderbuffer");
 
     return ok;
 }

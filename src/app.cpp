@@ -130,8 +130,8 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     }
     renderer.preload_assets(render_proj);
 
-    // Offscreen Framebuffer Object (FBO) for deterministic resolution & fast readback
-    GLuint fbo = 0, fbo_tex = 0;
+    // Offscreen Framebuffer Object (FBO) + Depth Renderbuffer for 3D rendering
+    GLuint fbo = 0, fbo_tex = 0, depth_rbo = 0;
     gl::genFramebuffers(1, &fbo);
     gl::bindFramebuffer(GL_FRAMEBUFFER, fbo);
 
@@ -142,7 +142,13 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     gl::framebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, fbo_tex, 0);
 
+    gl::genRenderbuffers(1, &depth_rbo);
+    gl::bindRenderbuffer(GL_RENDERBUFFER, depth_rbo);
+    gl::renderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, out_w, out_h);
+    gl::framebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depth_rbo);
+
     if (gl::checkFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        gl::deleteRenderbuffers(1, &depth_rbo);
         gl::deleteTextures(1, &fbo_tex);
         gl::deleteFramebuffers(1, &fbo);
         glfwDestroyWindow(win);
@@ -176,6 +182,7 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     FFmpegEncoder encoder;
     if (!encoder.open(eopts, project)) {
         gl::deleteBuffers(2, pbos);
+        gl::deleteRenderbuffers(1, &depth_rbo);
         gl::deleteTextures(1, &fbo_tex);
         gl::deleteFramebuffers(1, &fbo);
         glfwDestroyWindow(win);
@@ -226,7 +233,7 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
 
         if (!cfg.json_output && (frame % std::max(1, fps / 2) == 0 || frame + 1 == total_frames)) {
             int pct = static_cast<int>(std::round(100.0 * (frame + 1) / total_frames));
-            std::cerr << "\r[lvc] Rendering " << (frame + 1) << "/" << total_frames
+            std::cerr << "\r[vcli] Rendering " << (frame + 1) << "/" << total_frames
                       << " (" << pct << "%)" << std::flush;
         }
 
@@ -258,6 +265,7 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     }
 
     gl::deleteBuffers(2, pbos);
+    gl::deleteRenderbuffers(1, &depth_rbo);
     gl::deleteTextures(1, &fbo_tex);
     gl::deleteFramebuffers(1, &fbo);
     renderer.destroy();
@@ -274,7 +282,7 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
 
 int run_preview(const Project& project, float scale) {
     if (!init_glfw_once()) {
-        std::cerr << "[lvc] Failed to initialize GLFW.\n";
+        std::cerr << "[vcli] Failed to initialize GLFW.\n";
         return 1;
     }
 
@@ -297,10 +305,10 @@ int run_preview(const Project& project, float scale) {
     glfwWindowHint(GLFW_VISIBLE, GLFW_TRUE);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
-    std::string title = "lvc preview — " + project.title + " [Space: Pause | Left/Right: Scrub | R: Restart | Esc: Quit]";
+    std::string title = "vcli preview — " + project.title + " [Space: Pause | Left/Right: Scrub | R: Restart | Esc: Quit]";
     GLFWwindow* win = glfwCreateWindow(win_w, win_h, title.c_str(), nullptr, nullptr);
     if (!win) {
-        std::cerr << "[lvc] Failed to create preview window.\n";
+        std::cerr << "[vcli] Failed to create preview window.\n";
         return 1;
     }
     glfwMakeContextCurrent(win);
@@ -318,8 +326,8 @@ int run_preview(const Project& project, float scale) {
     }
     renderer.preload_assets(project);
 
-    // For preview we render to an FBO at native project resolution and blit to the window
-    GLuint fbo = 0, fbo_tex = 0;
+    // For preview we render to an FBO (+ depth buffer for 3D) at native project resolution and blit to the window
+    GLuint fbo = 0, fbo_tex = 0, depth_rbo = 0;
     gl::genFramebuffers(1, &fbo);
     gl::bindFramebuffer(GL_FRAMEBUFFER, fbo);
     gl::genTextures(1, &fbo_tex);
@@ -328,6 +336,11 @@ int run_preview(const Project& project, float scale) {
     gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     gl::texParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     gl::framebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, fbo_tex, 0);
+
+    gl::genRenderbuffers(1, &depth_rbo);
+    gl::bindRenderbuffer(GL_RENDERBUFFER, depth_rbo);
+    gl::renderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, project.width, project.height);
+    gl::framebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depth_rbo);
 
     struct PreviewState {
         bool paused = false;
@@ -379,6 +392,7 @@ int run_preview(const Project& project, float scale) {
         glfwPollEvents();
     }
 
+    gl::deleteRenderbuffers(1, &depth_rbo);
     gl::deleteTextures(1, &fbo_tex);
     gl::deleteFramebuffers(1, &fbo);
     renderer.destroy();

@@ -39,18 +39,19 @@ jobs:
         shell: bash
         run: |
           if [ "${{ runner.os }}" = "Windows" ]; then
-            BIN=./build/Release/lvc.exe
+            BIN=./build/Release/vcli.exe
           else
-            BIN=./build/lvc
+            BIN=./build/vcli
           fi
           "$BIN" version
           "$BIN" schema > /dev/null
           "$BIN" docs > /dev/null
           "$BIN" validate examples/demo.lv --json
+          "$BIN" validate examples/demo3d.lv --json
           "$BIN" validate examples/shorts.lv --json
 
       - name: Test headless render on Linux (Xvfb)
         if: runner.os == 'Linux'
         run: |
-          xvfb-run -a ./build/lvc build examples/demo.lv -o /tmp/demo.mp4 --scale 0.5 --fps 15 --json
+          xvfb-run -a ./build/vcli build examples/demo.lv -o /tmp/demo.mp4 --scale 0.5 --fps 15 --json
           test -s /tmp/demo.mp4

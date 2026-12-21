@@ -2,6 +2,7 @@
 
 #include "font_atlas.hpp"
 #include "gl_loader.hpp"
+#include "mesh3d.hpp"
 #include "scene.hpp"
 
 #include <memory>
@@ -51,6 +52,11 @@ private:
     void draw_text(FontAtlas& font, const Element& elem, const EvaluatedElement& ev,
                    bool flip_y);
 
+    void draw_mesh3d(const Project& project, const EvaluatedCamera& cam,
+                     const Element& elem, const EvaluatedElement& ev, bool flip_y);
+
+    GpuMesh* get_mesh(const Project& project, const Element& elem);
+
     void build_ortho(float* m, bool flip_y) const;
 
     int width_ = 1280;
@@ -64,9 +70,11 @@ private:
     GLuint shape_prog_ = 0;
     GLuint image_prog_ = 0;
     GLuint text_prog_ = 0;
+    GLuint mesh3d_prog_ = 0;
 
     std::unordered_map<std::string, ImageTex> images_;
     std::unordered_map<std::string, std::unique_ptr<FontAtlas>> fonts_;
+    std::unordered_map<std::string, GpuMesh> meshes_;
     std::string fallback_font_path_;
 };
 

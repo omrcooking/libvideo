@@ -90,14 +90,37 @@ Easing parse_easing(const std::string& s, bool* ok = nullptr) {
 ElementType parse_element_type(const std::string& s, bool* ok = nullptr) {
     std::string k = to_lower(s);
     if (ok) *ok = true;
-    if (k == "rect" || k == "rectangle" || k == "box") return ElementType::Rect;
+    if (k == "rect" || k == "rectangle") return ElementType::Rect;
     if (k == "rounded_rect" || k == "rounded" || k == "card") return ElementType::RoundedRect;
     if (k == "circle" || k == "dot" || k == "ellipse") return ElementType::Circle;
     if (k == "line" || k == "stroke") return ElementType::Line;
     if (k == "text" || k == "label" || k == "title") return ElementType::Text;
     if (k == "image" || k == "img" || k == "photo") return ElementType::Image;
+    // 3D types
+    if (k == "box" || k == "cube" || k == "rect3d") return ElementType::Box;
+    if (k == "sphere" || k == "ball") return ElementType::Sphere;
+    if (k == "cylinder") return ElementType::Cylinder;
+    if (k == "cone" || k == "pyramid") return ElementType::Cone;
+    if (k == "torus" || k == "donut" || k == "ring3d") return ElementType::Torus;
+    if (k == "plane" || k == "floor" || k == "ground") return ElementType::Plane;
+    if (k == "mesh" || k == "model" || k == "obj") return ElementType::Mesh;
     if (ok) *ok = false;
     return ElementType::Rect;
+}
+
+static bool read_vec3(const json& j, const char* key, m3d::Vec3& out) {
+    if (!j.contains(key)) return false;
+    const auto& v = j[key];
+    if (v.is_array() && v.size() >= 3 && v[0].is_number() && v[1].is_number() && v[2].is_number()) {
+        out = {v[0].get<float>(), v[1].get<float>(), v[2].get<float>()};
+        return true;
+    }
+    if (v.is_number()) {
+        float s = v.get<float>();
+        out = {s, s, s};
+        return true;
+    }
+    return false;
 }
 
 Anchor parse_anchor(const std::string& s, bool* ok = nullptr) {
@@ -279,6 +302,75 @@ Element parse_element(const json& j, const std::string& path, double default_sta
         if (j.contains("fit") && j["fit"].is_string()) e.fit = parse_fit(j["fit"].get<std::string>());
     }
 
+    if (is_3d_type(e.type)) {
+        // Sensible 3D defaults (1-unit sizes instead of 100px!)
+        e.w = 1.0f; e.h = 1.0f; e.d = 1.0f; e.r = 0.6f;
+        if (e.type == ElementType::Plane) { e.w = 12.0f; e.d = 12.0f; }
+
+        if (j.contains("w") && j["w"].is_number()) e.w = j["w"].get<float>();
+        if (j.contains("width") && j["width"].is_number()) e.w = j["width"].get<float>();
+        if (j.contains("h") && j["h"].is_number()) e.h = j["h"].get<float>();
+        if (j.contains("height") && j["height"].is_number()) e.h = j["height"].get<float>();
+        if (j.contains("d") && j["d"].is_number()) e.d = j["d"].get<float>();
+        if (j.contains("depth") && j["depth"].is_number()) e.d = j["depth"].get<float>();
+        if (j.contains("r") && j["r"].is_number()) e.r = j["r"].get<float>();
+        if (j.contains("radius") && j["radius"].is_number()) e.r = j["radius"].get<float>();
+        if (j.contains("tube") && j["tube"].is_number()) e.tube = j["tube"].get<float>();
+        if (j.contains("segments") && j["segments"].is_number_integer()) e.segments = j["segments"].get<int>();
+
+        if (j.contains("size") && j["size"].is_array() && j["size"].size() >= 3) {
+            e.w = j["size"][0].get<float>();
+            e.h = j["size"][1].get<float>();
+            e.d = j["size"][2].get<float>();
+        } else if (j.contains("size") && j["size"].is_number()) {
+            float s = j["size"].get<float>();
+            e.w = e.h = e.d = s;
+        }
+
+        if (!read_vec3(j, "pos", e.pos)) {
+            if (j.contains("x") && j["x"].is_number()) e.pos.x = j["x"].get<float>();
+            if (j.contains("y") && j["y"].is_number()) e.pos.y = j["y"].get<float>();
+            if (j.contains("z_pos") && j["z_pos"].is_number()) e.pos.z = j["z_pos"].get<float>();
+        }
+        if (!read_vec3(j, "rot", e.rot)) {
+            if (j.contains("rot_x") && j["rot_x"].is_number()) e.rot.x = j["rot_x"].get<float>();
+            if (j.contains("rot_y") && j["rot_y"].is_number()) e.rot.y = j["rot_y"].get<float>();
+            if (j.contains("rot_z") && j["rot_z"].is_number()) e.rot.z = j["rot_z"].get<float>();
+        }
+        if (!read_vec3(j, "scale3", e.scale3)) {
+            if (j.contains("scale") && j["scale"].is_array()) {
+                read_vec3(j, "scale", e.scale3);
+            } else if (j.contains("scale") && j["scale"].is_number()) {
+                float s = j["scale"].get<float>();
+                e.scale3 = {s, s, s};
+            }
+        }
+        read_f("metallic", e.metallic);
+        read_f("roughness", e.roughness);
+        read_f("emissive_strength", e.emissive_strength);
+        if (j.contains("emissive") && j["emissive"].is_string()) {
+            bool ok_e = false;
+            Color ec = parse_color(j["emissive"].get<std::string>(), &ok_e);
+            if (ok_e) {
+                e.emissive = ec;
+                if (e.emissive_strength <= 0.0f) e.emissive_strength = 1.0f;
+            }
+        }
+        if (j.contains("wireframe") && j["wireframe"].is_boolean()) {
+            e.wireframe = j["wireframe"].get<bool>();
+        }
+        if (e.type == ElementType::Mesh) {
+            if (j.contains("src") && j["src"].is_string()) e.src = j["src"].get<std::string>();
+            else push_err(diags, path + ".src", "3D mesh element missing 'src' (.obj path)");
+            if (!e.src.empty()) {
+                std::string resolved = resolve_asset_path(proj.base_dir, e.src);
+                if (!fs::exists(resolved)) {
+                    push_err(diags, path + ".src", "OBJ mesh file not found: " + resolved);
+                }
+            }
+        }
+    }
+
     if (j.contains("relative_keyframes") && j["relative_keyframes"].is_boolean()) {
         e.relative_keyframes = j["relative_keyframes"].get<bool>();
     }
@@ -331,6 +423,14 @@ Element parse_element(const json& j, const std::string& path, double default_sta
                 Color c = parse_color(kj["color2"].get<std::string>(), &ok_c);
                 if (ok_c) kf.color2 = c;
             }
+            m3d::Vec3 tmp3;
+            if (read_vec3(kj, "pos", tmp3)) kf.pos = tmp3;
+            if (read_vec3(kj, "rot", tmp3)) kf.rot = tmp3;
+            if (read_vec3(kj, "scale3", tmp3)) kf.scale3 = tmp3;
+            else if (kj.contains("scale") && kj["scale"].is_array() && read_vec3(kj, "scale", tmp3)) kf.scale3 = tmp3;
+            opt_f("metallic", kf.metallic);
+            opt_f("roughness", kf.roughness);
+            opt_f("emissive_strength", kf.emissive_strength);
             e.keyframes.push_back(kf);
         }
         std::sort(e.keyframes.begin(), e.keyframes.end(), [](const Keyframe& a, const Keyframe& b) {
@@ -416,7 +516,7 @@ LoadResult load_project(const std::string& file_path) {
 
     if (!fs::exists(fp)) {
         push_err(res.diagnostics, file_path, "File does not exist",
-                 "Create one with: lvc init " + file_path);
+                 "Create one with: vcli init " + file_path);
         return res;
     }
 
@@ -434,7 +534,7 @@ LoadResult load_project(const std::string& file_path) {
         doc = json::parse(cleaned);
     } catch (const json::parse_error& ex) {
         push_err(res.diagnostics, file_path, std::string("JSON parse error: ") + ex.what(),
-                 "Check commas, quotes, and brackets. Run `lvc schema` for the full .lv specification.");
+                 "Check commas, quotes, and brackets. Run `vcli schema` for the full .lv specification.");
         return res;
     }
 
@@ -581,6 +681,64 @@ LoadResult load_project(const std::string& file_path) {
         }
     }
 
+    // Parse optional 3D camera
+    if (doc.contains("camera") && doc["camera"].is_object()) {
+        const auto& cj = doc["camera"];
+        read_vec3(cj, "pos", p.camera.pos);
+        read_vec3(cj, "target", p.camera.target);
+        read_vec3(cj, "up", p.camera.up);
+        if (cj.contains("fov") && cj["fov"].is_number()) p.camera.fov = cj["fov"].get<float>();
+        if (cj.contains("near") && cj["near"].is_number()) p.camera.near_plane = cj["near"].get<float>();
+        if (cj.contains("far") && cj["far"].is_number()) p.camera.far_plane = cj["far"].get<float>();
+        if (cj.contains("keyframes") && cj["keyframes"].is_array()) {
+            for (const auto& kj : cj["keyframes"]) {
+                if (!kj.is_object() || !kj.contains("t") || !kj["t"].is_number()) continue;
+                CameraKeyframe ck;
+                ck.t = kj["t"].get<double>();
+                if (kj.contains("easing") && kj["easing"].is_string()) {
+                    ck.easing = parse_easing(kj["easing"].get<std::string>());
+                }
+                m3d::Vec3 v;
+                if (read_vec3(kj, "pos", v)) ck.pos = v;
+                if (read_vec3(kj, "target", v)) ck.target = v;
+                if (kj.contains("fov") && kj["fov"].is_number()) ck.fov = kj["fov"].get<float>();
+                p.camera.keyframes.push_back(ck);
+            }
+            std::sort(p.camera.keyframes.begin(), p.camera.keyframes.end(),
+                      [](const CameraKeyframe& a, const CameraKeyframe& b) { return a.t < b.t; });
+        }
+    }
+
+    // Parse optional 3D lights
+    if (doc.contains("ambient") && doc["ambient"].is_number()) {
+        p.ambient = doc["ambient"].get<float>();
+    }
+    if (doc.contains("lights") && doc["lights"].is_array()) {
+        for (const auto& lj : doc["lights"]) {
+            if (!lj.is_object()) continue;
+            Light l;
+            if (lj.contains("type") && lj["type"].is_string()) {
+                l.is_point = (to_lower(lj["type"].get<std::string>()) == "point");
+            }
+            read_vec3(lj, "pos", l.pos);
+            read_vec3(lj, "dir", l.pos);
+            if (lj.contains("color") && lj["color"].is_string()) {
+                bool ok_c = false;
+                Color c = parse_color(lj["color"].get<std::string>(), &ok_c);
+                if (ok_c) l.color = c;
+            }
+            if (lj.contains("intensity") && lj["intensity"].is_number()) {
+                l.intensity = lj["intensity"].get<float>();
+            }
+            p.lights.push_back(l);
+        }
+    } else {
+        // Default 3-point studio lighting so 3D scenes look great automatically
+        p.lights.push_back({false, {4.0f, 6.0f, 5.0f},  {1.0f, 0.97f, 0.93f, 1.0f}, 1.25f}); // Key
+        p.lights.push_back({false, {-5.0f, 2.5f, 3.0f}, {0.45f, 0.72f, 1.0f, 1.0f}, 0.55f}); // Cool fill
+        p.lights.push_back({false, {0.0f, 3.0f, -6.0f}, {0.95f, 0.55f, 1.0f, 1.0f}, 0.65f}); // Rim
+    }
+
     // Stable sort elements by z-order
     std::stable_sort(p.elements.begin(), p.elements.end(), [](const Element& a, const Element& b) {
         return a.z < b.z;
@@ -612,9 +770,50 @@ static T sample_prop(double t, const T& base_val, const std::vector<Keyframe>& k
     float u = apply_easing(next->easing, static_cast<float>((t - prev->t) / span));
     if constexpr (std::is_same_v<T, Color>) {
         return lerp_color(*(prev->*field), *(next->*field), u);
+    } else if constexpr (std::is_same_v<T, m3d::Vec3>) {
+        return m3d::lerp(*(prev->*field), *(next->*field), u);
     } else {
         return lerp(*(prev->*field), *(next->*field), u);
     }
+}
+
+template <typename T, typename KF>
+static T sample_kf_prop(double t, const T& base_val, const std::vector<KF>& kfs,
+                        const std::optional<T> KF::* field) {
+    const KF* prev = nullptr;
+    const KF* next = nullptr;
+    for (const auto& kf : kfs) {
+        if (!(kf.*field).has_value()) continue;
+        if (kf.t <= t) prev = &kf;
+        else if (!next) { next = &kf; break; }
+    }
+    if (!prev && !next) return base_val;
+    if (prev && !next) return *(prev->*field);
+    if (!prev && next) return *(next->*field);
+    double span = next->t - prev->t;
+    if (span <= 1e-6) return *(next->*field);
+    float u = apply_easing(next->easing, static_cast<float>((t - prev->t) / span));
+    if constexpr (std::is_same_v<T, m3d::Vec3>) {
+        return m3d::lerp(*(prev->*field), *(next->*field), u);
+    } else {
+        return lerp(*(prev->*field), *(next->*field), u);
+    }
+}
+
+EvaluatedCamera evaluate_camera(const Camera& cam, double time_sec) {
+    EvaluatedCamera out;
+    out.pos = cam.pos;
+    out.target = cam.target;
+    out.up = cam.up;
+    out.fov = cam.fov;
+    out.near_plane = cam.near_plane;
+    out.far_plane = cam.far_plane;
+    if (cam.keyframes.empty()) return out;
+
+    out.pos = sample_kf_prop<m3d::Vec3>(time_sec, cam.pos, cam.keyframes, &CameraKeyframe::pos);
+    out.target = sample_kf_prop<m3d::Vec3>(time_sec, cam.target, cam.keyframes, &CameraKeyframe::target);
+    out.fov = std::clamp(sample_kf_prop<float>(time_sec, cam.fov, cam.keyframes, &CameraKeyframe::fov), 10.0f, 120.0f);
+    return out;
 }
 
 EvaluatedElement evaluate_element(const Element& elem, double time_sec) {
@@ -657,6 +856,13 @@ EvaluatedElement evaluate_element(const Element& elem, double time_sec) {
     if (elem.color2.has_value()) {
         out.color2 = sample_prop<Color>(t, *elem.color2, elem.keyframes, &Keyframe::color2, true);
     }
+
+    out.pos = sample_prop<m3d::Vec3>(t, elem.pos, elem.keyframes, &Keyframe::pos);
+    out.rot = sample_prop<m3d::Vec3>(t, elem.rot, elem.keyframes, &Keyframe::rot);
+    out.scale3 = sample_prop<m3d::Vec3>(t, elem.scale3, elem.keyframes, &Keyframe::scale3);
+    out.metallic = std::clamp(sample_prop<float>(t, elem.metallic, elem.keyframes, &Keyframe::metallic), 0.0f, 1.0f);
+    out.roughness = std::clamp(sample_prop<float>(t, elem.roughness, elem.keyframes, &Keyframe::roughness), 0.05f, 1.0f);
+    out.emissive_strength = std::max(0.0f, sample_prop<float>(t, elem.emissive_strength, elem.keyframes, &Keyframe::emissive_strength));
 
     return out;
 }

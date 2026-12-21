@@ -1,5 +1,7 @@
 #pragma once
 
+#include "math3d.hpp"
+
 #include <optional>
 #include <string>
 #include <vector>
@@ -29,8 +31,23 @@ enum class ElementType {
     Circle,
     Line,
     Text,
-    Image
+    Image,
+    // 3D primitives & Wavefront OBJ mesh
+    Box,
+    Sphere,
+    Cylinder,
+    Cone,
+    Torus,
+    Plane,
+    Mesh
 };
+
+inline bool is_3d_type(ElementType t) {
+    return t == ElementType::Box || t == ElementType::Sphere ||
+           t == ElementType::Cylinder || t == ElementType::Cone ||
+           t == ElementType::Torus || t == ElementType::Plane ||
+           t == ElementType::Mesh;
+}
 
 enum class Anchor {
     TopLeft,
@@ -75,6 +92,14 @@ struct Keyframe {
     std::optional<float> font_size;
     std::optional<Color> color;
     std::optional<Color> color2;
+
+    // 3D keyframe properties
+    std::optional<m3d::Vec3> pos;
+    std::optional<m3d::Vec3> rot;
+    std::optional<m3d::Vec3> scale3;
+    std::optional<float> metallic;
+    std::optional<float> roughness;
+    std::optional<float> emissive_strength;
 };
 
 struct Element {
@@ -113,9 +138,22 @@ struct Element {
     float line_height = 1.25f;
     float max_width = 0.0f; // 0 = no auto-wrap
 
-    // Image
+    // Image / Mesh (.obj)
     std::string src;
     FitMode fit = FitMode::Cover;
+
+    // 3D transform & material
+    m3d::Vec3 pos{0.0f, 0.0f, 0.0f};
+    m3d::Vec3 rot{0.0f, 0.0f, 0.0f};      // degrees (rx, ry, rz)
+    m3d::Vec3 scale3{1.0f, 1.0f, 1.0f};
+    float d = 1.0f;                       // depth for box/plane
+    float tube = 0.22f;                   // minor radius for torus
+    int segments = 32;
+    float metallic = 0.15f;
+    float roughness = 0.45f;
+    std::optional<Color> emissive;
+    float emissive_strength = 0.0f;
+    bool wireframe = false;
 
     // Keyframes
     bool relative_keyframes = false;
@@ -139,6 +177,48 @@ struct EvaluatedElement {
     float font_size = 48.0f;
     Color color;
     std::optional<Color> color2;
+
+    // 3D
+    m3d::Vec3 pos;
+    m3d::Vec3 rot;
+    m3d::Vec3 scale3{1.0f, 1.0f, 1.0f};
+    float metallic = 0.15f;
+    float roughness = 0.45f;
+    float emissive_strength = 0.0f;
+};
+
+struct CameraKeyframe {
+    double t = 0.0;
+    Easing easing = Easing::Linear;
+    std::optional<m3d::Vec3> pos;
+    std::optional<m3d::Vec3> target;
+    std::optional<float> fov;
+};
+
+struct Camera {
+    m3d::Vec3 pos{0.0f, 2.2f, 7.0f};
+    m3d::Vec3 target{0.0f, 0.0f, 0.0f};
+    m3d::Vec3 up{0.0f, 1.0f, 0.0f};
+    float fov = 45.0f;
+    float near_plane = 0.1f;
+    float far_plane = 200.0f;
+    std::vector<CameraKeyframe> keyframes;
+};
+
+struct EvaluatedCamera {
+    m3d::Vec3 pos;
+    m3d::Vec3 target;
+    m3d::Vec3 up;
+    float fov = 45.0f;
+    float near_plane = 0.1f;
+    float far_plane = 200.0f;
+};
+
+struct Light {
+    bool is_point = false; // false = directional, true = point
+    m3d::Vec3 pos{4.0f, 6.0f, 5.0f}; // direction vector when directional
+    Color color{1.0f, 0.98f, 0.95f, 1.0f};
+    float intensity = 1.0f;
 };
 
 struct AudioTrack {
@@ -168,6 +248,11 @@ struct Project {
 
     std::vector<Element> elements;
     std::vector<AudioTrack> audio;
+
+    // 3D scene settings
+    Camera camera;
+    std::vector<Light> lights;
+    float ambient = 0.22f;
 };
 
 struct Diagnostic {
@@ -189,5 +274,6 @@ std::string resolve_asset_path(const std::string& base_dir, const std::string& p
 
 LoadResult load_project(const std::string& file_path);
 EvaluatedElement evaluate_element(const Element& elem, double time_sec);
+EvaluatedCamera evaluate_camera(const Camera& cam, double time_sec);
 
 } // namespace lv

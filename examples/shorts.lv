@@ -41,7 +41,7 @@
           "anchor": "center",
           "x": 540,
           "y": 1060,
-          "text": "lvc build short.lv",
+          "text": "vcli build short.lv",
           "font_size": 68,
           "color": "#ECFDF5",
           "align": "center"

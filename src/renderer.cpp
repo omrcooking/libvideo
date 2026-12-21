@@ -24,7 +24,7 @@ GLuint compile_shader(GLenum type, const char* src, const char* label) {
     if (!ok) {
         char log[1024] = {};
         gl::getShaderInfoLog(s, sizeof(log) - 1, nullptr, log);
-        std::cerr << "[lvc] Shader compile error (" << label << "): " << log << "\n";
+        std::cerr << "[vcli] Shader compile error (" << label << "): " << log << "\n";
         gl::deleteShader(s);
         return 0;
     }
@@ -50,7 +50,7 @@ GLuint link_program(const char* vs_src, const char* fs_src, const char* label) {
     if (!ok) {
         char log[1024] = {};
         gl::getProgramInfoLog(p, sizeof(log) - 1, nullptr, log);
-        std::cerr << "[lvc] Shader link error (" << label << "): " << log << "\n";
+        std::cerr << "[vcli] Shader link error (" << label << "): " << log << "\n";
         gl::deleteProgram(p);
         return 0;
     }
@@ -233,6 +233,95 @@ void main() {
 }
 )GLSL";
 
+// --- 3D Studio Lighting Shaders ---
+
+const char* kMesh3DVS = R"GLSL(
+#version 330 core
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec3 aNormal;
+layout (location = 2) in vec2 aUV;
+
+uniform mat4 uModel;
+uniform mat4 uViewProj;
+
+out vec3 vWorldPos;
+out vec3 vNormal;
+out vec2 vUV;
+
+void main() {
+    vec4 wp = uModel * vec4(aPos, 1.0);
+    vWorldPos = wp.xyz;
+    vNormal = mat3(transpose(inverse(uModel))) * aNormal;
+    vUV = aUV;
+    gl_Position = uViewProj * wp;
+}
+)GLSL";
+
+const char* kMesh3DFS = R"GLSL(
+#version 330 core
+in vec3 vWorldPos;
+in vec3 vNormal;
+in vec2 vUV;
+
+uniform vec3 uCamPos;
+uniform vec4 uAlbedo;
+uniform float uMetallic;
+uniform float uRoughness;
+uniform vec3 uEmissive;
+uniform float uAmbient;
+uniform float uOpacity;
+
+uniform int uLightCount;
+uniform vec3 uLightPos[4];
+uniform vec3 uLightColor[4];
+uniform int uLightIsPoint[4]; // 0 = dir, 1 = point
+
+out vec4 FragColor;
+
+void main() {
+    vec3 N = normalize(vNormal);
+    if (!gl_FrontFacing) N = -N;
+    vec3 V = normalize(uCamPos - vWorldPos);
+
+    vec3 base = uAlbedo.rgb;
+    vec3 color = base * uAmbient;
+
+    float shininess = mix(180.0, 6.0, uRoughness * uRoughness);
+    vec3 specTint = mix(vec3(0.06), base, uMetallic);
+    vec3 diffScale = base * (1.0 - uMetallic * 0.72);
+
+    for (int i = 0; i < uLightCount && i < 4; ++i) {
+        vec3 L;
+        float atten = 1.0;
+        if (uLightIsPoint[i] == 1) {
+            vec3 toL = uLightPos[i] - vWorldPos;
+            float dist = length(toL);
+            L = toL / max(dist, 1e-4);
+            atten = 1.0 / (1.0 + 0.045 * dist + 0.0075 * dist * dist);
+        } else {
+            L = normalize(uLightPos[i]);
+        }
+        float NdotL = max(dot(N, L), 0.0);
+        vec3 H = normalize(L + V);
+        float spec = pow(max(dot(N, H), 0.0), shininess) * mix(0.35, 1.4, uMetallic + (1.0 - uRoughness) * 0.5);
+        color += (diffScale * NdotL + specTint * spec) * uLightColor[i] * atten;
+    }
+
+    // Subtle Fresnel rim light for crisp 3D silhouettes
+    float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+    color += mix(vec3(0.18, 0.28, 0.45), base, 0.4) * fres * 0.55;
+
+    color += uEmissive;
+
+    // Soft ACES-ish tone curve
+    color = color / (color + vec3(0.85)) * 1.15;
+
+    float a = uAlbedo.a * uOpacity;
+    if (a <= 0.002) discard;
+    FragColor = vec4(clamp(color, 0.0, 1.0), a);
+}
+)GLSL";
+
 } // namespace
 
 Renderer::~Renderer() {
@@ -240,10 +329,11 @@ Renderer::~Renderer() {
 }
 
 bool Renderer::create_shaders() {
-    shape_prog_ = link_program(kQuadVS, kShapeFS, "shape");
-    image_prog_ = link_program(kQuadVS, kImageFS, "image");
-    text_prog_  = link_program(kTextVS, kTextFS, "text");
-    return shape_prog_ && image_prog_ && text_prog_;
+    shape_prog_  = link_program(kQuadVS, kShapeFS, "shape");
+    image_prog_  = link_program(kQuadVS, kImageFS, "image");
+    text_prog_   = link_program(kTextVS, kTextFS, "text");
+    mesh3d_prog_ = link_program(kMesh3DVS, kMesh3DFS, "mesh3d");
+    return shape_prog_ && image_prog_ && text_prog_ && mesh3d_prog_;
 }
 
 bool Renderer::init(int width, int height) {
@@ -297,6 +387,10 @@ void Renderer::destroy() {
         if (img.id) gl::deleteTextures(1, &img.id);
     }
     images_.clear();
+    for (auto& [k, m] : meshes_) {
+        m.destroy();
+    }
+    meshes_.clear();
     fonts_.clear();
 
     if (quad_vbo_) { gl::deleteBuffers(1, &quad_vbo_); quad_vbo_ = 0; }
@@ -304,9 +398,10 @@ void Renderer::destroy() {
     if (text_vbo_) { gl::deleteBuffers(1, &text_vbo_); text_vbo_ = 0; }
     if (text_vao_) { gl::deleteVertexArrays(1, &text_vao_); text_vao_ = 0; }
 
-    if (shape_prog_) { gl::deleteProgram(shape_prog_); shape_prog_ = 0; }
-    if (image_prog_) { gl::deleteProgram(image_prog_); image_prog_ = 0; }
-    if (text_prog_)  { gl::deleteProgram(text_prog_);  text_prog_ = 0; }
+    if (shape_prog_)  { gl::deleteProgram(shape_prog_);  shape_prog_ = 0; }
+    if (image_prog_)  { gl::deleteProgram(image_prog_);  image_prog_ = 0; }
+    if (text_prog_)   { gl::deleteProgram(text_prog_);   text_prog_ = 0; }
+    if (mesh3d_prog_) { gl::deleteProgram(mesh3d_prog_); mesh3d_prog_ = 0; }
 }
 
 ImageTex* Renderer::get_image(const std::string& resolved_path) {
@@ -317,7 +412,7 @@ ImageTex* Renderer::get_image(const std::string& resolved_path) {
     stbi_set_flip_vertically_on_load(0);
     unsigned char* pixels = stbi_load(resolved_path.c_str(), &w, &h, &ch, 4);
     if (!pixels) {
-        std::cerr << "[lvc] Failed to load image: " << resolved_path << "\n";
+        std::cerr << "[vcli] Failed to load image: " << resolved_path << "\n";
         images_[resolved_path] = ImageTex{};
         return &images_[resolved_path];
     }
@@ -345,10 +440,10 @@ FontAtlas* Renderer::get_font(const std::string& resolved_path) {
     auto atlas = std::make_unique<FontAtlas>();
     if (!atlas->load(key, 64.0f)) {
         if (key != fallback_font_path_ && !fallback_font_path_.empty()) {
-            std::cerr << "[lvc] Font failed (" << key << "), using system fallback.\n";
+            std::cerr << "[vcli] Font failed (" << key << "), using system fallback.\n";
             return get_font(fallback_font_path_);
         }
-        std::cerr << "[lvc] Warning: no TTF font available for text rendering.\n";
+        std::cerr << "[vcli] Warning: no TTF font available for text rendering.\n";
     }
     FontAtlas* ptr = atlas.get();
     fonts_[key] = std::move(atlas);
@@ -366,11 +461,99 @@ void Renderer::preload_assets(const Project& project) {
             } else {
                 needs_default_font = true;
             }
+        } else if (is_3d_type(e.type)) {
+            get_mesh(project, e);
         }
     }
     if (needs_default_font) {
         get_font(project.default_font.empty() ? "" : resolve_asset_path(project.base_dir, project.default_font));
     }
+}
+
+GpuMesh* Renderer::get_mesh(const Project& project, const Element& elem) {
+    std::string key;
+    if (elem.type == ElementType::Mesh) {
+        key = "obj:" + resolve_asset_path(project.base_dir, elem.src);
+    } else if (elem.type == ElementType::Box) {
+        key = "box:" + std::to_string(elem.w) + "," + std::to_string(elem.h) + "," + std::to_string(elem.d);
+    } else if (elem.type == ElementType::Sphere) {
+        key = "sph:" + std::to_string(elem.r) + "," + std::to_string(elem.segments);
+    } else if (elem.type == ElementType::Cylinder) {
+        key = "cyl:" + std::to_string(elem.r) + "," + std::to_string(elem.h) + "," + std::to_string(elem.segments);
+    } else if (elem.type == ElementType::Cone) {
+        key = "cone:" + std::to_string(elem.r) + "," + std::to_string(elem.h) + "," + std::to_string(elem.segments);
+    } else if (elem.type == ElementType::Torus) {
+        key = "tor:" + std::to_string(elem.r) + "," + std::to_string(elem.tube) + "," + std::to_string(elem.segments);
+    } else if (elem.type == ElementType::Plane) {
+        key = "pln:" + std::to_string(elem.w) + "," + std::to_string(elem.d);
+    }
+
+    auto it = meshes_.find(key);
+    if (it != meshes_.end()) return &it->second;
+
+    MeshData md;
+    switch (elem.type) {
+        case ElementType::Box:      md = make_box_mesh(elem.w, elem.h, elem.d); break;
+        case ElementType::Sphere:   md = make_sphere_mesh(elem.r, elem.segments, std::max(10, elem.segments * 2 / 3)); break;
+        case ElementType::Cylinder: md = make_cylinder_mesh(elem.r, elem.h, elem.segments); break;
+        case ElementType::Cone:     md = make_cone_mesh(elem.r, elem.h, elem.segments); break;
+        case ElementType::Torus:    md = make_torus_mesh(elem.r, elem.tube, elem.segments, std::max(10, elem.segments / 2)); break;
+        case ElementType::Plane:    md = make_plane_mesh(elem.w, elem.d); break;
+        case ElementType::Mesh: {
+            std::string resolved = resolve_asset_path(project.base_dir, elem.src);
+            if (!load_obj_mesh(resolved, md)) {
+                std::cerr << "[vcli] Failed to load OBJ mesh: " << resolved << "\n";
+            }
+            break;
+        }
+        default: break;
+    }
+
+    meshes_[key] = upload_mesh(md);
+    return &meshes_[key];
+}
+
+void Renderer::draw_mesh3d(const Project& project, const EvaluatedCamera& cam,
+                           const Element& elem, const EvaluatedElement& ev, bool flip_y) {
+    GpuMesh* mesh = get_mesh(project, elem);
+    if (!mesh || mesh->index_count == 0) return;
+
+    float aspect = static_cast<float>(width_) / std::max(1.0f, static_cast<float>(height_));
+    m3d::Mat4 proj = m3d::Mat4::perspective(cam.fov, aspect, cam.near_plane, cam.far_plane, flip_y);
+    m3d::Mat4 view = m3d::Mat4::look_at(cam.pos, cam.target, cam.up);
+    m3d::Mat4 vp = m3d::Mat4::multiply(proj, view);
+    m3d::Mat4 model = m3d::Mat4::trs(ev.pos, ev.rot, ev.scale3);
+
+    gl::useProgram(mesh3d_prog_);
+    gl::uniformMatrix4fv(gl::getUniformLocation(mesh3d_prog_, "uModel"), 1, GL_FALSE, model.m);
+    gl::uniformMatrix4fv(gl::getUniformLocation(mesh3d_prog_, "uViewProj"), 1, GL_FALSE, vp.m);
+    gl::uniform3f(gl::getUniformLocation(mesh3d_prog_, "uCamPos"), cam.pos.x, cam.pos.y, cam.pos.z);
+    gl::uniform4f(gl::getUniformLocation(mesh3d_prog_, "uAlbedo"), ev.color.r, ev.color.g, ev.color.b, ev.color.a);
+    gl::uniform1f(gl::getUniformLocation(mesh3d_prog_, "uMetallic"), ev.metallic);
+    gl::uniform1f(gl::getUniformLocation(mesh3d_prog_, "uRoughness"), ev.roughness);
+    gl::uniform1f(gl::getUniformLocation(mesh3d_prog_, "uAmbient"), project.ambient);
+    gl::uniform1f(gl::getUniformLocation(mesh3d_prog_, "uOpacity"), ev.opacity);
+
+    Color em = elem.emissive.value_or(Color{0, 0, 0, 1});
+    float es = elem.emissive.has_value() ? ev.emissive_strength : 0.0f;
+    gl::uniform3f(gl::getUniformLocation(mesh3d_prog_, "uEmissive"), em.r * es, em.g * es, em.b * es);
+
+    int lcount = std::min(4, static_cast<int>(project.lights.size()));
+    gl::uniform1i(gl::getUniformLocation(mesh3d_prog_, "uLightCount"), lcount);
+    for (int i = 0; i < lcount; ++i) {
+        const auto& l = project.lights[i];
+        std::string idx = "[" + std::to_string(i) + "]";
+        gl::uniform3f(gl::getUniformLocation(mesh3d_prog_, ("uLightPos" + idx).c_str()), l.pos.x, l.pos.y, l.pos.z);
+        gl::uniform3f(gl::getUniformLocation(mesh3d_prog_, ("uLightColor" + idx).c_str()),
+                      l.color.r * l.intensity, l.color.g * l.intensity, l.color.b * l.intensity);
+        gl::uniform1i(gl::getUniformLocation(mesh3d_prog_, ("uLightIsPoint" + idx).c_str()), l.is_point ? 1 : 0);
+    }
+
+    if (elem.wireframe) gl::polygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    gl::bindVertexArray(mesh->vao);
+    gl::drawElements(GL_TRIANGLES, mesh->index_count, GL_UNSIGNED_INT, nullptr);
+    gl::bindVertexArray(0);
+    if (elem.wireframe) gl::polygonMode(GL_FRONT_AND_BACK, GL_FILL);
 }
 
 void Renderer::build_ortho(float* m, bool flip_y) const {
@@ -565,10 +748,13 @@ void Renderer::draw_text(FontAtlas& font, const Element& elem, const EvaluatedEl
 
 void Renderer::render_frame(const Project& project, double time_sec, bool flip_y) {
     gl::viewport(0, 0, width_, height_);
+    gl::depthMask(GL_TRUE); // Must be TRUE for glClear(GL_DEPTH_BUFFER_BIT) to clear depth buffer!
     gl::clearColor(project.background.r, project.background.g, project.background.b, project.background.a);
-    gl::clear(GL_COLOR_BUFFER_BIT);
+    gl::clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    // Optional project-level background gradient
+    // Optional project-level background gradient (drawn behind everything without depth write)
+    gl::disable(GL_DEPTH_TEST);
+    gl::depthMask(GL_FALSE);
     if (project.background2.has_value()) {
         draw_shape_sdf(width_ * 0.5f, height_ * 0.5f,
                        static_cast<float>(width_), static_cast<float>(height_),
@@ -576,7 +762,33 @@ void Renderer::render_frame(const Project& project, double time_sec, bool flip_y
                        project.background_angle, 0.0f, project.background, 1.0f, flip_y);
     }
 
+    // --- Pass 1: 3D Objects with Depth Buffer ---
+    bool any_3d = false;
     for (const auto& elem : project.elements) {
+        if (is_3d_type(elem.type) && time_sec >= elem.start && time_sec <= elem.end) {
+            any_3d = true;
+            break;
+        }
+    }
+    if (any_3d) {
+        EvaluatedCamera cam = evaluate_camera(project.camera, time_sec);
+        gl::enable(GL_DEPTH_TEST);
+        gl::depthFunc(GL_LESS);
+        gl::depthMask(GL_TRUE);
+        for (const auto& elem : project.elements) {
+            if (!is_3d_type(elem.type)) continue;
+            if (time_sec < elem.start || time_sec > elem.end) continue;
+            EvaluatedElement ev = evaluate_element(elem, time_sec);
+            if (ev.opacity <= 0.001f) continue;
+            draw_mesh3d(project, cam, elem, ev, flip_y);
+        }
+        gl::disable(GL_DEPTH_TEST);
+        gl::depthMask(GL_FALSE);
+    }
+
+    // --- Pass 2: 2D UI / Text / Images Overlay ---
+    for (const auto& elem : project.elements) {
+        if (is_3d_type(elem.type)) continue;
         if (time_sec < elem.start || time_sec > elem.end) continue;
 
         EvaluatedElement ev = evaluate_element(elem, time_sec);
@@ -632,6 +844,7 @@ void Renderer::render_frame(const Project& project, double time_sec, bool flip_y
                 if (font) draw_text(*font, elem, ev, flip_y);
                 break;
             }
+            default: break;
         }
     }
 }

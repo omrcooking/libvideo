@@ -40,8 +40,14 @@ constexpr GLbitfield GL_DEPTH_BUFFER_BIT = 0x00000100;
 
 constexpr GLenum GL_NO_ERROR = 0;
 constexpr GLenum GL_TRIANGLES = 0x0004;
+constexpr GLenum GL_UNSIGNED_INT = 0x1405;
+constexpr GLenum GL_FRONT_AND_BACK = 0x0408;
+constexpr GLenum GL_LINE = 0x1B01;
+constexpr GLenum GL_FILL = 0x1B02;
+constexpr GLenum GL_LESS = 0x0201;
 constexpr GLenum GL_BLEND = 0x0BE2;
 constexpr GLenum GL_DEPTH_TEST = 0x0B71;
+constexpr GLenum GL_CULL_FACE = 0x0B44;
 constexpr GLenum GL_SRC_ALPHA = 0x0302;
 constexpr GLenum GL_ONE_MINUS_SRC_ALPHA = 0x0303;
 constexpr GLenum GL_ONE = 1;
@@ -76,7 +82,10 @@ constexpr GLenum GL_COMPILE_STATUS = 0x8B81;
 constexpr GLenum GL_LINK_STATUS = 0x8B82;
 
 constexpr GLenum GL_FRAMEBUFFER = 0x8D40;
+constexpr GLenum GL_RENDERBUFFER = 0x8D41;
+constexpr GLenum GL_DEPTH_COMPONENT24 = 0x81A6;
 constexpr GLenum GL_COLOR_ATTACHMENT0 = 0x8CE0;
+constexpr GLenum GL_DEPTH_ATTACHMENT = 0x8D00;
 constexpr GLenum GL_FRAMEBUFFER_COMPLETE = 0x8CD5;
 constexpr GLenum GL_READ_FRAMEBUFFER = 0x8CA8;
 constexpr GLenum GL_DRAW_FRAMEBUFFER = 0x8CA9;
@@ -100,6 +109,10 @@ using PFNGLGETERRORPROC = GLenum (LV_APIENTRY*)();
 using PFNGLGETSTRINGPROC = const GLubyte* (LV_APIENTRY*)(GLenum);
 using PFNGLREADPIXELSPROC = void (LV_APIENTRY*)(GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void*);
 using PFNGLDRAWARRAYSPROC = void (LV_APIENTRY*)(GLenum, GLint, GLsizei);
+using PFNGLDRAWELEMENTSPROC = void (LV_APIENTRY*)(GLenum, GLsizei, GLenum, const void*);
+using PFNGLDEPTHMASKPROC = void (LV_APIENTRY*)(GLboolean);
+using PFNGLDEPTHFUNCPROC = void (LV_APIENTRY*)(GLenum);
+using PFNGLPOLYGONMODEPROC = void (LV_APIENTRY*)(GLenum, GLenum);
 
 using PFNGLGENBUFFERSPROC = void (LV_APIENTRY*)(GLsizei, GLuint*);
 using PFNGLDELETEBUFFERSPROC = void (LV_APIENTRY*)(GLsizei, const GLuint*);
@@ -133,6 +146,7 @@ using PFNGLGETUNIFORMLOCATIONPROC = GLint (LV_APIENTRY*)(GLuint, const GLchar*);
 using PFNGLUNIFORM1IPROC = void (LV_APIENTRY*)(GLint, GLint);
 using PFNGLUNIFORM1FPROC = void (LV_APIENTRY*)(GLint, GLfloat);
 using PFNGLUNIFORM2FPROC = void (LV_APIENTRY*)(GLint, GLfloat, GLfloat);
+using PFNGLUNIFORM3FPROC = void (LV_APIENTRY*)(GLint, GLfloat, GLfloat, GLfloat);
 using PFNGLUNIFORM4FPROC = void (LV_APIENTRY*)(GLint, GLfloat, GLfloat, GLfloat, GLfloat);
 using PFNGLUNIFORMMATRIX4FVPROC = void (LV_APIENTRY*)(GLint, GLsizei, GLboolean, const GLfloat*);
 
@@ -151,6 +165,12 @@ using PFNGLFRAMEBUFFERTEXTURE2DPROC = void (LV_APIENTRY*)(GLenum, GLenum, GLenum
 using PFNGLCHECKFRAMEBUFFERSTATUSPROC = GLenum (LV_APIENTRY*)(GLenum);
 using PFNGLBLITFRAMEBUFFERPROC = void (LV_APIENTRY*)(GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum);
 
+using PFNGLGENRENDERBUFFERSPROC = void (LV_APIENTRY*)(GLsizei, GLuint*);
+using PFNGLDELETERENDERBUFFERSPROC = void (LV_APIENTRY*)(GLsizei, const GLuint*);
+using PFNGLBINDRENDERBUFFERPROC = void (LV_APIENTRY*)(GLenum, GLuint);
+using PFNGLRENDERBUFFERSTORAGEPROC = void (LV_APIENTRY*)(GLenum, GLenum, GLsizei, GLsizei);
+using PFNGLFRAMEBUFFERRENDERBUFFERPROC = void (LV_APIENTRY*)(GLenum, GLenum, GLenum, GLuint);
+
 extern PFNGLCLEARCOLORPROC clearColor;
 extern PFNGLCLEARPROC clear;
 extern PFNGLVIEWPORTPROC viewport;
@@ -163,6 +183,10 @@ extern PFNGLGETERRORPROC getError;
 extern PFNGLGETSTRINGPROC getString;
 extern PFNGLREADPIXELSPROC readPixels;
 extern PFNGLDRAWARRAYSPROC drawArrays;
+extern PFNGLDRAWELEMENTSPROC drawElements;
+extern PFNGLDEPTHMASKPROC depthMask;
+extern PFNGLDEPTHFUNCPROC depthFunc;
+extern PFNGLPOLYGONMODEPROC polygonMode;
 
 extern PFNGLGENBUFFERSPROC genBuffers;
 extern PFNGLDELETEBUFFERSPROC deleteBuffers;
@@ -196,6 +220,7 @@ extern PFNGLGETUNIFORMLOCATIONPROC getUniformLocation;
 extern PFNGLUNIFORM1IPROC uniform1i;
 extern PFNGLUNIFORM1FPROC uniform1f;
 extern PFNGLUNIFORM2FPROC uniform2f;
+extern PFNGLUNIFORM3FPROC uniform3f;
 extern PFNGLUNIFORM4FPROC uniform4f;
 extern PFNGLUNIFORMMATRIX4FVPROC uniformMatrix4fv;
 
@@ -213,6 +238,12 @@ extern PFNGLBINDFRAMEBUFFERPROC bindFramebuffer;
 extern PFNGLFRAMEBUFFERTEXTURE2DPROC framebufferTexture2D;
 extern PFNGLCHECKFRAMEBUFFERSTATUSPROC checkFramebufferStatus;
 extern PFNGLBLITFRAMEBUFFERPROC blitFramebuffer;
+
+extern PFNGLGENRENDERBUFFERSPROC genRenderbuffers;
+extern PFNGLDELETERENDERBUFFERSPROC deleteRenderbuffers;
+extern PFNGLBINDRENDERBUFFERPROC bindRenderbuffer;
+extern PFNGLRENDERBUFFERSTORAGEPROC renderbufferStorage;
+extern PFNGLFRAMEBUFFERRENDERBUFFERPROC framebufferRenderbuffer;
 
 bool load();
 
