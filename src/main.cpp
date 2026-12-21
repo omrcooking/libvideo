@@ -272,6 +272,15 @@ int main(int argc, char** argv) {
                       << (b.native_implemented ? "NATIVE READY" : (b.api_detected ? "runtime detected (fallback to opengl)" : "not detected"))
                       << "\n";
         }
+        auto mods = lv::detect_nvidia_modules();
+        std::cout << "Optional NVIDIA modules (place in ./modules/ or next to vcli.exe):\n"
+                  << "  - DLSS DLL (nvngx_dlss.dll): " << (mods.dlss_dll_found ? mods.dlss_path : "MISSING") << "\n"
+                  << "  - Ray Tracing DLL (nvngx_dlssd.dll / dxcompiler.dll): " << (mods.rt_dll_found ? mods.rt_path : "MISSING") << "\n";
+        if (!mods.dlss_dll_found || !mods.rt_dll_found) {
+            std::cout << "  Note: NVIDIA DLSS and Ray Tracing DLL files are missing. "
+                         "These DLL files are not bundled with VCLI. "
+                         "Please download them from the official NVIDIA source.\n";
+        }
         return 0;
     }
     if (cmd == "version" || cmd == "--version" || cmd == "-v") {

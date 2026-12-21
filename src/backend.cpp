@@ -2,6 +2,9 @@
 
 #include <algorithm>
 #include <cctype>
+#include <filesystem>
+
+namespace fs = std::filesystem;
 
 #if defined(_WIN32)
   #ifndef WIN32_LEAN_AND_MEAN
@@ -120,6 +123,46 @@ BackendSelection resolve_backend(RenderBackend requested) {
         sel.note = disp + " runtime not available on this system — using OpenGL 3.3 Core backend.";
     }
     return sel;
+}
+
+static std::string find_optional_module(const std::vector<std::string>& names) {
+#if defined(_WIN32)
+    char exe_buf[MAX_PATH] = {};
+    DWORD len = GetModuleFileNameA(nullptr, exe_buf, MAX_PATH);
+    fs::path exe_dir = (len > 0) ? fs::path(exe_buf).parent_path() : fs::current_path();
+    std::vector<fs::path> dirs = {
+        exe_dir,
+        exe_dir / "modules",
+        exe_dir / "plugins",
+        fs::current_path(),
+        fs::current_path() / "modules",
+        fs::current_path() / "plugins"
+    };
+    for (const auto& name : names) {
+        for (const auto& d : dirs) {
+            fs::path p = d / name;
+            std::error_code ec;
+            if (fs::exists(p, ec)) return p.string();
+        }
+        // Fallback: system DLL search path (never loads code into process unnecessarily)
+        char found[MAX_PATH] = {};
+        if (SearchPathA(nullptr, name.c_str(), nullptr, MAX_PATH, found, nullptr) > 0) {
+            return std::string(found);
+        }
+    }
+#else
+    (void)names;
+#endif
+    return "";
+}
+
+OptionalModules detect_nvidia_modules() {
+    OptionalModules m;
+    m.dlss_path = find_optional_module({"nvngx_dlss.dll", "sl.dlss.dll", "libnvidia-ngx-dlss.so"});
+    m.dlss_dll_found = !m.dlss_path.empty();
+    m.rt_path = find_optional_module({"nvngx_dlssd.dll", "sl.interposer.dll", "dxcompiler.dll", "dxil.dll"});
+    m.rt_dll_found = !m.rt_path.empty();
+    return m;
 }
 
 } // namespace lv

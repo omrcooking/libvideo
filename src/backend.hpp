@@ -27,7 +27,15 @@ struct BackendSelection {
     std::string note;
 };
 
+struct OptionalModules {
+    bool dlss_dll_found = false;
+    bool rt_dll_found = false;
+    std::string dlss_path;
+    std::string rt_path;
+};
+
 std::vector<BackendInfo> detect_backends();
+OptionalModules detect_nvidia_modules();
 bool parse_backend(const std::string& raw, RenderBackend& out);
 std::string backend_to_string(RenderBackend b);
 BackendSelection resolve_backend(RenderBackend requested);
