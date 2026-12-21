@@ -93,7 +93,7 @@ inline constexpr const char* kSchemaJson = R"JSON({
         "align": { "enum": ["left", "center", "right"], "default": "left" },
         "line_height": { "type": "number", "default": 1.25 },
         "max_width": { "type": "number", "default": 0, "description": "Word wrap width (0 = no wrap)" },
-        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) or 3D Wavefront OBJ path for type=mesh" },
+        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) or 3D model path (.glb, .gltf, .obj, .fbx) for type=mesh/model" },
         "fit": { "enum": ["cover", "contain", "stretch"], "default": "cover" },
         "pos": { "type": "array", "items": { "type": "number" }, "description": "3D position [x, y, z]" },
         "rot": { "type": "array", "items": { "type": "number" }, "description": "3D rotation [rx, ry, rz] in degrees" },
@@ -155,7 +155,7 @@ Element types:
   image               -> x, y, w, h, src, fit (cover|contain|stretch), radius
 
 3D element types (right-handed world: +X right, +Y up, +Z toward camera):
-  box, sphere, cylinder, cone, torus, plane, mesh (.obj via src)
+  box, sphere, cylinder, cone, torus, plane, mesh/model (.glb, .gltf, .obj, .fbx via src)
   Props: pos [x,y,z], rot [rx,ry,rz], scale3 [sx,sy,sz], size [w,h,d], r, tube, segments,
          color, metallic (0..1), roughness (0..1), emissive, emissive_strength, wireframe
   Camera: "camera": { "pos": [0,2,7], "target": [0,0,0], "fov": 45, "keyframes": [...] }

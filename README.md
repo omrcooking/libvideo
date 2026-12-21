@@ -8,7 +8,7 @@ AIs describe video content, coordinates, text, images, shapes, **3D objects, cam
 
 ## Features
 
-- **Blazing fast GPU pipeline**: OpenGL 3.3 Core SDF shaders (razor-sharp rounded rectangles, circles, borders, linear gradients, anti-aliased UTF-8 text, rounded images), **3D studio lighting renderer** (`box`, `sphere`, `cylinder`, `cone`, `torus`, `plane`, Wavefront `.obj` meshes, animated camera & lights, wireframe mode), offscreen FBO with depth buffer and flipped-Y ortho/perspective projection (zero CPU row flip), double-buffered PBO async readback piped straight to FFmpeg.
+- **Blazing fast GPU pipeline**: OpenGL 3.3 Core SDF shaders (razor-sharp rounded rectangles, circles, borders, linear gradients, anti-aliased UTF-8 text, rounded images), **3D studio lighting renderer** (`box`, `sphere`, `cylinder`, `cone`, `torus`, `plane`, and custom **`.glb` / `.gltf` / `.obj` / `.fbx`** 3D models via `cgltf` + `ufbx`, animated camera & lights, wireframe mode), offscreen FBO with depth buffer and flipped-Y ortho/perspective projection (zero CPU row flip), double-buffered PBO async readback piped straight to FFmpeg.
 - **Multi-format export**: `mp4` (H.264), `webm` (VP9), `mov`, `gif`, plus optional hardware encoder flags (`--hwaccel nvenc|qsv|amf|videotoolbox`).
 - **Built-in audio mixing**: Multiple audio tracks with `start`, `volume`, `fade_in`, `fade_out`, `trim_start`, `trim_end` muxed in one pass.
 - **Unicode / Turkish text out of the box**: Embedded `stb_truetype` UTF-8 dynamic glyph atlas with automatic system font discovery (supports `ğüşöçıİĞÜŞÖÇ` and custom `.ttf`/`.otf` fonts).

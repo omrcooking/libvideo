@@ -89,7 +89,7 @@ Set `"relative_keyframes": true` if `t` should be measured from the element's `s
 
 Right-handed world coordinates: `(0, 0, 0)` center, `+X` right, `+Y` up, `+Z` toward viewer.
 
-- **3D element types:** `box` (`cube`), `sphere`, `cylinder`, `cone`, `torus`, `plane`, `mesh` (Wavefront `.obj` via `src`).
+- **3D element types:** `box` (`cube`), `sphere`, `cylinder`, `cone`, `torus`, `plane`, `mesh`/`model` (`.glb`, `.gltf`, `.obj`, `.fbx` via `src`).
 - **Properties:** `pos: [x,y,z]`, `rot: [rx,ry,rz]` (degrees), `scale3: [sx,sy,sz]`, `size: [w,h,d]`, `r`, `h`, `d`, `tube`, `segments`, `color`, `metallic` (`0..1`), `roughness` (`0..1`), `emissive`, `emissive_strength`, `wireframe`.
 - **Camera:** `"camera": { "pos": [0, 2, 7], "target": [0, 0, 0], "fov": 45, "keyframes": [{ "t": 0, "pos": [...] }, ...] }`
 - **Lights:** `"lights": [{ "type": "directional"|"point", "pos": [x,y,z], "color": "#FFF", "intensity": 1.2 }]` (default 3-point studio lighting if omitted).

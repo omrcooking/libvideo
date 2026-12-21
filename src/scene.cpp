@@ -103,7 +103,7 @@ ElementType parse_element_type(const std::string& s, bool* ok = nullptr) {
     if (k == "cone" || k == "pyramid") return ElementType::Cone;
     if (k == "torus" || k == "donut" || k == "ring3d") return ElementType::Torus;
     if (k == "plane" || k == "floor" || k == "ground") return ElementType::Plane;
-    if (k == "mesh" || k == "model" || k == "obj") return ElementType::Mesh;
+    if (k == "mesh" || k == "model" || k == "obj" || k == "glb" || k == "gltf" || k == "fbx") return ElementType::Mesh;
     if (ok) *ok = false;
     return ElementType::Rect;
 }
@@ -361,11 +361,19 @@ Element parse_element(const json& j, const std::string& path, double default_sta
         }
         if (e.type == ElementType::Mesh) {
             if (j.contains("src") && j["src"].is_string()) e.src = j["src"].get<std::string>();
-            else push_err(diags, path + ".src", "3D mesh element missing 'src' (.obj path)");
+            else push_err(diags, path + ".src", "3D model element missing 'src' path",
+                          "Supported formats: .glb, .gltf, .obj, .fbx");
             if (!e.src.empty()) {
                 std::string resolved = resolve_asset_path(proj.base_dir, e.src);
                 if (!fs::exists(resolved)) {
-                    push_err(diags, path + ".src", "OBJ mesh file not found: " + resolved);
+                    push_err(diags, path + ".src", "3D model file not found: " + resolved,
+                             "Verify the relative or absolute file path (.glb, .gltf, .obj, .fbx)");
+                } else {
+                    std::string ext = to_lower(fs::path(resolved).extension().string());
+                    if (ext != ".obj" && ext != ".glb" && ext != ".gltf" && ext != ".fbx") {
+                        push_err(diags, path + ".src", "Unsupported 3D model extension: '" + ext + "'",
+                                 "Use .glb, .gltf, .obj, or .fbx");
+                    }
                 }
             }
         }

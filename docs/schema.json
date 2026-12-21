@@ -89,7 +89,7 @@
         "align": { "enum": ["left", "center", "right"], "default": "left" },
         "line_height": { "type": "number", "default": 1.25 },
         "max_width": { "type": "number", "default": 0, "description": "Word wrap width (0 = no wrap)" },
-        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) or 3D Wavefront OBJ path for type=mesh" },
+        "src": { "type": "string", "description": "Image path (PNG/JPG/BMP/TGA) or 3D model path (.glb, .gltf, .obj, .fbx) for type=mesh/model" },
         "fit": { "enum": ["cover", "contain", "stretch"], "default": "cover" },
         "pos": { "type": "array", "items": { "type": "number" }, "description": "3D position [x, y, z]" },
         "rot": { "type": "array", "items": { "type": "number" }, "description": "3D rotation [rx, ry, rz] in degrees" },

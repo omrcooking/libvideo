@@ -35,6 +35,9 @@ MeshData make_cone_mesh(float radius = 0.5f, float height = 1.0f, int segments =
 MeshData make_torus_mesh(float major_r = 0.6f, float minor_r = 0.22f, int major_seg = 40, int minor_seg = 20);
 MeshData make_plane_mesh(float w = 10.0f, float d = 10.0f);
 bool load_obj_mesh(const std::string& path, MeshData& out);
+bool load_gltf_mesh(const std::string& path, MeshData& out);
+bool load_fbx_mesh(const std::string& path, MeshData& out);
+bool load_model_mesh(const std::string& path, MeshData& out);
 
 GpuMesh upload_mesh(const MeshData& data);
 

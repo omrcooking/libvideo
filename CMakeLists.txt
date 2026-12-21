@@ -33,6 +33,7 @@ add_executable(vcli
     src/renderer.cpp
     src/encoder.cpp
     src/app.cpp
+    third_party/ufbx.c
 )
 
 target_include_directories(vcli PRIVATE
@@ -61,8 +62,10 @@ endif()
 
 if(MSVC)
     target_compile_options(vcli PRIVATE /W4 /O2 /utf-8)
+    set_source_files_properties(third_party/ufbx.c PROPERTIES COMPILE_OPTIONS "/w")
 else()
     target_compile_options(vcli PRIVATE -Wall -Wextra -Wno-unused-parameter -O3)
+    set_source_files_properties(third_party/ufbx.c PROPERTIES COMPILE_OPTIONS "-w")
 endif()
 
 install(TARGETS vcli RUNTIME DESTINATION bin)

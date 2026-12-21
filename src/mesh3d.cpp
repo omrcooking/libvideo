@@ -1,9 +1,15 @@
 #include "mesh3d.hpp"
 #include "math3d.hpp"
 
+#define CGLTF_IMPLEMENTATION
+#include "../third_party/cgltf.h"
+#include "../third_party/ufbx.h"
+
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <fstream>
+#include <iostream>
 #include <sstream>
 
 namespace lv {
@@ -324,6 +330,184 @@ bool load_obj_mesh(const std::string& path, MeshData& out) {
         }
     }
     return !out.indices.empty();
+}
+
+static m3d::Vec3 xform_point(const float m[16], const m3d::Vec3& p) {
+    return {
+        m[0] * p.x + m[4] * p.y + m[8]  * p.z + m[12],
+        m[1] * p.x + m[5] * p.y + m[9]  * p.z + m[13],
+        m[2] * p.x + m[6] * p.y + m[10] * p.z + m[14]
+    };
+}
+
+static m3d::Vec3 xform_dir(const float m[16], const m3d::Vec3& v) {
+    return m3d::normalize({
+        m[0] * v.x + m[4] * v.y + m[8]  * v.z,
+        m[1] * v.x + m[5] * v.y + m[9]  * v.z,
+        m[2] * v.x + m[6] * v.y + m[10] * v.z
+    });
+}
+
+bool load_gltf_mesh(const std::string& path, MeshData& out) {
+    out.vertices.clear();
+    out.indices.clear();
+
+    cgltf_options opts = {};
+    cgltf_data* data = nullptr;
+    if (cgltf_parse_file(&opts, path.c_str(), &data) != cgltf_result_success) {
+        return false;
+    }
+    if (cgltf_load_buffers(&opts, data, path.c_str()) != cgltf_result_success) {
+        cgltf_free(data);
+        return false;
+    }
+
+    for (cgltf_size ni = 0; ni < data->nodes_count; ++ni) {
+        const cgltf_node* node = &data->nodes[ni];
+        if (!node->mesh) continue;
+
+        cgltf_float world[16];
+        cgltf_node_transform_world(node, world);
+
+        const cgltf_mesh* mesh = node->mesh;
+        for (cgltf_size pi = 0; pi < mesh->primitives_count; ++pi) {
+            const cgltf_primitive& prim = mesh->primitives[pi];
+            if (prim.type != cgltf_primitive_type_triangles) continue;
+
+            const cgltf_accessor* pos_acc = nullptr;
+            const cgltf_accessor* norm_acc = nullptr;
+            const cgltf_accessor* uv_acc = nullptr;
+
+            for (cgltf_size ai = 0; ai < prim.attributes_count; ++ai) {
+                const auto& attr = prim.attributes[ai];
+                if (attr.type == cgltf_attribute_type_position) pos_acc = attr.data;
+                else if (attr.type == cgltf_attribute_type_normal) norm_acc = attr.data;
+                else if (attr.type == cgltf_attribute_type_texcoord && attr.index == 0) uv_acc = attr.data;
+            }
+            if (!pos_acc) continue;
+
+            uint32_t base = static_cast<uint32_t>(out.vertices.size());
+            cgltf_size vcount = pos_acc->count;
+            for (cgltf_size vi = 0; vi < vcount; ++vi) {
+                float p[3] = {0, 0, 0};
+                float n[3] = {0, 1, 0};
+                float uv[2] = {0, 0};
+                cgltf_accessor_read_float(pos_acc, vi, p, 3);
+                if (norm_acc) cgltf_accessor_read_float(norm_acc, vi, n, 3);
+                if (uv_acc) cgltf_accessor_read_float(uv_acc, vi, uv, 2);
+
+                m3d::Vec3 wp = xform_point(world, {p[0], p[1], p[2]});
+                m3d::Vec3 wn = norm_acc ? xform_dir(world, {n[0], n[1], n[2]}) : m3d::Vec3{0, 1, 0};
+                out.vertices.push_back({wp.x, wp.y, wp.z, wn.x, wn.y, wn.z, uv[0], uv[1]});
+            }
+
+            if (prim.indices) {
+                for (cgltf_size ii = 0; ii < prim.indices->count; ++ii) {
+                    out.indices.push_back(base + static_cast<uint32_t>(cgltf_accessor_read_index(prim.indices, ii)));
+                }
+            } else {
+                for (cgltf_size vi = 0; vi < vcount; ++vi) {
+                    out.indices.push_back(base + static_cast<uint32_t>(vi));
+                }
+            }
+
+            // Compute flat face normals if the GLB/GLTF primitive didn't include normals
+            if (!norm_acc) {
+                for (size_t ii = base; ii + 2 < out.indices.size(); ii += 3) {
+                    auto& v0 = out.vertices[out.indices[ii]];
+                    auto& v1 = out.vertices[out.indices[ii + 1]];
+                    auto& v2 = out.vertices[out.indices[ii + 2]];
+                    m3d::Vec3 p0{v0.px, v0.py, v0.pz};
+                    m3d::Vec3 p1{v1.px, v1.py, v1.pz};
+                    m3d::Vec3 p2{v2.px, v2.py, v2.pz};
+                    m3d::Vec3 fn = m3d::normalize(m3d::cross(p1 - p0, p2 - p0));
+                    v0.nx = v1.nx = v2.nx = fn.x;
+                    v0.ny = v1.ny = v2.ny = fn.y;
+                    v0.nz = v1.nz = v2.nz = fn.z;
+                }
+            }
+        }
+    }
+
+    cgltf_free(data);
+    return !out.indices.empty();
+}
+
+bool load_fbx_mesh(const std::string& path, MeshData& out) {
+    out.vertices.clear();
+    out.indices.clear();
+
+    ufbx_load_opts opts = {};
+    opts.target_axes = ufbx_axes_right_handed_y_up;
+    opts.generate_missing_normals = true;
+
+    ufbx_error error;
+    ufbx_scene* scene = ufbx_load_file(path.c_str(), &opts, &error);
+    if (!scene) {
+        std::cerr << "[vcli] FBX load error: " << error.description.data << "\n";
+        return false;
+    }
+
+    std::vector<uint32_t> tri_indices;
+    for (size_t ni = 0; ni < scene->nodes.count; ++ni) {
+        const ufbx_node* node = scene->nodes.data[ni];
+        if (node->is_root || !node->mesh) continue;
+
+        const ufbx_mesh* mesh = node->mesh;
+        const ufbx_matrix geom_to_world = node->geometry_to_world;
+        const ufbx_matrix normal_to_world = ufbx_matrix_for_normals(&geom_to_world);
+
+        for (size_t fi = 0; fi < mesh->faces.count; ++fi) {
+            ufbx_face face = mesh->faces.data[fi];
+            if (face.num_indices < 3) continue;
+            size_t num_tris = face.num_indices - 2;
+            tri_indices.resize(num_tris * 3);
+            size_t written = ufbx_triangulate_face(tri_indices.data(), tri_indices.size(), mesh, face);
+
+            for (size_t ti = 0; ti < written * 3; ++ti) {
+                uint32_t idx = tri_indices[ti];
+                ufbx_vec3 lp = ufbx_get_vertex_vec3(&mesh->vertex_position, idx);
+                ufbx_vec3 wp = ufbx_transform_position(&geom_to_world, lp);
+
+                ufbx_vec3 wn = {0, 1, 0};
+                if (mesh->vertex_normal.exists) {
+                    ufbx_vec3 ln = ufbx_get_vertex_vec3(&mesh->vertex_normal, idx);
+                    wn = ufbx_transform_direction(&normal_to_world, ln);
+                }
+                ufbx_vec2 uv = {0, 0};
+                if (mesh->vertex_uv.exists) {
+                    uv = ufbx_get_vertex_vec2(&mesh->vertex_uv, idx);
+                }
+
+                uint32_t v_idx = static_cast<uint32_t>(out.vertices.size());
+                out.vertices.push_back({
+                    static_cast<float>(wp.x), static_cast<float>(wp.y), static_cast<float>(wp.z),
+                    static_cast<float>(wn.x), static_cast<float>(wn.y), static_cast<float>(wn.z),
+                    static_cast<float>(uv.x), static_cast<float>(uv.y)
+                });
+                out.indices.push_back(v_idx);
+            }
+        }
+    }
+
+    ufbx_free_scene(scene);
+    return !out.indices.empty();
+}
+
+bool load_model_mesh(const std::string& path, MeshData& out) {
+    std::string ext;
+    size_t dot = path.find_last_of('.');
+    if (dot != std::string::npos) {
+        ext = path.substr(dot);
+        std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) {
+            return static_cast<char>(std::tolower(c));
+        });
+    }
+    if (ext == ".obj") return load_obj_mesh(path, out);
+    if (ext == ".glb" || ext == ".gltf") return load_gltf_mesh(path, out);
+    if (ext == ".fbx") return load_fbx_mesh(path, out);
+    std::cerr << "[vcli] Unsupported 3D model format: '" << ext << "' (supported: .obj, .glb, .gltf, .fbx)\n";
+    return false;
 }
 
 } // namespace lv

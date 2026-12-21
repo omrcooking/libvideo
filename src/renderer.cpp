@@ -501,8 +501,8 @@ GpuMesh* Renderer::get_mesh(const Project& project, const Element& elem) {
         case ElementType::Plane:    md = make_plane_mesh(elem.w, elem.d); break;
         case ElementType::Mesh: {
             std::string resolved = resolve_asset_path(project.base_dir, elem.src);
-            if (!load_obj_mesh(resolved, md)) {
-                std::cerr << "[vcli] Failed to load OBJ mesh: " << resolved << "\n";
+            if (!load_model_mesh(resolved, md)) {
+                std::cerr << "[vcli] Failed to load 3D model: " << resolved << "\n";
             }
             break;
         }
