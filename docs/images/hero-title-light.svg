@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="108" viewBox="0 0 840 108" fill="none">
+  <text x="420" y="56" text-anchor="middle"
+        font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="52" font-weight="600" letter-spacing="-1.6" fill="#111816">vcli</text>
+  <text x="420" y="90" text-anchor="middle"
+        font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="18" font-weight="400" letter-spacing="-0.15" fill="#52525B">Fast 2D &amp; 3D draft video compiler for AI agents</text>
+</svg>
