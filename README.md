@@ -5,9 +5,9 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-title.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-title-light.svg"/>
-  <img src="docs/images/hero-title.svg" alt="vcli — libvideo" width="680"/>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/title-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/title-light.svg"/>
+  <img src="docs/images/title-dark.svg" alt="vcli — libvideo" width="680"/>
 </picture>
 
 A single C++20 & GPU binary that turns declarative `.lv` files into **144p → 8K, 1 → 1000 FPS** MP4 / WebM / MOV / GIF videos directly on the GPU — **no browser, no Node.js, no temp PNGs.**
