@@ -1,5 +1,5 @@
 {
-  "title": "Motorcu - Gün Batımı Sürüşü",
+  "title": "ALPHA Motorcu - Sculta GLB + vcli DX12",
   "width": 1280,
   "height": 720,
   "fps": 30,
@@ -10,40 +10,40 @@
   "ambient": 0.28,
   "camera": {
     "pos": [
-      3.5,
-      1.5,
-      3.8
+      4.2,
+      1.8,
+      4.4
     ],
     "target": [
       0.0,
-      0.95,
-      -0.2
+      1.15,
+      -0.1
     ],
     "fov": 46,
     "keyframes": [
       {
         "t": 0.0,
         "pos": [
-          3.6,
-          1.45,
-          3.9
+          4.3,
+          1.75,
+          4.5
         ],
         "target": [
           0.0,
-          0.95,
-          -0.3
+          1.15,
+          -0.2
         ]
       },
       {
         "t": 2.4,
         "pos": [
-          3.5,
-          1.32,
-          0.05
+          4.4,
+          1.55,
+          0.1
         ],
         "target": [
           0.0,
-          0.96,
+          1.12,
           -0.1
         ],
         "easing": "ease_in_out"
@@ -51,28 +51,28 @@
       {
         "t": 4.4,
         "pos": [
-          -3.2,
-          1.55,
-          2.7
+          -3.8,
+          1.85,
+          3.4
         ],
         "target": [
           0.0,
-          0.96,
-          -0.25
+          1.15,
+          -0.2
         ],
         "easing": "ease_in_out"
       },
       {
         "t": 6.0,
         "pos": [
-          -1.9,
-          1.28,
-          -3.9
+          -2.6,
+          1.45,
+          -4.6
         ],
         "target": [
           0.0,
-          0.96,
-          0.15
+          1.15,
+          0.1
         ],
         "easing": "ease_in_out"
       }
@@ -97,17 +97,17 @@
         6.0
       ],
       "color": "#FFF7ED",
-      "intensity": 1.15
+      "intensity": 1.25
     },
     {
       "type": "point",
       "pos": [
         0.0,
-        1.2,
-        -1.6
+        1.4,
+        -1.8
       ],
       "color": "#FEF08A",
-      "intensity": 2.1
+      "intensity": 2.3
     },
     {
       "type": "directional",
@@ -117,7 +117,7 @@
         2.0
       ],
       "color": "#38BDF8",
-      "intensity": 0.75
+      "intensity": 0.8
     }
   ],
   "elements": [
@@ -126,11 +126,11 @@
       "type": "plane",
       "pos": [
         0,
-        -0.02,
+        -0.01,
         0
       ],
-      "w": 110,
-      "d": 140,
+      "w": 120,
+      "d": 150,
       "color": "#191628",
       "metallic": 0.05,
       "roughness": 0.95
@@ -144,7 +144,7 @@
         0
       ],
       "w": 7.8,
-      "d": 140,
+      "d": 150,
       "color": "#18181B",
       "metallic": 0.22,
       "roughness": 0.45
@@ -160,7 +160,7 @@
       "size": [
         0.16,
         0.02,
-        140
+        150
       ],
       "color": "#E2E8F0",
       "roughness": 0.8
@@ -176,7 +176,7 @@
       "size": [
         0.16,
         0.02,
-        140
+        150
       ],
       "color": "#E2E8F0",
       "roughness": 0.8
@@ -192,7 +192,7 @@
       "size": [
         0.08,
         0.16,
-        140
+        150
       ],
       "color": "#64748B",
       "metallic": 0.75,
@@ -209,7 +209,7 @@
       "size": [
         0.08,
         0.1,
-        140
+        150
       ],
       "color": "#475569",
       "metallic": 0.7,
@@ -226,7 +226,7 @@
       "size": [
         0.08,
         0.16,
-        140
+        150
       ],
       "color": "#64748B",
       "metallic": 0.75,
@@ -243,7 +243,7 @@
       "size": [
         0.08,
         0.1,
-        140
+        150
       ],
       "color": "#475569",
       "metallic": 0.7,
@@ -4510,5810 +4510,37 @@
       ]
     },
     {
-      "id": "tire_rear",
-      "type": "torus",
+      "id": "alpha_dark",
+      "type": "model",
       "pos": [
         0.0,
-        0.44,
-        1.05
-      ],
-      "r": 0.34,
-      "tube": 0.115,
-      "segments": 36,
-      "color": "#090D16",
-      "metallic": 0.05,
-      "roughness": 0.88,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            0,
-            0,
-            90
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3600,
-            0,
-            90
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "rim_outer_rear",
-      "type": "cylinder",
-      "pos": [
         0.0,
-        0.44,
-        1.05
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.255,
-      "h": 0.14,
-      "segments": 24,
-      "color": "#64748B",
-      "metallic": 0.9,
-      "roughness": 0.22
-    },
-    {
-      "id": "rim_hub_rear",
-      "type": "cylinder",
-      "pos": [
-        0.0,
-        0.44,
-        1.05
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.085,
-      "h": 0.24,
-      "segments": 16,
-      "color": "#38BDF8",
-      "emissive": "#0284C7",
-      "emissive_strength": 0.45,
-      "metallic": 0.85,
-      "roughness": 0.18
-    },
-    {
-      "id": "spoke_rear_0",
-      "type": "box",
-      "pos": [
-        0.0,
-        0.44,
-        1.05
-      ],
-      "size": [
-        0.16,
-        0.48,
-        0.04
-      ],
-      "color": "#CBD5E1",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3600,
-            0,
-            0
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "spoke_rear_1",
-      "type": "box",
-      "pos": [
-        0.0,
-        0.44,
-        1.05
-      ],
-      "size": [
-        0.16,
-        0.48,
-        0.04
-      ],
-      "color": "#CBD5E1",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            60,
-            0,
-            0
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3540,
-            0,
-            0
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "spoke_rear_2",
-      "type": "box",
-      "pos": [
-        0.0,
-        0.44,
-        1.05
-      ],
-      "size": [
-        0.16,
-        0.48,
-        0.04
-      ],
-      "color": "#CBD5E1",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            120,
-            0,
-            0
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3480,
-            0,
-            0
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "disc_rear",
-      "type": "cylinder",
-      "pos": [
-        0.11,
-        0.44,
-        1.05
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.21,
-      "h": 0.02,
-      "segments": 24,
-      "color": "#E2E8F0",
-      "metallic": 0.95,
-      "roughness": 0.18
-    },
-    {
-      "id": "caliper_rear",
-      "type": "box",
-      "pos": [
-        0.13,
-        0.56,
-        1.16
-      ],
-      "size": [
-        0.06,
-        0.11,
-        0.08
-      ],
-      "color": "#DC2626",
-      "metallic": 0.5,
-      "roughness": 0.35
-    },
-    {
-      "id": "tire_front",
-      "type": "torus",
-      "pos": [
-        0.0,
-        0.44,
-        -1.1
-      ],
-      "r": 0.34,
-      "tube": 0.115,
-      "segments": 36,
-      "color": "#090D16",
-      "metallic": 0.05,
-      "roughness": 0.88,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            0,
-            0,
-            90
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3600,
-            0,
-            90
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "rim_outer_front",
-      "type": "cylinder",
-      "pos": [
-        0.0,
-        0.44,
-        -1.1
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.255,
-      "h": 0.14,
-      "segments": 24,
-      "color": "#64748B",
-      "metallic": 0.9,
-      "roughness": 0.22
-    },
-    {
-      "id": "rim_hub_front",
-      "type": "cylinder",
-      "pos": [
-        0.0,
-        0.44,
-        -1.1
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.085,
-      "h": 0.24,
-      "segments": 16,
-      "color": "#38BDF8",
-      "emissive": "#0284C7",
-      "emissive_strength": 0.45,
-      "metallic": 0.85,
-      "roughness": 0.18
-    },
-    {
-      "id": "spoke_front_0",
-      "type": "box",
-      "pos": [
-        0.0,
-        0.44,
-        -1.1
-      ],
-      "size": [
-        0.16,
-        0.48,
-        0.04
-      ],
-      "color": "#CBD5E1",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3600,
-            0,
-            0
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "spoke_front_1",
-      "type": "box",
-      "pos": [
-        0.0,
-        0.44,
-        -1.1
-      ],
-      "size": [
-        0.16,
-        0.48,
-        0.04
-      ],
-      "color": "#CBD5E1",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            60,
-            0,
-            0
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3540,
-            0,
-            0
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "spoke_front_2",
-      "type": "box",
-      "pos": [
-        0.0,
-        0.44,
-        -1.1
-      ],
-      "size": [
-        0.16,
-        0.48,
-        0.04
-      ],
-      "color": "#CBD5E1",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "rot": [
-            120,
-            0,
-            0
-          ]
-        },
-        {
-          "t": 6.0,
-          "rot": [
-            -3480,
-            0,
-            0
-          ],
-          "easing": "linear"
-        }
-      ]
-    },
-    {
-      "id": "disc_front",
-      "type": "cylinder",
-      "pos": [
-        0.11,
-        0.44,
-        -1.1
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.21,
-      "h": 0.02,
-      "segments": 24,
-      "color": "#E2E8F0",
-      "metallic": 0.95,
-      "roughness": 0.18
-    },
-    {
-      "id": "caliper_front",
-      "type": "box",
-      "pos": [
-        0.13,
-        0.56,
-        -0.99
-      ],
-      "size": [
-        0.06,
-        0.11,
-        0.08
-      ],
-      "color": "#DC2626",
-      "metallic": 0.5,
-      "roughness": 0.35
-    },
-    {
-      "id": "swingarm_-1",
-      "type": "cylinder",
-      "pos": [
-        -0.165,
-        0.47,
-        0.65
-      ],
-      "rot": [
-        94.29,
-        0.72,
         0.0
       ],
-      "r": 0.04,
-      "h": 0.802,
-      "segments": 14,
-      "color": "#334155",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.165,
-            0.47,
-            0.65
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.165,
-            0.495,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.165,
-            0.458,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.165,
-            0.49,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.165,
-            0.47,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "swingarm_-1_j1",
-      "type": "sphere",
-      "pos": [
-        -0.17,
-        0.5,
-        0.25
-      ],
-      "r": 0.042,
-      "segments": 12,
-      "color": "#334155",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.17,
-            0.5,
-            0.25
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.17,
-            0.525,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.17,
-            0.488,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.17,
-            0.52,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.17,
-            0.5,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "swingarm_-1_j2",
-      "type": "sphere",
-      "pos": [
-        -0.16,
-        0.44,
-        1.05
-      ],
-      "r": 0.042,
-      "segments": 12,
-      "color": "#334155",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.16,
-            0.44,
-            1.05
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.16,
-            0.465,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.16,
-            0.428,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.16,
-            0.46,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.16,
-            0.44,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "swingarm_1",
-      "type": "cylinder",
-      "pos": [
-        0.165,
-        0.47,
-        0.65
-      ],
-      "rot": [
-        94.29,
-        -0.72,
-        0.0
-      ],
-      "r": 0.04,
-      "h": 0.802,
-      "segments": 14,
-      "color": "#334155",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.165,
-            0.47,
-            0.65
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.165,
-            0.495,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.165,
-            0.458,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.165,
-            0.49,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.165,
-            0.47,
-            0.65
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "swingarm_1_j1",
-      "type": "sphere",
-      "pos": [
-        0.17,
-        0.5,
-        0.25
-      ],
-      "r": 0.042,
-      "segments": 12,
-      "color": "#334155",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.17,
-            0.5,
-            0.25
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.17,
-            0.525,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.17,
-            0.488,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.17,
-            0.52,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.17,
-            0.5,
-            0.25
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "swingarm_1_j2",
-      "type": "sphere",
-      "pos": [
-        0.16,
-        0.44,
-        1.05
-      ],
-      "r": 0.042,
-      "segments": 12,
-      "color": "#334155",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.16,
-            0.44,
-            1.05
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.16,
-            0.465,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.16,
-            0.428,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.16,
-            0.46,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.16,
-            0.44,
-            1.05
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "engine_core",
-      "type": "box",
-      "pos": [
-        0,
-        0.56,
-        0.02
-      ],
-      "size": [
-        0.38,
-        0.4,
-        0.88
-      ],
-      "color": "#1F2937",
-      "metallic": 0.75,
-      "roughness": 0.4,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.56,
-            0.02
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            0.585,
-            0.02
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.548,
-            0.02
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            0.58,
-            0.02
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.56,
-            0.02
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "engine_cover_-1",
-      "type": "cylinder",
-      "pos": [
-        -0.21,
-        0.54,
-        0.04
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.14,
-      "h": 0.06,
-      "segments": 18,
-      "color": "#475569",
-      "metallic": 0.85,
-      "roughness": 0.28,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.21,
-            0.54,
-            0.04
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.21,
-            0.565,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.21,
-            0.528,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.21,
-            0.56,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.21,
-            0.54,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_top_-1",
-      "type": "cylinder",
-      "pos": [
-        -0.18,
-        0.76,
-        -0.14
-      ],
-      "rot": [
-        107.65,
-        1.3,
-        0.0
-      ],
-      "r": 0.028,
-      "h": 0.924,
-      "segments": 14,
-      "color": "#DC2626",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.18,
-            0.76,
-            -0.14
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.18,
-            0.785,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.18,
-            0.748,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.18,
-            0.78,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.18,
-            0.76,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_top_-1_j1",
-      "type": "sphere",
-      "pos": [
-        -0.19,
-        0.9,
-        -0.58
-      ],
-      "r": 0.029,
-      "segments": 12,
-      "color": "#DC2626",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.19,
-            0.9,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.19,
-            0.925,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.19,
-            0.888,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.19,
-            0.92,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.19,
-            0.9,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_top_-1_j2",
-      "type": "sphere",
-      "pos": [
-        -0.17,
-        0.62,
-        0.3
-      ],
-      "r": 0.029,
-      "segments": 12,
-      "color": "#DC2626",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.17,
-            0.62,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.17,
-            0.645,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.17,
-            0.608,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.17,
-            0.64,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.17,
-            0.62,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_mid_-1",
-      "type": "cylinder",
-      "pos": [
-        -0.18,
-        0.6,
-        -0.12
-      ],
-      "rot": [
-        106.69,
-        1.43,
-        0.0
-      ],
-      "r": 0.024,
-      "h": 0.835,
-      "segments": 14,
-      "color": "#991B1B",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.18,
-            0.6,
-            -0.12
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.18,
-            0.625,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.18,
-            0.588,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.18,
-            0.62,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.18,
-            0.6,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_mid_-1_j1",
-      "type": "sphere",
-      "pos": [
-        -0.19,
-        0.72,
-        -0.52
-      ],
-      "r": 0.025,
-      "segments": 12,
-      "color": "#991B1B",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.19,
-            0.72,
-            -0.52
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.19,
-            0.745,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.19,
-            0.708,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.19,
-            0.74,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.19,
-            0.72,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_mid_-1_j2",
-      "type": "sphere",
-      "pos": [
-        -0.17,
-        0.48,
-        0.28
-      ],
-      "r": 0.025,
-      "segments": 12,
-      "color": "#991B1B",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.17,
-            0.48,
-            0.28
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.17,
-            0.505,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.17,
-            0.468,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.17,
-            0.5,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.17,
-            0.48,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "engine_cover_1",
-      "type": "cylinder",
-      "pos": [
-        0.21,
-        0.54,
-        0.04
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "r": 0.14,
-      "h": 0.06,
-      "segments": 18,
-      "color": "#475569",
-      "metallic": 0.85,
-      "roughness": 0.28,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.21,
-            0.54,
-            0.04
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.21,
-            0.565,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.21,
-            0.528,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.21,
-            0.56,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.21,
-            0.54,
-            0.04
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_top_1",
-      "type": "cylinder",
-      "pos": [
-        0.18,
-        0.76,
-        -0.14
-      ],
-      "rot": [
-        107.65,
-        -1.3,
-        0.0
-      ],
-      "r": 0.028,
-      "h": 0.924,
-      "segments": 14,
-      "color": "#DC2626",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.18,
-            0.76,
-            -0.14
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.18,
-            0.785,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.18,
-            0.748,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.18,
-            0.78,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.18,
-            0.76,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_top_1_j1",
-      "type": "sphere",
-      "pos": [
-        0.19,
-        0.9,
-        -0.58
-      ],
-      "r": 0.029,
-      "segments": 12,
-      "color": "#DC2626",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.19,
-            0.9,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.19,
-            0.925,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.19,
-            0.888,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.19,
-            0.92,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.19,
-            0.9,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_top_1_j2",
-      "type": "sphere",
-      "pos": [
-        0.17,
-        0.62,
-        0.3
-      ],
-      "r": 0.029,
-      "segments": 12,
-      "color": "#DC2626",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.17,
-            0.62,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.17,
-            0.645,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.17,
-            0.608,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.17,
-            0.64,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.17,
-            0.62,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_mid_1",
-      "type": "cylinder",
-      "pos": [
-        0.18,
-        0.6,
-        -0.12
-      ],
-      "rot": [
-        106.69,
-        -1.43,
-        0.0
-      ],
-      "r": 0.024,
-      "h": 0.835,
-      "segments": 14,
-      "color": "#991B1B",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.18,
-            0.6,
-            -0.12
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.18,
-            0.625,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.18,
-            0.588,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.18,
-            0.62,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.18,
-            0.6,
-            -0.12
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_mid_1_j1",
-      "type": "sphere",
-      "pos": [
-        0.19,
-        0.72,
-        -0.52
-      ],
-      "r": 0.025,
-      "segments": 12,
-      "color": "#991B1B",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.19,
-            0.72,
-            -0.52
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.19,
-            0.745,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.19,
-            0.708,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.19,
-            0.74,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.19,
-            0.72,
-            -0.52
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "frame_mid_1_j2",
-      "type": "sphere",
-      "pos": [
-        0.17,
-        0.48,
-        0.28
-      ],
-      "r": 0.025,
-      "segments": 12,
-      "color": "#991B1B",
-      "metallic": 0.7,
-      "roughness": 0.25,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.17,
-            0.48,
-            0.28
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.17,
-            0.505,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.17,
-            0.468,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.17,
-            0.5,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.17,
-            0.48,
-            0.28
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "peg_l",
-      "type": "cylinder",
-      "pos": [
-        -0.232,
-        0.54,
-        0.3
-      ],
-      "rot": [
-        90.0,
-        -90.0,
-        0.0
-      ],
-      "r": 0.022,
-      "h": 0.135,
-      "segments": 14,
-      "color": "#94A3B8",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.232,
-            0.54,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.232,
-            0.565,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.232,
-            0.528,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.232,
-            0.56,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.232,
-            0.54,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "peg_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.165,
-        0.54,
-        0.3
-      ],
-      "r": 0.023,
-      "segments": 12,
-      "color": "#94A3B8",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.165,
-            0.54,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.165,
-            0.565,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.165,
-            0.528,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.165,
-            0.56,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.165,
-            0.54,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "peg_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.3,
-        0.54,
-        0.3
-      ],
-      "r": 0.023,
-      "segments": 12,
-      "color": "#94A3B8",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.3,
-            0.54,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.3,
-            0.565,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.3,
-            0.528,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.3,
-            0.56,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.3,
-            0.54,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "peg_r",
-      "type": "cylinder",
-      "pos": [
-        0.232,
-        0.54,
-        0.3
-      ],
-      "rot": [
-        90.0,
-        90.0,
-        0.0
-      ],
-      "r": 0.022,
-      "h": 0.135,
-      "segments": 14,
-      "color": "#94A3B8",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.232,
-            0.54,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.232,
-            0.565,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.232,
-            0.528,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.232,
-            0.56,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.232,
-            0.54,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "peg_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.165,
-        0.54,
-        0.3
-      ],
-      "r": 0.023,
-      "segments": 12,
-      "color": "#94A3B8",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.165,
-            0.54,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.165,
-            0.565,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.165,
-            0.528,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.165,
-            0.56,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.165,
-            0.54,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "peg_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.3,
-        0.54,
-        0.3
-      ],
-      "r": 0.023,
-      "segments": 12,
-      "color": "#94A3B8",
-      "metallic": 0.9,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.3,
-            0.54,
-            0.3
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.3,
-            0.565,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.3,
-            0.528,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.3,
-            0.56,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.3,
-            0.54,
-            0.3
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_l",
-      "type": "cylinder",
-      "pos": [
-        -0.15,
-        0.79,
-        -0.88
-      ],
-      "rot": [
-        147.85,
-        180.0,
-        0.0
-      ],
-      "r": 0.036,
-      "h": 0.827,
-      "segments": 14,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.15,
-            0.79,
-            -0.88
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.15,
-            0.815,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.15,
-            0.778,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.15,
-            0.81,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.15,
-            0.79,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.15,
-        1.14,
-        -0.66
-      ],
-      "r": 0.037,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.15,
-            1.14,
-            -0.66
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.15,
-            1.165,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.15,
-            1.128,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.15,
-            1.16,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.15,
-            1.14,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.15,
-        0.44,
-        -1.1
-      ],
-      "r": 0.037,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.15,
-            0.44,
-            -1.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.15,
-            0.465,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.15,
-            0.428,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.15,
-            0.46,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.15,
-            0.44,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_low_l",
-      "type": "cylinder",
-      "pos": [
-        -0.15,
-        0.58,
-        -1.01
-      ],
-      "rot": [
-        147.26,
-        180.0,
-        0.0
-      ],
-      "r": 0.044,
-      "h": 0.333,
-      "segments": 14,
-      "color": "#0F172A",
-      "metallic": 0.7,
-      "roughness": 0.35,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.15,
-            0.58,
-            -1.01
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.15,
-            0.605,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.15,
-            0.568,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.15,
-            0.6,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.15,
-            0.58,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_low_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.15,
-        0.72,
-        -0.92
-      ],
-      "r": 0.046,
-      "segments": 12,
-      "color": "#0F172A",
-      "metallic": 0.7,
-      "roughness": 0.35,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.15,
-            0.72,
-            -0.92
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.15,
-            0.745,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.15,
-            0.708,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.15,
-            0.74,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.15,
-            0.72,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_low_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.15,
-        0.44,
-        -1.1
-      ],
-      "r": 0.046,
-      "segments": 12,
-      "color": "#0F172A",
-      "metallic": 0.7,
-      "roughness": 0.35,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.15,
-            0.44,
-            -1.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.15,
-            0.465,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.15,
-            0.428,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.15,
-            0.46,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.15,
-            0.44,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_r",
-      "type": "cylinder",
-      "pos": [
-        0.15,
-        0.79,
-        -0.88
-      ],
-      "rot": [
-        147.85,
-        180.0,
-        0.0
-      ],
-      "r": 0.036,
-      "h": 0.827,
-      "segments": 14,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.15,
-            0.79,
-            -0.88
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.15,
-            0.815,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.15,
-            0.778,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.15,
-            0.81,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.15,
-            0.79,
-            -0.88
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.15,
-        1.14,
-        -0.66
-      ],
-      "r": 0.037,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.15,
-            1.14,
-            -0.66
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.15,
-            1.165,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.15,
-            1.128,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.15,
-            1.16,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.15,
-            1.14,
-            -0.66
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.15,
-        0.44,
-        -1.1
-      ],
-      "r": 0.037,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.15,
-            0.44,
-            -1.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.15,
-            0.465,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.15,
-            0.428,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.15,
-            0.46,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.15,
-            0.44,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_low_r",
-      "type": "cylinder",
-      "pos": [
-        0.15,
-        0.58,
-        -1.01
-      ],
-      "rot": [
-        147.26,
-        180.0,
-        0.0
-      ],
-      "r": 0.044,
-      "h": 0.333,
-      "segments": 14,
-      "color": "#0F172A",
-      "metallic": 0.7,
-      "roughness": 0.35,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.15,
-            0.58,
-            -1.01
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.15,
-            0.605,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.15,
-            0.568,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.15,
-            0.6,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.15,
-            0.58,
-            -1.01
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_low_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.15,
-        0.72,
-        -0.92
-      ],
-      "r": 0.046,
-      "segments": 12,
-      "color": "#0F172A",
-      "metallic": 0.7,
-      "roughness": 0.35,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.15,
-            0.72,
-            -0.92
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.15,
-            0.745,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.15,
-            0.708,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.15,
-            0.74,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.15,
-            0.72,
-            -0.92
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fork_low_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.15,
-        0.44,
-        -1.1
-      ],
-      "r": 0.046,
-      "segments": 12,
-      "color": "#0F172A",
-      "metallic": 0.7,
-      "roughness": 0.35,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.15,
-            0.44,
-            -1.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.15,
-            0.465,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.15,
-            0.428,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.15,
-            0.46,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.15,
-            0.44,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fender_front",
-      "type": "box",
-      "pos": [
-        0,
-        0.84,
-        -1.1
-      ],
-      "rot": [
-        -12,
-        0,
-        0
-      ],
-      "size": [
-        0.24,
-        0.06,
-        0.54
-      ],
-      "color": "#DC2626",
-      "metallic": 0.65,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.84,
-            -1.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            0.865,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.828,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            0.86,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.84,
-            -1.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fairing_main",
-      "type": "box",
-      "pos": [
-        0,
-        0.86,
-        -0.34
-      ],
-      "rot": [
-        -16,
-        0,
-        0
-      ],
-      "size": [
-        0.48,
-        0.4,
-        0.96
-      ],
-      "color": "#DC2626",
-      "metallic": 0.68,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.86,
-            -0.34
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            0.885,
-            -0.34
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.848,
-            -0.34
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            0.88,
-            -0.34
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.86,
-            -0.34
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fairing_nose",
-      "type": "box",
-      "pos": [
-        0,
-        0.98,
-        -0.82
-      ],
-      "rot": [
-        -28,
-        0,
-        0
-      ],
-      "size": [
-        0.42,
-        0.28,
-        0.42
-      ],
-      "color": "#B91C1C",
-      "metallic": 0.7,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.98,
-            -0.82
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            1.005,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.968,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            1.0,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.98,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fairing_stripe_-1",
-      "type": "box",
-      "pos": [
-        -0.245,
-        0.85,
-        -0.36
-      ],
-      "rot": [
-        -16,
-        0,
-        0
-      ],
-      "size": [
-        0.02,
-        0.09,
-        0.78
-      ],
-      "color": "#F8FAFC",
-      "emissive": "#E2E8F0",
-      "emissive_strength": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.245,
-            0.85,
-            -0.36
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.245,
-            0.875,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.245,
-            0.838,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.245,
-            0.87,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.245,
-            0.85,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "fairing_stripe_1",
-      "type": "box",
-      "pos": [
-        0.245,
-        0.85,
-        -0.36
-      ],
-      "rot": [
-        -16,
-        0,
-        0
-      ],
-      "size": [
-        0.02,
-        0.09,
-        0.78
-      ],
-      "color": "#F8FAFC",
-      "emissive": "#E2E8F0",
-      "emissive_strength": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.245,
-            0.85,
-            -0.36
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.245,
-            0.875,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.245,
-            0.838,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.245,
-            0.87,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.245,
-            0.85,
-            -0.36
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "tank",
-      "type": "sphere",
-      "pos": [
-        0,
-        1.06,
-        -0.14
-      ],
-      "r": 0.28,
+      "src": "models/alpha_dark.glb",
       "scale3": [
-        0.95,
-        0.72,
-        1.48
-      ],
-      "segments": 28,
-      "color": "#EF4444",
-      "metallic": 0.75,
-      "roughness": 0.16,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            1.06,
-            -0.14
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            1.085,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            1.048,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            1.08,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            1.06,
-            -0.14
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "seat",
-      "type": "box",
-      "pos": [
-        0,
-        0.93,
-        0.44
-      ],
-      "size": [
-        0.34,
-        0.13,
-        0.62
-      ],
-      "color": "#0F172A",
-      "roughness": 0.88,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.93,
-            0.44
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            0.955,
-            0.44
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.918,
-            0.44
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            0.95,
-            0.44
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.93,
-            0.44
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "tail_cowling",
-      "type": "box",
-      "pos": [
-        0,
-        1.02,
-        0.9
-      ],
-      "rot": [
-        18,
-        0,
-        0
-      ],
-      "size": [
-        0.32,
-        0.17,
-        0.62
-      ],
-      "color": "#DC2626",
-      "metallic": 0.68,
-      "roughness": 0.2,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            1.02,
-            0.9
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            1.045,
-            0.9
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            1.008,
-            0.9
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            1.04,
-            0.9
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            1.02,
-            0.9
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "taillight",
-      "type": "box",
-      "pos": [
-        0,
-        1.06,
-        1.21
-      ],
-      "size": [
-        0.26,
-        0.08,
-        0.05
-      ],
-      "color": "#FCA5A5",
-      "emissive": "#EF4444",
-      "emissive_strength": 1.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            1.06,
-            1.21
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            1.085,
-            1.21
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            1.048,
-            1.21
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            1.08,
-            1.21
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            1.06,
-            1.21
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "plate_holder",
-      "type": "box",
-      "pos": [
-        0,
-        0.88,
-        1.18
-      ],
-      "rot": [
-        -35,
-        0,
-        0
-      ],
-      "size": [
-        0.18,
-        0.16,
-        0.02
-      ],
-      "color": "#1E293B",
-      "roughness": 0.6,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.88,
-            1.18
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            0.905,
-            1.18
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.868,
-            1.18
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            0.9,
-            1.18
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.88,
-            1.18
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "headlight",
-      "type": "sphere",
-      "pos": [
-        0,
-        0.96,
-        -0.98
-      ],
-      "r": 0.14,
-      "segments": 20,
-      "color": "#FEF9C3",
-      "emissive": "#FEF08A",
-      "emissive_strength": 2.1,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            0.96,
-            -0.98
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            0.985,
-            -0.98
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            0.948,
-            -0.98
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            0.98,
-            -0.98
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            0.96,
-            -0.98
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "windshield",
-      "type": "box",
-      "pos": [
-        0,
-        1.24,
-        -0.82
-      ],
-      "rot": [
-        -40,
-        0,
-        0
-      ],
-      "size": [
-        0.38,
-        0.34,
-        0.03
-      ],
-      "color": "#38BDF8",
-      "metallic": 0.85,
-      "roughness": 0.08,
-      "opacity": 0.68,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0,
-            1.24,
-            -0.82
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0,
-            1.265,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0,
-            1.228,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0,
-            1.26,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0,
-            1.24,
-            -0.82
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "hbar",
-      "type": "cylinder",
-      "pos": [
-        0.0,
-        1.16,
-        -0.58
-      ],
-      "rot": [
-        90.0,
-        90.0,
-        0.0
-      ],
-      "r": 0.026,
-      "h": 0.84,
-      "segments": 14,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.0,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.0,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.0,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.0,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.0,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "hbar_j1",
-      "type": "sphere",
-      "pos": [
-        -0.42,
-        1.16,
-        -0.58
-      ],
-      "r": 0.027,
-      "segments": 12,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.42,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.42,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.42,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.42,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.42,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "hbar_j2",
-      "type": "sphere",
-      "pos": [
-        0.42,
-        1.16,
-        -0.58
-      ],
-      "r": 0.027,
-      "segments": 12,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.3,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.42,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.42,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.42,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.42,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.42,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "grip_l",
-      "type": "cylinder",
-      "pos": [
-        -0.35,
-        1.16,
-        -0.58
-      ],
-      "rot": [
-        90.0,
-        -90.0,
-        0.0
-      ],
-      "r": 0.034,
-      "h": 0.14,
-      "segments": 14,
-      "color": "#090D16",
-      "metallic": 0.1,
-      "roughness": 0.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.35,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.35,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.35,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.35,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.35,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "grip_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.28,
-        1.16,
-        -0.58
-      ],
-      "r": 0.035,
-      "segments": 12,
-      "color": "#090D16",
-      "metallic": 0.1,
-      "roughness": 0.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.28,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.28,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.28,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.28,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.28,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "grip_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.42,
-        1.16,
-        -0.58
-      ],
-      "r": 0.035,
-      "segments": 12,
-      "color": "#090D16",
-      "metallic": 0.1,
-      "roughness": 0.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.42,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.42,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.42,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.42,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.42,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_stalk_l",
-      "type": "cylinder",
-      "pos": [
-        -0.32,
-        1.26,
-        -0.77
-      ],
-      "rot": [
-        56.4,
-        -85.24,
-        0.0
-      ],
-      "r": 0.014,
-      "h": 0.289,
-      "segments": 14,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.65,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.32,
-            1.26,
-            -0.77
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.32,
-            1.285,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.32,
-            1.248,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.32,
-            1.28,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.32,
-            1.26,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_stalk_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.2,
-        1.18,
-        -0.78
-      ],
-      "r": 0.015,
-      "segments": 12,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.65,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.2,
-            1.18,
-            -0.78
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.2,
-            1.205,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.2,
-            1.168,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.2,
-            1.2,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.2,
-            1.18,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_stalk_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.44,
-        1.34,
-        -0.76
-      ],
-      "r": 0.015,
-      "segments": 12,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.65,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.44,
-            1.34,
-            -0.76
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.44,
-            1.365,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.44,
-            1.328,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.44,
-            1.36,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.44,
-            1.34,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_head_l",
-      "type": "box",
-      "pos": [
-        -0.47,
-        1.35,
-        -0.76
-      ],
-      "size": [
-        0.13,
-        0.08,
-        0.04
-      ],
-      "color": "#0F172A",
-      "metallic": 0.85,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.47,
-            1.35,
-            -0.76
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.47,
-            1.375,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.47,
-            1.338,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.47,
-            1.37,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.47,
-            1.35,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "grip_r",
-      "type": "cylinder",
-      "pos": [
-        0.35,
-        1.16,
-        -0.58
-      ],
-      "rot": [
-        90.0,
-        90.0,
-        0.0
-      ],
-      "r": 0.034,
-      "h": 0.14,
-      "segments": 14,
-      "color": "#090D16",
-      "metallic": 0.1,
-      "roughness": 0.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.35,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.35,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.35,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.35,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.35,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "grip_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.28,
-        1.16,
-        -0.58
-      ],
-      "r": 0.035,
-      "segments": 12,
-      "color": "#090D16",
-      "metallic": 0.1,
-      "roughness": 0.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.28,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.28,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.28,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.28,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.28,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "grip_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.42,
-        1.16,
-        -0.58
-      ],
-      "r": 0.035,
-      "segments": 12,
-      "color": "#090D16",
-      "metallic": 0.1,
-      "roughness": 0.9,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.42,
-            1.16,
-            -0.58
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.42,
-            1.185,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.42,
-            1.148,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.42,
-            1.18,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.42,
-            1.16,
-            -0.58
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_stalk_r",
-      "type": "cylinder",
-      "pos": [
-        0.32,
-        1.26,
-        -0.77
-      ],
-      "rot": [
-        56.4,
-        85.24,
-        0.0
-      ],
-      "r": 0.014,
-      "h": 0.289,
-      "segments": 14,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.65,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.32,
-            1.26,
-            -0.77
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.32,
-            1.285,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.32,
-            1.248,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.32,
-            1.28,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.32,
-            1.26,
-            -0.77
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_stalk_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.2,
-        1.18,
-        -0.78
-      ],
-      "r": 0.015,
-      "segments": 12,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.65,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.2,
-            1.18,
-            -0.78
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.2,
-            1.205,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.2,
-            1.168,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.2,
-            1.2,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.2,
-            1.18,
-            -0.78
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_stalk_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.44,
-        1.34,
-        -0.76
-      ],
-      "r": 0.015,
-      "segments": 12,
-      "color": "#1E293B",
-      "metallic": 0.8,
-      "roughness": 0.65,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.44,
-            1.34,
-            -0.76
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.44,
-            1.365,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.44,
-            1.328,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.44,
-            1.36,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.44,
-            1.34,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "mirror_head_r",
-      "type": "box",
-      "pos": [
-        0.47,
-        1.35,
-        -0.76
-      ],
-      "size": [
-        0.13,
-        0.08,
-        0.04
-      ],
-      "color": "#0F172A",
-      "metallic": 0.85,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.47,
-            1.35,
-            -0.76
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.47,
-            1.375,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.47,
-            1.338,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.47,
-            1.37,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.47,
-            1.35,
-            -0.76
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_pipe_l",
-      "type": "cylinder",
-      "pos": [
-        -0.22,
-        0.43,
-        0.1
-      ],
-      "rot": [
-        88.22,
-        -7.13,
-        0.0
-      ],
-      "r": 0.038,
-      "h": 0.645,
-      "segments": 14,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.22,
-            0.43,
-            0.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.22,
-            0.455,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.22,
-            0.418,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.22,
-            0.45,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.22,
-            0.43,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_pipe_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.18,
-        0.42,
-        -0.22
-      ],
-      "r": 0.04,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.18,
-            0.42,
-            -0.22
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.18,
-            0.445,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.18,
-            0.408,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.18,
-            0.44,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.18,
-            0.42,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_pipe_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.26,
-        0.44,
-        0.42
-      ],
-      "r": 0.04,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.26,
-            0.44,
-            0.42
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.26,
-            0.465,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.26,
-            0.428,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.26,
-            0.46,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.26,
-            0.44,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_can_l",
-      "type": "cylinder",
-      "pos": [
-        -0.265,
-        0.49,
-        0.77
-      ],
-      "rot": [
-        81.87,
-        -0.82,
-        0.0
-      ],
-      "r": 0.068,
-      "h": 0.707,
-      "segments": 14,
-      "color": "#475569",
-      "metallic": 0.9,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.265,
-            0.49,
-            0.77
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.265,
-            0.515,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.265,
-            0.478,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.265,
-            0.51,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.265,
-            0.49,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_can_l_j1",
-      "type": "sphere",
-      "pos": [
-        -0.26,
-        0.44,
-        0.42
-      ],
-      "r": 0.071,
-      "segments": 12,
-      "color": "#475569",
-      "metallic": 0.9,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.26,
-            0.44,
-            0.42
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.26,
-            0.465,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.26,
-            0.428,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.26,
-            0.46,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.26,
-            0.44,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_can_l_j2",
-      "type": "sphere",
-      "pos": [
-        -0.27,
-        0.54,
-        1.12
-      ],
-      "r": 0.071,
-      "segments": 12,
-      "color": "#475569",
-      "metallic": 0.9,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.27,
-            0.54,
-            1.12
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.27,
-            0.565,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.27,
-            0.528,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.27,
-            0.56,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.27,
-            0.54,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_tip_l",
-      "type": "sphere",
-      "pos": [
-        -0.27,
-        0.54,
-        1.12
-      ],
-      "r": 0.062,
-      "segments": 14,
-      "color": "#E2E8F0",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            -0.27,
-            0.54,
-            1.12
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            -0.27,
-            0.565,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            -0.27,
-            0.528,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            -0.27,
-            0.56,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            -0.27,
-            0.54,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_pipe_r",
-      "type": "cylinder",
-      "pos": [
-        0.22,
-        0.43,
-        0.1
-      ],
-      "rot": [
-        88.22,
-        7.13,
-        0.0
-      ],
-      "r": 0.038,
-      "h": 0.645,
-      "segments": 14,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.22,
-            0.43,
-            0.1
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.22,
-            0.455,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.22,
-            0.418,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.22,
-            0.45,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.22,
-            0.43,
-            0.1
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_pipe_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.18,
-        0.42,
-        -0.22
-      ],
-      "r": 0.04,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.18,
-            0.42,
-            -0.22
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.18,
-            0.445,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.18,
-            0.408,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.18,
-            0.44,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.18,
-            0.42,
-            -0.22
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_pipe_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.26,
-        0.44,
-        0.42
-      ],
-      "r": 0.04,
-      "segments": 12,
-      "color": "#CBD5E1",
-      "metallic": 0.95,
-      "roughness": 0.18,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.26,
-            0.44,
-            0.42
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.26,
-            0.465,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.26,
-            0.428,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.26,
-            0.46,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.26,
-            0.44,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_can_r",
-      "type": "cylinder",
-      "pos": [
-        0.265,
-        0.49,
-        0.77
-      ],
-      "rot": [
-        81.87,
-        0.82,
-        0.0
-      ],
-      "r": 0.068,
-      "h": 0.707,
-      "segments": 14,
-      "color": "#475569",
-      "metallic": 0.9,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.265,
-            0.49,
-            0.77
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.265,
-            0.515,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.265,
-            0.478,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.265,
-            0.51,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.265,
-            0.49,
-            0.77
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_can_r_j1",
-      "type": "sphere",
-      "pos": [
-        0.26,
-        0.44,
-        0.42
-      ],
-      "r": 0.071,
-      "segments": 12,
-      "color": "#475569",
-      "metallic": 0.9,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.26,
-            0.44,
-            0.42
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.26,
-            0.465,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.26,
-            0.428,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.26,
-            0.46,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.26,
-            0.44,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_can_r_j2",
-      "type": "sphere",
-      "pos": [
-        0.27,
-        0.54,
-        1.12
-      ],
-      "r": 0.071,
-      "segments": 12,
-      "color": "#475569",
-      "metallic": 0.9,
-      "roughness": 0.22,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.27,
-            0.54,
-            1.12
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.27,
-            0.565,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.27,
-            0.528,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.27,
-            0.56,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.27,
-            0.54,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "exhaust_tip_r",
-      "type": "sphere",
-      "pos": [
-        0.27,
-        0.54,
-        1.12
-      ],
-      "r": 0.062,
-      "segments": 14,
-      "color": "#E2E8F0",
-      "metallic": 0.95,
-      "roughness": 0.15,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.27,
-            0.54,
-            1.12
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.27,
-            0.565,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.27,
-            0.528,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.27,
-            0.56,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.27,
-            0.54,
-            1.12
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "rider_torso_core",
-      "type": "cylinder",
-      "pos": [
-        0.0,
-        1.285,
-        0.2
-      ],
-      "rot": [
-        40.79,
-        180.0,
-        0.0
-      ],
-      "r": 0.17,
-      "h": 0.674,
-      "segments": 14,
-      "color": "#0F172A",
-      "metallic": 0.1,
-      "roughness": 0.68,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.0,
-            1.285,
-            0.2
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.0,
-            1.31,
-            0.2
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.0,
-            1.273,
-            0.2
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.0,
-            1.305,
-            0.2
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.0,
-            1.285,
-            0.2
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "rider_torso_core_j1",
-      "type": "sphere",
-      "pos": [
-        0.0,
-        1.03,
-        0.42
-      ],
-      "r": 0.177,
-      "segments": 12,
-      "color": "#0F172A",
-      "metallic": 0.1,
-      "roughness": 0.68,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.0,
-            1.03,
-            0.42
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.0,
-            1.055,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.0,
-            1.018,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.0,
-            1.05,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.0,
-            1.03,
-            0.42
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "rider_torso_core_j2",
-      "type": "sphere",
-      "pos": [
-        0.0,
-        1.54,
-        -0.02
-      ],
-      "r": 0.177,
-      "segments": 12,
-      "color": "#0F172A",
-      "metallic": 0.1,
-      "roughness": 0.68,
-      "keyframes": [
-        {
-          "t": 0.0,
-          "pos": [
-            0.0,
-            1.54,
-            -0.02
-          ]
-        },
-        {
-          "t": 1.5,
-          "pos": [
-            0.0,
-            1.565,
-            -0.02
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 3.0,
-          "pos": [
-            0.0,
-            1.528,
-            -0.02
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 4.5,
-          "pos": [
-            0.0,
-            1.56,
-            -0.02
-          ],
-          "easing": "ease_in_out"
-        },
-        {
-          "t": 6.0,
-          "pos": [
-            0.0,
-            1.54,
-            -0.02
-          ],
-          "easing": "ease_in_out"
-        }
-      ]
-    },
-    {
-      "id": "rider_chest_armor",
-      "type": "box",
-      "pos": [
-        0.0,
-        1.235,
-        0.24
-      ],
-      "rot": [
-        -42,
-        0,
-        0
-      ],
-      "size": [
-        0.38,
-        0.42,
-        0.22
-      ],
-      "color": "#1E293B",
-      "metallic": 0.25,
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#1E2024",
+      "metallic": 0.35,
       "roughness": 0.55,
       "keyframes": [
         {
           "t": 0.0,
           "pos": [
             0.0,
-            1.235,
-            0.24
+            0.0,
+            0.0
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.26,
-            0.24
+            0.022,
+            0.0
           ],
           "easing": "ease_in_out"
         },
@@ -10321,8 +4548,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.223,
-            0.24
+            -0.01,
+            0.0
           ],
           "easing": "ease_in_out"
         },
@@ -10330,8 +4557,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.255,
-            0.24
+            0.018,
+            0.0
           ],
           "easing": "ease_in_out"
         },
@@ -10339,8 +4566,654 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.235,
-            0.24
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "alpha_metal",
+      "type": "model",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "src": "models/alpha_metal.glb",
+      "scale3": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#94A3B8",
+      "metallic": 0.9,
+      "roughness": 0.22,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.022,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "alpha_red",
+      "type": "model",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "src": "models/alpha_red.glb",
+      "scale3": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#E11D2B",
+      "metallic": 0.5,
+      "roughness": 0.2,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.022,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "alpha_yellow",
+      "type": "model",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "src": "models/alpha_yellow.glb",
+      "scale3": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#F59E0B",
+      "metallic": 0.45,
+      "roughness": 0.26,
+      "emissive": "#D97706",
+      "emissive_strength": 0.25,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.022,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "alpha_amber",
+      "type": "model",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "src": "models/alpha_amber.glb",
+      "scale3": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#FB923C",
+      "metallic": 0.1,
+      "roughness": 0.2,
+      "emissive": "#F97316",
+      "emissive_strength": 1.4,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.022,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "alpha_head",
+      "type": "model",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "src": "models/alpha_head.glb",
+      "scale3": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#F8FAFC",
+      "metallic": 0.1,
+      "roughness": 0.1,
+      "emissive": "#FEF9C3",
+      "emissive_strength": 2.2,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.022,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "alpha_tail",
+      "type": "model",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "src": "models/alpha_tail.glb",
+      "scale3": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "color": "#EF4444",
+      "metallic": 0.1,
+      "roughness": 0.15,
+      "emissive": "#DC2626",
+      "emissive_strength": 1.8,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.022,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            -0.01,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "rider_torso",
+      "type": "cylinder",
+      "pos": [
+        0.0,
+        1.479,
+        0.102
+      ],
+      "rot": [
+        34.29,
+        180.0,
+        0.0
+      ],
+      "r": 0.217,
+      "h": 0.772,
+      "segments": 14,
+      "color": "#111827",
+      "metallic": 0.1,
+      "roughness": 0.68,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            1.479,
+            0.102
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            1.501,
+            0.102
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            1.469,
+            0.102
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            1.497,
+            0.102
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            1.479,
+            0.102
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "rider_torso_j1",
+      "type": "sphere",
+      "pos": [
+        0.0,
+        1.16,
+        0.319
+      ],
+      "r": 0.226,
+      "segments": 12,
+      "color": "#111827",
+      "metallic": 0.1,
+      "roughness": 0.68,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            1.16,
+            0.319
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            1.182,
+            0.319
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            1.15,
+            0.319
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            1.178,
+            0.319
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            1.16,
+            0.319
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "rider_torso_j2",
+      "type": "sphere",
+      "pos": [
+        0.0,
+        1.798,
+        -0.116
+      ],
+      "r": 0.226,
+      "segments": 12,
+      "color": "#111827",
+      "metallic": 0.1,
+      "roughness": 0.68,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            1.798,
+            -0.116
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            1.82,
+            -0.116
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            1.788,
+            -0.116
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            1.816,
+            -0.116
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            1.798,
+            -0.116
+          ],
+          "easing": "ease_in_out"
+        }
+      ]
+    },
+    {
+      "id": "rider_chest",
+      "type": "box",
+      "pos": [
+        0.0,
+        1.421,
+        0.145
+      ],
+      "rot": [
+        -36,
+        0,
+        0
+      ],
+      "size": [
+        0.493,
+        0.522,
+        0.29
+      ],
+      "color": "#1E293B",
+      "metallic": 0.22,
+      "roughness": 0.55,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            1.421,
+            0.145
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            1.443,
+            0.145
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            1.411,
+            0.145
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            1.439,
+            0.145
+          ],
+          "easing": "ease_in_out"
+        },
+        {
+          "t": 6.0,
+          "pos": [
+            0.0,
+            1.421,
+            0.145
           ],
           "easing": "ease_in_out"
         }
@@ -10351,37 +5224,36 @@
       "type": "box",
       "pos": [
         0.0,
-        1.38,
-        0.3
+        1.595,
+        0.217
       ],
       "rot": [
-        -42,
+        -36,
         0,
         0
       ],
       "size": [
-        0.24,
-        0.34,
-        0.14
+        0.29,
+        0.406,
+        0.1595
       ],
       "color": "#0F172A",
-      "metallic": 0.2,
       "roughness": 0.6,
       "keyframes": [
         {
           "t": 0.0,
           "pos": [
             0.0,
-            1.38,
-            0.3
+            1.595,
+            0.217
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.405,
-            0.3
+            1.617,
+            0.217
           ],
           "easing": "ease_in_out"
         },
@@ -10389,8 +5261,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.368,
-            0.3
+            1.585,
+            0.217
           ],
           "easing": "ease_in_out"
         },
@@ -10398,8 +5270,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.4,
-            0.3
+            1.613,
+            0.217
           ],
           "easing": "ease_in_out"
         },
@@ -10407,8 +5279,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.38,
-            0.3
+            1.595,
+            0.217
           ],
           "easing": "ease_in_out"
         }
@@ -10419,37 +5291,37 @@
       "type": "box",
       "pos": [
         0.0,
-        1.38,
-        0.38
+        1.595,
+        0.304
       ],
       "rot": [
-        -42,
+        -36,
         0,
         0
       ],
       "size": [
-        0.06,
-        0.28,
-        0.02
+        0.0725,
+        0.319,
+        0.028999999999999998
       ],
-      "color": "#38BDF8",
-      "emissive": "#0EA5E9",
-      "emissive_strength": 0.6,
+      "color": "#E11D2B",
+      "emissive": "#DC2626",
+      "emissive_strength": 0.45,
       "keyframes": [
         {
           "t": 0.0,
           "pos": [
             0.0,
-            1.38,
-            0.38
+            1.595,
+            0.304
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.405,
-            0.38
+            1.617,
+            0.304
           ],
           "easing": "ease_in_out"
         },
@@ -10457,8 +5329,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.368,
-            0.38
+            1.585,
+            0.304
           ],
           "easing": "ease_in_out"
         },
@@ -10466,8 +5338,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.4,
-            0.38
+            1.613,
+            0.304
           ],
           "easing": "ease_in_out"
         },
@@ -10475,8 +5347,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.38,
-            0.38
+            1.595,
+            0.304
           ],
           "easing": "ease_in_out"
         }
@@ -10487,16 +5359,16 @@
       "type": "cylinder",
       "pos": [
         0.0,
-        1.61,
-        -0.045
+        1.899,
+        -0.138
       ],
       "rot": [
-        19.65,
+        12.09,
         180.0,
         0.0
       ],
-      "r": 0.075,
-      "h": 0.149,
+      "r": 0.099,
+      "h": 0.208,
       "segments": 14,
       "color": "#090D16",
       "metallic": 0.1,
@@ -10506,16 +5378,16 @@
           "t": 0.0,
           "pos": [
             0.0,
-            1.61,
-            -0.045
+            1.899,
+            -0.138
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.635,
-            -0.045
+            1.921,
+            -0.138
           ],
           "easing": "ease_in_out"
         },
@@ -10523,8 +5395,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.598,
-            -0.045
+            1.889,
+            -0.138
           ],
           "easing": "ease_in_out"
         },
@@ -10532,8 +5404,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.63,
-            -0.045
+            1.917,
+            -0.138
           ],
           "easing": "ease_in_out"
         },
@@ -10541,8 +5413,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.61,
-            -0.045
+            1.899,
+            -0.138
           ],
           "easing": "ease_in_out"
         }
@@ -10553,10 +5425,10 @@
       "type": "sphere",
       "pos": [
         0.0,
-        1.54,
-        -0.02
+        1.798,
+        -0.116
       ],
-      "r": 0.078,
+      "r": 0.103,
       "segments": 12,
       "color": "#090D16",
       "metallic": 0.1,
@@ -10566,16 +5438,16 @@
           "t": 0.0,
           "pos": [
             0.0,
-            1.54,
-            -0.02
+            1.798,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.565,
-            -0.02
+            1.82,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
@@ -10583,8 +5455,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.528,
-            -0.02
+            1.788,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
@@ -10592,8 +5464,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.56,
-            -0.02
+            1.816,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
@@ -10601,8 +5473,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.54,
-            -0.02
+            1.798,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -10613,10 +5485,10 @@
       "type": "sphere",
       "pos": [
         0.0,
-        1.68,
-        -0.07
+        2.001,
+        -0.16
       ],
-      "r": 0.078,
+      "r": 0.103,
       "segments": 12,
       "color": "#090D16",
       "metallic": 0.1,
@@ -10626,16 +5498,16 @@
           "t": 0.0,
           "pos": [
             0.0,
-            1.68,
-            -0.07
+            2.001,
+            -0.16
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.705,
-            -0.07
+            2.023,
+            -0.16
           ],
           "easing": "ease_in_out"
         },
@@ -10643,8 +5515,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.668,
-            -0.07
+            1.991,
+            -0.16
           ],
           "easing": "ease_in_out"
         },
@@ -10652,8 +5524,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.7,
-            -0.07
+            2.019,
+            -0.16
           ],
           "easing": "ease_in_out"
         },
@@ -10661,8 +5533,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.68,
-            -0.07
+            2.001,
+            -0.16
           ],
           "easing": "ease_in_out"
         }
@@ -10673,29 +5545,29 @@
       "type": "sphere",
       "pos": [
         0.0,
-        1.76,
-        -0.1
+        2.088,
+        -0.203
       ],
-      "r": 0.205,
+      "r": 0.25375,
       "segments": 28,
       "color": "#F8FAFC",
       "metallic": 0.45,
-      "roughness": 0.15,
+      "roughness": 0.16,
       "keyframes": [
         {
           "t": 0.0,
           "pos": [
             0.0,
-            1.76,
-            -0.1
+            2.088,
+            -0.203
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.785,
-            -0.1
+            2.11,
+            -0.203
           ],
           "easing": "ease_in_out"
         },
@@ -10703,8 +5575,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.748,
-            -0.1
+            2.078,
+            -0.203
           ],
           "easing": "ease_in_out"
         },
@@ -10712,8 +5584,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.78,
-            -0.1
+            2.106,
+            -0.203
           ],
           "easing": "ease_in_out"
         },
@@ -10721,20 +5593,20 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.76,
-            -0.1
+            2.088,
+            -0.203
           ],
           "easing": "ease_in_out"
         }
       ]
     },
     {
-      "id": "rider_helmet_stripe",
+      "id": "rider_hstripe",
       "type": "box",
       "pos": [
         0.0,
-        1.88,
-        -0.08
+        2.262,
+        -0.174
       ],
       "rot": [
         15,
@@ -10742,11 +5614,11 @@
         0
       ],
       "size": [
-        0.06,
-        0.12,
-        0.28
+        0.0725,
+        0.11599999999999999,
+        0.348
       ],
-      "color": "#DC2626",
+      "color": "#E11D2B",
       "metallic": 0.5,
       "roughness": 0.2,
       "keyframes": [
@@ -10754,16 +5626,16 @@
           "t": 0.0,
           "pos": [
             0.0,
-            1.88,
-            -0.08
+            2.262,
+            -0.174
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.905,
-            -0.08
+            2.284,
+            -0.174
           ],
           "easing": "ease_in_out"
         },
@@ -10771,8 +5643,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.868,
-            -0.08
+            2.252,
+            -0.174
           ],
           "easing": "ease_in_out"
         },
@@ -10780,8 +5652,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.9,
-            -0.08
+            2.28,
+            -0.174
           ],
           "easing": "ease_in_out"
         },
@@ -10789,8 +5661,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.88,
-            -0.08
+            2.262,
+            -0.174
           ],
           "easing": "ease_in_out"
         }
@@ -10801,8 +5673,8 @@
       "type": "box",
       "pos": [
         0.0,
-        1.75,
-        -0.26
+        2.073,
+        -0.406
       ],
       "rot": [
         -6,
@@ -10810,9 +5682,9 @@
         0
       ],
       "size": [
-        0.25,
-        0.1,
-        0.09
+        0.3045,
+        0.12325,
+        0.1015
       ],
       "color": "#020617",
       "metallic": 0.95,
@@ -10822,16 +5694,16 @@
           "t": 0.0,
           "pos": [
             0.0,
-            1.75,
-            -0.26
+            2.073,
+            -0.406
           ]
         },
         {
           "t": 1.5,
           "pos": [
             0.0,
-            1.775,
-            -0.26
+            2.095,
+            -0.406
           ],
           "easing": "ease_in_out"
         },
@@ -10839,8 +5711,8 @@
           "t": 3.0,
           "pos": [
             0.0,
-            1.738,
-            -0.26
+            2.063,
+            -0.406
           ],
           "easing": "ease_in_out"
         },
@@ -10848,8 +5720,8 @@
           "t": 4.5,
           "pos": [
             0.0,
-            1.77,
-            -0.26
+            2.091,
+            -0.406
           ],
           "easing": "ease_in_out"
         },
@@ -10857,8 +5729,8 @@
           "t": 6.0,
           "pos": [
             0.0,
-            1.75,
-            -0.26
+            2.073,
+            -0.406
           ],
           "easing": "ease_in_out"
         }
@@ -10868,17 +5740,17 @@
       "id": "rider_uarm_l",
       "type": "cylinder",
       "pos": [
-        -0.315,
-        1.35,
-        -0.11
+        -0.384,
+        1.573,
+        -0.167
       ],
       "rot": [
-        126.24,
-        -150.02,
+        138.13,
+        -139.76,
         0.0
       ],
-      "r": 0.068,
-      "h": 0.372,
+      "r": 0.084,
+      "h": 0.37,
       "segments": 14,
       "color": "#1E293B",
       "metallic": 0.1,
@@ -10887,44 +5759,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.315,
-            1.35,
-            -0.11
+            -0.384,
+            1.573,
+            -0.167
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.315,
-            1.375,
-            -0.11
+            -0.384,
+            1.595,
+            -0.167
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.315,
-            1.338,
-            -0.11
+            -0.384,
+            1.563,
+            -0.167
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.315,
-            1.37,
-            -0.11
+            -0.384,
+            1.591,
+            -0.167
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.315,
-            1.35,
-            -0.11
+            -0.384,
+            1.573,
+            -0.167
           ],
           "easing": "ease_in_out"
         }
@@ -10934,11 +5806,11 @@
       "id": "rider_uarm_l_j1",
       "type": "sphere",
       "pos": [
-        -0.24,
-        1.46,
-        0.02
+        -0.304,
+        1.711,
+        -0.072
       ],
-      "r": 0.071,
+      "r": 0.087,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -10947,44 +5819,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.24,
-            1.46,
-            0.02
+            -0.304,
+            1.711,
+            -0.072
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.24,
-            1.485,
-            0.02
+            -0.304,
+            1.733,
+            -0.072
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.24,
-            1.448,
-            0.02
+            -0.304,
+            1.701,
+            -0.072
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.24,
-            1.48,
-            0.02
+            -0.304,
+            1.729,
+            -0.072
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.24,
-            1.46,
-            0.02
+            -0.304,
+            1.711,
+            -0.072
           ],
           "easing": "ease_in_out"
         }
@@ -10994,11 +5866,11 @@
       "id": "rider_uarm_l_j2",
       "type": "sphere",
       "pos": [
-        -0.39,
-        1.24,
-        -0.24
+        -0.464,
+        1.435,
+        -0.261
       ],
-      "r": 0.071,
+      "r": 0.087,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11007,44 +5879,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.39,
-            1.24,
-            -0.24
+            -0.464,
+            1.435,
+            -0.261
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.39,
-            1.265,
-            -0.24
+            -0.464,
+            1.457,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.39,
-            1.228,
-            -0.24
+            -0.464,
+            1.425,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.39,
-            1.26,
-            -0.24
+            -0.464,
+            1.453,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.39,
-            1.24,
-            -0.24
+            -0.464,
+            1.435,
+            -0.261
           ],
           "easing": "ease_in_out"
         }
@@ -11054,17 +5926,17 @@
       "id": "rider_farm_l",
       "type": "cylinder",
       "pos": [
-        -0.405,
-        1.2,
-        -0.41
+        -0.478,
+        1.428,
+        -0.399
       ],
       "rot": [
-        103.19,
-        -174.96,
+        93.0,
+        -173.99,
         0.0
       ],
-      "r": 0.056,
-      "h": 0.351,
+      "r": 0.07,
+      "h": 0.277,
       "segments": 14,
       "color": "#0F172A",
       "metallic": 0.1,
@@ -11073,44 +5945,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.405,
-            1.2,
-            -0.41
+            -0.478,
+            1.428,
+            -0.399
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.405,
-            1.225,
-            -0.41
+            -0.478,
+            1.45,
+            -0.399
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.405,
-            1.188,
-            -0.41
+            -0.478,
+            1.418,
+            -0.399
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.405,
-            1.22,
-            -0.41
+            -0.478,
+            1.446,
+            -0.399
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.405,
-            1.2,
-            -0.41
+            -0.478,
+            1.428,
+            -0.399
           ],
           "easing": "ease_in_out"
         }
@@ -11120,11 +5992,11 @@
       "id": "rider_farm_l_j1",
       "type": "sphere",
       "pos": [
-        -0.39,
-        1.24,
-        -0.24
+        -0.464,
+        1.435,
+        -0.261
       ],
-      "r": 0.058,
+      "r": 0.072,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11133,44 +6005,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.39,
-            1.24,
-            -0.24
+            -0.464,
+            1.435,
+            -0.261
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.39,
-            1.265,
-            -0.24
+            -0.464,
+            1.457,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.39,
-            1.228,
-            -0.24
+            -0.464,
+            1.425,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.39,
-            1.26,
-            -0.24
+            -0.464,
+            1.453,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.39,
-            1.24,
-            -0.24
+            -0.464,
+            1.435,
+            -0.261
           ],
           "easing": "ease_in_out"
         }
@@ -11180,11 +6052,11 @@
       "id": "rider_farm_l_j2",
       "type": "sphere",
       "pos": [
-        -0.42,
-        1.16,
-        -0.58
+        -0.493,
+        1.421,
+        -0.536
       ],
-      "r": 0.058,
+      "r": 0.072,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11193,44 +6065,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.42,
-            1.16,
-            -0.58
+            -0.493,
+            1.421,
+            -0.536
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.42,
-            1.185,
-            -0.58
+            -0.493,
+            1.443,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.42,
-            1.148,
-            -0.58
+            -0.493,
+            1.411,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.42,
-            1.18,
-            -0.58
+            -0.493,
+            1.439,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.42,
-            1.16,
-            -0.58
+            -0.493,
+            1.421,
+            -0.536
           ],
           "easing": "ease_in_out"
         }
@@ -11240,11 +6112,11 @@
       "id": "rider_glove_l",
       "type": "sphere",
       "pos": [
-        -0.42,
-        1.16,
-        -0.58
+        -0.493,
+        1.421,
+        -0.536
       ],
-      "r": 0.064,
+      "r": 0.07975,
       "segments": 14,
       "color": "#090D16",
       "roughness": 0.75,
@@ -11252,44 +6124,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.42,
-            1.16,
-            -0.58
+            -0.493,
+            1.421,
+            -0.536
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.42,
-            1.185,
-            -0.58
+            -0.493,
+            1.443,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.42,
-            1.148,
-            -0.58
+            -0.493,
+            1.411,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.42,
-            1.18,
-            -0.58
+            -0.493,
+            1.439,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.42,
-            1.16,
-            -0.58
+            -0.493,
+            1.421,
+            -0.536
           ],
           "easing": "ease_in_out"
         }
@@ -11299,17 +6171,17 @@
       "id": "rider_uarm_r",
       "type": "cylinder",
       "pos": [
-        0.315,
-        1.35,
-        -0.11
+        0.384,
+        1.573,
+        -0.167
       ],
       "rot": [
-        126.24,
-        150.02,
+        138.13,
+        139.76,
         0.0
       ],
-      "r": 0.068,
-      "h": 0.372,
+      "r": 0.084,
+      "h": 0.37,
       "segments": 14,
       "color": "#1E293B",
       "metallic": 0.1,
@@ -11318,44 +6190,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.315,
-            1.35,
-            -0.11
+            0.384,
+            1.573,
+            -0.167
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.315,
-            1.375,
-            -0.11
+            0.384,
+            1.595,
+            -0.167
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.315,
-            1.338,
-            -0.11
+            0.384,
+            1.563,
+            -0.167
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.315,
-            1.37,
-            -0.11
+            0.384,
+            1.591,
+            -0.167
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.315,
-            1.35,
-            -0.11
+            0.384,
+            1.573,
+            -0.167
           ],
           "easing": "ease_in_out"
         }
@@ -11365,11 +6237,11 @@
       "id": "rider_uarm_r_j1",
       "type": "sphere",
       "pos": [
-        0.24,
-        1.46,
-        0.02
+        0.304,
+        1.711,
+        -0.072
       ],
-      "r": 0.071,
+      "r": 0.087,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11378,44 +6250,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.24,
-            1.46,
-            0.02
+            0.304,
+            1.711,
+            -0.072
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.24,
-            1.485,
-            0.02
+            0.304,
+            1.733,
+            -0.072
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.24,
-            1.448,
-            0.02
+            0.304,
+            1.701,
+            -0.072
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.24,
-            1.48,
-            0.02
+            0.304,
+            1.729,
+            -0.072
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.24,
-            1.46,
-            0.02
+            0.304,
+            1.711,
+            -0.072
           ],
           "easing": "ease_in_out"
         }
@@ -11425,11 +6297,11 @@
       "id": "rider_uarm_r_j2",
       "type": "sphere",
       "pos": [
-        0.39,
-        1.24,
-        -0.24
+        0.464,
+        1.435,
+        -0.261
       ],
-      "r": 0.071,
+      "r": 0.087,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11438,44 +6310,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.39,
-            1.24,
-            -0.24
+            0.464,
+            1.435,
+            -0.261
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.39,
-            1.265,
-            -0.24
+            0.464,
+            1.457,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.39,
-            1.228,
-            -0.24
+            0.464,
+            1.425,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.39,
-            1.26,
-            -0.24
+            0.464,
+            1.453,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.39,
-            1.24,
-            -0.24
+            0.464,
+            1.435,
+            -0.261
           ],
           "easing": "ease_in_out"
         }
@@ -11485,17 +6357,17 @@
       "id": "rider_farm_r",
       "type": "cylinder",
       "pos": [
-        0.405,
-        1.2,
-        -0.41
+        0.478,
+        1.428,
+        -0.399
       ],
       "rot": [
-        103.19,
-        174.96,
+        93.0,
+        173.99,
         0.0
       ],
-      "r": 0.056,
-      "h": 0.351,
+      "r": 0.07,
+      "h": 0.277,
       "segments": 14,
       "color": "#0F172A",
       "metallic": 0.1,
@@ -11504,44 +6376,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.405,
-            1.2,
-            -0.41
+            0.478,
+            1.428,
+            -0.399
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.405,
-            1.225,
-            -0.41
+            0.478,
+            1.45,
+            -0.399
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.405,
-            1.188,
-            -0.41
+            0.478,
+            1.418,
+            -0.399
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.405,
-            1.22,
-            -0.41
+            0.478,
+            1.446,
+            -0.399
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.405,
-            1.2,
-            -0.41
+            0.478,
+            1.428,
+            -0.399
           ],
           "easing": "ease_in_out"
         }
@@ -11551,11 +6423,11 @@
       "id": "rider_farm_r_j1",
       "type": "sphere",
       "pos": [
-        0.39,
-        1.24,
-        -0.24
+        0.464,
+        1.435,
+        -0.261
       ],
-      "r": 0.058,
+      "r": 0.072,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11564,44 +6436,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.39,
-            1.24,
-            -0.24
+            0.464,
+            1.435,
+            -0.261
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.39,
-            1.265,
-            -0.24
+            0.464,
+            1.457,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.39,
-            1.228,
-            -0.24
+            0.464,
+            1.425,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.39,
-            1.26,
-            -0.24
+            0.464,
+            1.453,
+            -0.261
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.39,
-            1.24,
-            -0.24
+            0.464,
+            1.435,
+            -0.261
           ],
           "easing": "ease_in_out"
         }
@@ -11611,11 +6483,11 @@
       "id": "rider_farm_r_j2",
       "type": "sphere",
       "pos": [
-        0.42,
-        1.16,
-        -0.58
+        0.493,
+        1.421,
+        -0.536
       ],
-      "r": 0.058,
+      "r": 0.072,
       "segments": 12,
       "color": "#334155",
       "metallic": 0.1,
@@ -11624,44 +6496,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.42,
-            1.16,
-            -0.58
+            0.493,
+            1.421,
+            -0.536
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.42,
-            1.185,
-            -0.58
+            0.493,
+            1.443,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.42,
-            1.148,
-            -0.58
+            0.493,
+            1.411,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.42,
-            1.18,
-            -0.58
+            0.493,
+            1.439,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.42,
-            1.16,
-            -0.58
+            0.493,
+            1.421,
+            -0.536
           ],
           "easing": "ease_in_out"
         }
@@ -11671,11 +6543,11 @@
       "id": "rider_glove_r",
       "type": "sphere",
       "pos": [
-        0.42,
-        1.16,
-        -0.58
+        0.493,
+        1.421,
+        -0.536
       ],
-      "r": 0.064,
+      "r": 0.07975,
       "segments": 14,
       "color": "#090D16",
       "roughness": 0.75,
@@ -11683,44 +6555,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.42,
-            1.16,
-            -0.58
+            0.493,
+            1.421,
+            -0.536
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.42,
-            1.185,
-            -0.58
+            0.493,
+            1.443,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.42,
-            1.148,
-            -0.58
+            0.493,
+            1.411,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.42,
-            1.18,
-            -0.58
+            0.493,
+            1.439,
+            -0.536
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.42,
-            1.16,
-            -0.58
+            0.493,
+            1.421,
+            -0.536
           ],
           "easing": "ease_in_out"
         }
@@ -11730,17 +6602,17 @@
       "id": "rider_thigh_l",
       "type": "cylinder",
       "pos": [
-        -0.225,
-        0.95,
-        0.17
+        -0.275,
+        1.044,
+        0.087
       ],
       "rot": [
-        107.43,
+        111.98,
         -160.35,
         0.0
       ],
-      "r": 0.088,
-      "h": 0.467,
+      "r": 0.109,
+      "h": 0.465,
       "segments": 14,
       "color": "#111827",
       "metallic": 0.1,
@@ -11749,44 +6621,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.225,
-            0.95,
-            0.17
+            -0.275,
+            1.044,
+            0.087
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.225,
-            0.975,
-            0.17
+            -0.275,
+            1.066,
+            0.087
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.225,
-            0.938,
-            0.17
+            -0.275,
+            1.034,
+            0.087
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.225,
-            0.97,
-            0.17
+            -0.275,
+            1.062,
+            0.087
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.225,
-            0.95,
-            0.17
+            -0.275,
+            1.044,
+            0.087
           ],
           "easing": "ease_in_out"
         }
@@ -11796,11 +6668,11 @@
       "id": "rider_thigh_l_j1",
       "type": "sphere",
       "pos": [
-        -0.15,
-        1.02,
-        0.38
+        -0.203,
+        1.131,
+        0.29
       ],
-      "r": 0.092,
+      "r": 0.113,
       "segments": 12,
       "color": "#1F2937",
       "metallic": 0.1,
@@ -11809,44 +6681,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.15,
-            1.02,
-            0.38
+            -0.203,
+            1.131,
+            0.29
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.15,
-            1.045,
-            0.38
+            -0.203,
+            1.153,
+            0.29
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.15,
-            1.008,
-            0.38
+            -0.203,
+            1.121,
+            0.29
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.15,
-            1.04,
-            0.38
+            -0.203,
+            1.149,
+            0.29
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.15,
-            1.02,
-            0.38
+            -0.203,
+            1.131,
+            0.29
           ],
           "easing": "ease_in_out"
         }
@@ -11856,11 +6728,11 @@
       "id": "rider_thigh_l_j2",
       "type": "sphere",
       "pos": [
-        -0.3,
-        0.88,
-        -0.04
+        -0.348,
+        0.957,
+        -0.116
       ],
-      "r": 0.092,
+      "r": 0.113,
       "segments": 12,
       "color": "#1F2937",
       "metallic": 0.1,
@@ -11869,44 +6741,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.3,
-            0.88,
-            -0.04
+            -0.348,
+            0.957,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.3,
-            0.905,
-            -0.04
+            -0.348,
+            0.979,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.3,
-            0.868,
-            -0.04
+            -0.348,
+            0.947,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.3,
-            0.9,
-            -0.04
+            -0.348,
+            0.975,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.3,
-            0.88,
-            -0.04
+            -0.348,
+            0.957,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -11916,17 +6788,17 @@
       "id": "rider_shin_l",
       "type": "cylinder",
       "pos": [
-        -0.3,
+        -0.355,
         0.74,
-        0.12
+        0.058
       ],
       "rot": [
-        131.19,
-        0.0,
+        141.32,
+        -2.39,
         0.0
       ],
-      "r": 0.072,
-      "h": 0.425,
+      "r": 0.09,
+      "h": 0.557,
       "segments": 14,
       "color": "#1F2937",
       "metallic": 0.1,
@@ -11935,44 +6807,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.3,
+            -0.355,
             0.74,
-            0.12
+            0.058
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.3,
-            0.765,
-            0.12
+            -0.355,
+            0.762,
+            0.058
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.3,
-            0.728,
-            0.12
+            -0.355,
+            0.73,
+            0.058
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.3,
-            0.76,
-            0.12
+            -0.355,
+            0.758,
+            0.058
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.3,
+            -0.355,
             0.74,
-            0.12
+            0.058
           ],
           "easing": "ease_in_out"
         }
@@ -11982,11 +6854,11 @@
       "id": "rider_shin_l_j1",
       "type": "sphere",
       "pos": [
-        -0.3,
-        0.88,
-        -0.04
+        -0.348,
+        0.957,
+        -0.116
       ],
-      "r": 0.075,
+      "r": 0.093,
       "segments": 12,
       "color": "#374151",
       "metallic": 0.1,
@@ -11995,44 +6867,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.3,
-            0.88,
-            -0.04
+            -0.348,
+            0.957,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.3,
-            0.905,
-            -0.04
+            -0.348,
+            0.979,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.3,
-            0.868,
-            -0.04
+            -0.348,
+            0.947,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.3,
-            0.9,
-            -0.04
+            -0.348,
+            0.975,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.3,
-            0.88,
-            -0.04
+            -0.348,
+            0.957,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -12042,11 +6914,11 @@
       "id": "rider_shin_l_j2",
       "type": "sphere",
       "pos": [
-        -0.3,
-        0.6,
-        0.28
+        -0.362,
+        0.522,
+        0.232
       ],
-      "r": 0.075,
+      "r": 0.093,
       "segments": 12,
       "color": "#374151",
       "metallic": 0.1,
@@ -12055,44 +6927,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.3,
-            0.6,
-            0.28
+            -0.362,
+            0.522,
+            0.232
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.3,
-            0.625,
-            0.28
+            -0.362,
+            0.544,
+            0.232
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.3,
-            0.588,
-            0.28
+            -0.362,
+            0.512,
+            0.232
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.3,
-            0.62,
-            0.28
+            -0.362,
+            0.54,
+            0.232
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.3,
-            0.6,
-            0.28
+            -0.362,
+            0.522,
+            0.232
           ],
           "easing": "ease_in_out"
         }
@@ -12102,59 +6974,59 @@
       "id": "rider_puck_l",
       "type": "box",
       "pos": [
-        -0.36,
-        0.88,
-        -0.04
+        -0.42,
+        0.957,
+        -0.116
       ],
       "size": [
-        0.04,
-        0.09,
-        0.08
+        0.0435,
+        0.1015,
+        0.087
       ],
-      "color": "#DC2626",
+      "color": "#E11D2B",
       "roughness": 0.4,
       "keyframes": [
         {
           "t": 0.0,
           "pos": [
-            -0.36,
-            0.88,
-            -0.04
+            -0.42,
+            0.957,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.36,
-            0.905,
-            -0.04
+            -0.42,
+            0.979,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.36,
-            0.868,
-            -0.04
+            -0.42,
+            0.947,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.36,
-            0.9,
-            -0.04
+            -0.42,
+            0.975,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.36,
-            0.88,
-            -0.04
+            -0.42,
+            0.957,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -12164,14 +7036,14 @@
       "id": "rider_boot_l",
       "type": "box",
       "pos": [
-        -0.3,
-        0.58,
-        0.26
+        -0.362,
+        0.507,
+        0.203
       ],
       "size": [
-        0.11,
-        0.1,
-        0.26
+        0.1305,
+        0.11599999999999999,
+        0.319
       ],
       "color": "#090D16",
       "roughness": 0.6,
@@ -12179,44 +7051,44 @@
         {
           "t": 0.0,
           "pos": [
-            -0.3,
-            0.58,
-            0.26
+            -0.362,
+            0.507,
+            0.203
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            -0.3,
-            0.605,
-            0.26
+            -0.362,
+            0.529,
+            0.203
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            -0.3,
-            0.568,
-            0.26
+            -0.362,
+            0.497,
+            0.203
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            -0.3,
-            0.6,
-            0.26
+            -0.362,
+            0.525,
+            0.203
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            -0.3,
-            0.58,
-            0.26
+            -0.362,
+            0.507,
+            0.203
           ],
           "easing": "ease_in_out"
         }
@@ -12226,17 +7098,17 @@
       "id": "rider_thigh_r",
       "type": "cylinder",
       "pos": [
-        0.225,
-        0.95,
-        0.17
+        0.275,
+        1.044,
+        0.087
       ],
       "rot": [
-        107.43,
+        111.98,
         160.35,
         0.0
       ],
-      "r": 0.088,
-      "h": 0.467,
+      "r": 0.109,
+      "h": 0.465,
       "segments": 14,
       "color": "#111827",
       "metallic": 0.1,
@@ -12245,44 +7117,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.225,
-            0.95,
-            0.17
+            0.275,
+            1.044,
+            0.087
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.225,
-            0.975,
-            0.17
+            0.275,
+            1.066,
+            0.087
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.225,
-            0.938,
-            0.17
+            0.275,
+            1.034,
+            0.087
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.225,
-            0.97,
-            0.17
+            0.275,
+            1.062,
+            0.087
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.225,
-            0.95,
-            0.17
+            0.275,
+            1.044,
+            0.087
           ],
           "easing": "ease_in_out"
         }
@@ -12292,11 +7164,11 @@
       "id": "rider_thigh_r_j1",
       "type": "sphere",
       "pos": [
-        0.15,
-        1.02,
-        0.38
+        0.203,
+        1.131,
+        0.29
       ],
-      "r": 0.092,
+      "r": 0.113,
       "segments": 12,
       "color": "#1F2937",
       "metallic": 0.1,
@@ -12305,44 +7177,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.15,
-            1.02,
-            0.38
+            0.203,
+            1.131,
+            0.29
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.15,
-            1.045,
-            0.38
+            0.203,
+            1.153,
+            0.29
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.15,
-            1.008,
-            0.38
+            0.203,
+            1.121,
+            0.29
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.15,
-            1.04,
-            0.38
+            0.203,
+            1.149,
+            0.29
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.15,
-            1.02,
-            0.38
+            0.203,
+            1.131,
+            0.29
           ],
           "easing": "ease_in_out"
         }
@@ -12352,11 +7224,11 @@
       "id": "rider_thigh_r_j2",
       "type": "sphere",
       "pos": [
-        0.3,
-        0.88,
-        -0.04
+        0.348,
+        0.957,
+        -0.116
       ],
-      "r": 0.092,
+      "r": 0.113,
       "segments": 12,
       "color": "#1F2937",
       "metallic": 0.1,
@@ -12365,44 +7237,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.3,
-            0.88,
-            -0.04
+            0.348,
+            0.957,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.3,
-            0.905,
-            -0.04
+            0.348,
+            0.979,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.3,
-            0.868,
-            -0.04
+            0.348,
+            0.947,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.3,
-            0.9,
-            -0.04
+            0.348,
+            0.975,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.3,
-            0.88,
-            -0.04
+            0.348,
+            0.957,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -12412,17 +7284,17 @@
       "id": "rider_shin_r",
       "type": "cylinder",
       "pos": [
-        0.3,
+        0.355,
         0.74,
-        0.12
+        0.058
       ],
       "rot": [
-        131.19,
-        0.0,
+        141.32,
+        2.39,
         0.0
       ],
-      "r": 0.072,
-      "h": 0.425,
+      "r": 0.09,
+      "h": 0.557,
       "segments": 14,
       "color": "#1F2937",
       "metallic": 0.1,
@@ -12431,44 +7303,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.3,
+            0.355,
             0.74,
-            0.12
+            0.058
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.3,
-            0.765,
-            0.12
+            0.355,
+            0.762,
+            0.058
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.3,
-            0.728,
-            0.12
+            0.355,
+            0.73,
+            0.058
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.3,
-            0.76,
-            0.12
+            0.355,
+            0.758,
+            0.058
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.3,
+            0.355,
             0.74,
-            0.12
+            0.058
           ],
           "easing": "ease_in_out"
         }
@@ -12478,11 +7350,11 @@
       "id": "rider_shin_r_j1",
       "type": "sphere",
       "pos": [
-        0.3,
-        0.88,
-        -0.04
+        0.348,
+        0.957,
+        -0.116
       ],
-      "r": 0.075,
+      "r": 0.093,
       "segments": 12,
       "color": "#374151",
       "metallic": 0.1,
@@ -12491,44 +7363,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.3,
-            0.88,
-            -0.04
+            0.348,
+            0.957,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.3,
-            0.905,
-            -0.04
+            0.348,
+            0.979,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.3,
-            0.868,
-            -0.04
+            0.348,
+            0.947,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.3,
-            0.9,
-            -0.04
+            0.348,
+            0.975,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.3,
-            0.88,
-            -0.04
+            0.348,
+            0.957,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -12538,11 +7410,11 @@
       "id": "rider_shin_r_j2",
       "type": "sphere",
       "pos": [
-        0.3,
-        0.6,
-        0.28
+        0.362,
+        0.522,
+        0.232
       ],
-      "r": 0.075,
+      "r": 0.093,
       "segments": 12,
       "color": "#374151",
       "metallic": 0.1,
@@ -12551,44 +7423,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.3,
-            0.6,
-            0.28
+            0.362,
+            0.522,
+            0.232
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.3,
-            0.625,
-            0.28
+            0.362,
+            0.544,
+            0.232
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.3,
-            0.588,
-            0.28
+            0.362,
+            0.512,
+            0.232
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.3,
-            0.62,
-            0.28
+            0.362,
+            0.54,
+            0.232
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.3,
-            0.6,
-            0.28
+            0.362,
+            0.522,
+            0.232
           ],
           "easing": "ease_in_out"
         }
@@ -12598,59 +7470,59 @@
       "id": "rider_puck_r",
       "type": "box",
       "pos": [
-        0.36,
-        0.88,
-        -0.04
+        0.42,
+        0.957,
+        -0.116
       ],
       "size": [
-        0.04,
-        0.09,
-        0.08
+        0.0435,
+        0.1015,
+        0.087
       ],
-      "color": "#DC2626",
+      "color": "#E11D2B",
       "roughness": 0.4,
       "keyframes": [
         {
           "t": 0.0,
           "pos": [
-            0.36,
-            0.88,
-            -0.04
+            0.42,
+            0.957,
+            -0.116
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.36,
-            0.905,
-            -0.04
+            0.42,
+            0.979,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.36,
-            0.868,
-            -0.04
+            0.42,
+            0.947,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.36,
-            0.9,
-            -0.04
+            0.42,
+            0.975,
+            -0.116
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.36,
-            0.88,
-            -0.04
+            0.42,
+            0.957,
+            -0.116
           ],
           "easing": "ease_in_out"
         }
@@ -12660,14 +7532,14 @@
       "id": "rider_boot_r",
       "type": "box",
       "pos": [
-        0.3,
-        0.58,
-        0.26
+        0.362,
+        0.507,
+        0.203
       ],
       "size": [
-        0.11,
-        0.1,
-        0.26
+        0.1305,
+        0.11599999999999999,
+        0.319
       ],
       "color": "#090D16",
       "roughness": 0.6,
@@ -12675,44 +7547,44 @@
         {
           "t": 0.0,
           "pos": [
-            0.3,
-            0.58,
-            0.26
+            0.362,
+            0.507,
+            0.203
           ]
         },
         {
           "t": 1.5,
           "pos": [
-            0.3,
-            0.605,
-            0.26
+            0.362,
+            0.529,
+            0.203
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 3.0,
           "pos": [
-            0.3,
-            0.568,
-            0.26
+            0.362,
+            0.497,
+            0.203
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 4.5,
           "pos": [
-            0.3,
-            0.6,
-            0.26
+            0.362,
+            0.525,
+            0.203
           ],
           "easing": "ease_in_out"
         },
         {
           "t": 6.0,
           "pos": [
-            0.3,
-            0.58,
-            0.26
+            0.362,
+            0.507,
+            0.203
           ],
           "easing": "ease_in_out"
         }
@@ -12729,12 +7601,12 @@
       "anchor": "bottom-left",
       "x": 42,
       "y": 678,
-      "w": 360,
+      "w": 410,
       "h": 72,
       "radius": 18,
       "color": "#0F172ACC",
       "stroke_width": 1.5,
-      "stroke_color": "#F97316",
+      "stroke_color": "#DE4560",
       "keyframes": [
         {
           "t": 0.0,
@@ -12760,9 +7632,9 @@
       "anchor": "bottom-left",
       "x": 64,
       "y": 648,
-      "text": "GÜN BATIMI SÜRÜŞÜ",
-      "font_size": 24,
-      "color": "#F8FAFC",
+      "text": "ALPHA NAKED • GÜN BATIMI",
+      "font_size": 22,
+      "color": "#F5EFE2",
       "keyframes": [
         {
           "t": 0.2,
@@ -12786,9 +7658,9 @@
       "anchor": "bottom-left",
       "x": 64,
       "y": 668,
-      "text": "142 KM/H  •  vcli 3D OpenGL",
-      "font_size": 15,
-      "color": "#FDBA74",
+      "text": "Sculta .GLB + vcli Direct3D 12  •  1080p60",
+      "font_size": 14,
+      "color": "#FDA4AF",
       "keyframes": [
         {
           "t": 0.35,
