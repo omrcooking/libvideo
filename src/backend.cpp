@@ -49,6 +49,11 @@ std::vector<BackendInfo> detect_backends() {
     list.push_back({"dx12",   "Direct3D 12", has_dx12, has_dx12});
 #elif defined(__APPLE__)
     bool has_vk = can_load_lib("libvulkan.1.dylib") || can_load_lib("/usr/local/lib/libMoltenVK.dylib");
+#if defined(LV_ENABLE_METAL)
+    list.push_back({"metal",  "Apple Metal",       true,   true});
+#else
+    list.push_back({"metal",  "Apple Metal",       false,  false});
+#endif
 #if defined(LV_ENABLE_VULKAN)
     list.push_back({"vulkan", "Vulkan (MoltenVK)", has_vk, has_vk});
 #else
@@ -58,6 +63,7 @@ std::vector<BackendInfo> detect_backends() {
     list.push_back({"dx12",   "Direct3D 12",       false,  false});
 #else
     bool has_vk = can_load_lib("libvulkan.so.1") || can_load_lib("libvulkan.so");
+    list.push_back({"metal",  "Apple Metal", false,  false});
 #if defined(LV_ENABLE_VULKAN)
     list.push_back({"vulkan", "Vulkan",      has_vk, has_vk});
 #else
@@ -80,6 +86,7 @@ bool parse_backend(const std::string& raw, RenderBackend& out) {
     if (k == "vulkan" || k == "vk")    { out = RenderBackend::Vulkan; return true; }
     if (k == "dx11" || k == "d3d11")   { out = RenderBackend::DX11;   return true; }
     if (k == "dx12" || k == "d3d12")   { out = RenderBackend::DX12;   return true; }
+    if (k == "metal" || k == "mtl")    { out = RenderBackend::Metal;  return true; }
     return false;
 }
 
@@ -90,6 +97,7 @@ std::string backend_to_string(RenderBackend b) {
         case RenderBackend::Vulkan: return "vulkan";
         case RenderBackend::DX11:   return "dx11";
         case RenderBackend::DX12:   return "dx12";
+        case RenderBackend::Metal:  return "metal";
     }
     return "opengl";
 }

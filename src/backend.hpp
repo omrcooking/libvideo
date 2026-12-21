@@ -10,7 +10,8 @@ enum class RenderBackend {
     OpenGL,
     Vulkan,
     DX11,
-    DX12
+    DX12,
+    Metal
 };
 
 struct BackendInfo {

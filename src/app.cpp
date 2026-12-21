@@ -4,6 +4,7 @@
 #include "gl_loader.hpp"
 #include "renderer.hpp"
 #include "renderer_dx.hpp"
+#include "renderer_metal.hpp"
 #include "renderer_vk.hpp"
 
 #include <GLFW/glfw3.h>
@@ -146,6 +147,16 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
             std::cerr << "[vcli warning] " << ws.str() << "\n";
         }
     }
+
+#if defined(__APPLE__) && defined(LV_ENABLE_METAL)
+    if (!cfg.preview && bsel.active == RenderBackend::Metal) {
+        BuildConfig adj = cfg;
+        adj.fps_override = fps;
+        BuildStats ms = run_render_metal(project, adj);
+        ms.warnings.insert(ms.warnings.begin(), stats.warnings.begin(), stats.warnings.end());
+        return ms;
+    }
+#endif
 
 #if defined(LV_ENABLE_VULKAN)
     if (!cfg.preview && bsel.active == RenderBackend::Vulkan) {

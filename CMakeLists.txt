@@ -72,12 +72,19 @@ if(WIN32)
         target_link_options(vcli PRIVATE -static-libgcc -static-libstdc++)
     endif()
 elseif(APPLE)
+    enable_language(OBJCXX)
+    target_sources(vcli PRIVATE src/renderer_metal.mm)
+    target_compile_definitions(vcli PRIVATE LV_ENABLE_METAL=1)
+    set_source_files_properties(src/renderer_metal.mm PROPERTIES COMPILE_FLAGS "-fobjc-arc")
     target_link_libraries(vcli PRIVATE
         "-framework Cocoa"
         "-framework IOKit"
         "-framework CoreVideo"
         "-framework OpenGL"
+        "-framework Metal"
+        "-framework Foundation"
     )
+    message(STATUS "macOS detected — enabling native Apple Metal backend")
 else()
     target_link_libraries(vcli PRIVATE dl pthread m)
 endif()

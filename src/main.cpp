@@ -33,14 +33,14 @@ void print_usage() {
         "  vcli init [file.lv] [--preset P]    Create starter .lv file (presets: hello, shorts, 3d)\n"
         "  vcli schema                         Print JSON Schema for .lv files\n"
         "  vcli docs                           Print concise AI quick-reference guide\n"
-        "  vcli backends                       List detected graphics APIs (OpenGL/Vulkan/DX11/DX12)\n"
+        "  vcli backends                       List detected graphics APIs (OpenGL/Vulkan/Metal/DX11/DX12)\n"
         "  vcli version                        Print version and environment capabilities\n\n"
         "Build options:\n"
         "  -o, --output <path>       Output video path (default: <name>.mp4)\n"
         "  --format <fmt>            Output format: mp4, webm, mov, gif\n"
         "  --res, --quality <preset> 8k, 4k, 2k, 1440p, 1080p, 720p, 480p, 240p, 144p, or WxH\n"
         "  --fps <N>                 Safe FPS: 1..1000 for video (GIF max 50; warns >60 / >240)\n"
-        "  --backend <api>           auto, opengl, vulkan, dx11, dx12 (Vulkan/DX fallback to GL)\n"
+        "  --backend <api>           auto, opengl, vulkan, metal, dx11, dx12\n"
         "  --rt, --raytrace          Enable ray-tracing mode (RTX / VK_KHR_ray_query)\n"
         "  --upscale <mode>          off, quality (0.67x), balanced (0.58x), performance (0.5x), ultra (0.33x)\n"
         "  --scale <F>               Resolution multiplier (e.g. 0.5 for ultra-fast draft)\n"
@@ -360,7 +360,7 @@ int main(int argc, char** argv) {
             else if (a == "--backend" && i + 1 < argc) {
                 std::string b = argv[++i];
                 if (!lv::parse_backend(b, cfg.backend)) {
-                    std::cerr << "[vcli] Unknown backend '" << b << "'. Use: auto, opengl, vulkan, dx11, dx12\n";
+                    std::cerr << "[vcli] Unknown backend '" << b << "'. Use: auto, opengl, vulkan, metal, dx11, dx12\n";
                     return 1;
                 }
             }
