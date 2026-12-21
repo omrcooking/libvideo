@@ -1,10 +1,12 @@
 <div align="center">
 
-# `vcli` — libvideo
+<img src="docs/images/logo.png" alt="vcli logo" width="140"/>
 
-### **The Fastest Way for AI Agents to Render 2D & 3D Videos**
+<br/>
 
-A single C++20 & OpenGL 3.3 binary that turns declarative `.lv` files into **144p → 8K, 1 → 1000 FPS** MP4 / WebM / MOV / GIF videos directly on the GPU — **no browser, no Node.js, no temp PNGs.**
+<img src="docs/images/hero-title.svg" alt="vcli — libvideo" width="680"/>
+
+A single C++20 & GPU binary that turns declarative `.lv` files into **144p → 8K, 1 → 1000 FPS** MP4 / WebM / MOV / GIF videos directly on the GPU — **no browser, no Node.js, no temp PNGs.**
 
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](CMakeLists.txt)
 [![OpenGL](https://img.shields.io/badge/OpenGL-3.3_Core-5586A4?style=for-the-badge&logo=opengl&logoColor=white)](src/renderer.cpp)
