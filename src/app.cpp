@@ -78,28 +78,15 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     stats.internal_width = render_w;
     stats.internal_height = render_h;
 
-    if (cfg.upscale != "off" || cfg.raytrace) {
-        OptionalModules mods = detect_nvidia_modules();
-        if ((cfg.upscale != "off" && !mods.dlss_dll_found) || (cfg.raytrace && !mods.rt_dll_found)) {
-            std::string missing_msg =
-                "NVIDIA DLSS and Ray Tracing DLL files are missing. "
-                "These DLL files are not bundled with VCLI. "
-                "Please download them from the official NVIDIA source.";
-            stats.warnings.push_back(missing_msg);
-            if (!cfg.json_output) {
-                std::cerr << "[vcli warning] " << missing_msg << "\n";
-            }
-        }
-    }
     if (cfg.upscale != "off") {
-        std::string uw = "Upscale/DLSS mode '" + cfg.upscale + "': rendering internally at " +
+        std::string uw = "Upscale mode '" + cfg.upscale + "': rendering internally at " +
                          std::to_string(render_w) + "x" + std::to_string(render_h) +
                          " -> Lanczos+CAS upscale to " + std::to_string(out_w) + "x" + std::to_string(out_h) + ".";
         stats.warnings.push_back(uw);
         if (!cfg.json_output) std::cerr << "[vcli info] " << uw << "\n";
     }
     if (cfg.raytrace) {
-        std::string rw = "Shader Ray Tracing enabled (--rt): enhanced specular/Fresnel reflections.";
+        std::string rw = "Ray tracing flag enabled (--rt): hardware VK_KHR_ray_query / BLAS+TLAS pipeline coming next.";
         stats.warnings.push_back(rw);
         if (!cfg.json_output) std::cerr << "[vcli info] " << rw << "\n";
     }

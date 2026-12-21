@@ -41,8 +41,8 @@ void print_usage() {
         "  --res, --quality <preset> 8k, 4k, 2k, 1440p, 1080p, 720p, 480p, 240p, 144p, or WxH\n"
         "  --fps <N>                 Safe FPS: 1..1000 for video (GIF max 50; warns >60 / >240)\n"
         "  --backend <api>           auto, opengl, vulkan, dx11, dx12 (Vulkan/DX fallback to GL)\n"
-        "  --rt, --raytrace          Enable shader ray-tracing quality boost (soft shadows/reflections)\n"
-        "  --dlss, --upscale <mode>  off, quality (0.67x), balanced (0.58x), performance (0.5x), ultra (0.33x)\n"
+        "  --rt, --raytrace          Enable ray-tracing mode (RTX / VK_KHR_ray_query)\n"
+        "  --upscale <mode>          off, quality (0.67x), balanced (0.58x), performance (0.5x), ultra (0.33x)\n"
         "  --scale <F>               Resolution multiplier (e.g. 0.5 for ultra-fast draft)\n"
         "  --preview                 Show live OpenGL window while rendering\n"
         "  --no-render               Skip video file export (preview only)\n"
@@ -272,15 +272,6 @@ int main(int argc, char** argv) {
                       << (b.native_implemented ? "NATIVE READY" : (b.api_detected ? "runtime detected (fallback to opengl)" : "not detected"))
                       << "\n";
         }
-        auto mods = lv::detect_nvidia_modules();
-        std::cout << "Optional NVIDIA modules (place in ./modules/ or next to vcli.exe):\n"
-                  << "  - DLSS DLL (nvngx_dlss.dll): " << (mods.dlss_dll_found ? mods.dlss_path : "MISSING") << "\n"
-                  << "  - Ray Tracing DLL (nvngx_dlssd.dll / dxcompiler.dll): " << (mods.rt_dll_found ? mods.rt_path : "MISSING") << "\n";
-        if (!mods.dlss_dll_found || !mods.rt_dll_found) {
-            std::cout << "  Note: NVIDIA DLSS and Ray Tracing DLL files are missing. "
-                         "These DLL files are not bundled with VCLI. "
-                         "Please download them from the official NVIDIA source.\n";
-        }
         return 0;
     }
     if (cmd == "version" || cmd == "--version" || cmd == "-v") {
@@ -376,12 +367,12 @@ int main(int argc, char** argv) {
             else if (a == "--rt" || a == "--raytrace") {
                 cfg.raytrace = true;
             }
-            else if ((a == "--dlss" || a == "--upscale") && i + 1 < argc) {
+            else if (a == "--upscale" && i + 1 < argc) {
                 std::string m = argv[++i];
                 std::transform(m.begin(), m.end(), m.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
                 if (m == "ultra") m = "ultra_performance";
                 if (m != "off" && m != "quality" && m != "balanced" && m != "performance" && m != "ultra_performance") {
-                    std::cerr << "[vcli] Unknown upscale/dlss mode '" << m
+                    std::cerr << "[vcli] Unknown upscale mode '" << m
                               << "'. Use: off, quality, balanced, performance, ultra_performance\n";
                     return 1;
                 }
