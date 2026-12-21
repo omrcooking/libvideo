@@ -1,5 +1,6 @@
 #include "ai_docs.hpp"
 #include "app.hpp"
+#include "backend.hpp"
 #include "encoder.hpp"
 #include "scene.hpp"
 
@@ -32,12 +33,14 @@ void print_usage() {
         "  vcli init [file.lv] [--preset P]    Create starter .lv file (presets: hello, shorts, 3d)\n"
         "  vcli schema                         Print JSON Schema for .lv files\n"
         "  vcli docs                           Print concise AI quick-reference guide\n"
+        "  vcli backends                       List detected graphics APIs (OpenGL/Vulkan/DX11/DX12)\n"
         "  vcli version                        Print version and environment capabilities\n\n"
         "Build options:\n"
         "  -o, --output <path>       Output video path (default: <name>.mp4)\n"
         "  --format <fmt>            Output format: mp4, webm, mov, gif\n"
         "  --res, --quality <preset> 8k, 4k, 2k, 1440p, 1080p, 720p, 480p, 240p, 144p, or WxH\n"
-        "  --fps <N>                 Any FPS from 1 to unlimited (24, 30, 60, 90, 120, 240, ...)\n"
+        "  --fps <N>                 Safe FPS: 1..1000 for video (GIF max 50; warns >60 / >240)\n"
+        "  --backend <api>           auto, opengl, vulkan, dx11, dx12 (Vulkan/DX fallback to GL)\n"
         "  --scale <F>               Resolution multiplier (e.g. 0.5 for ultra-fast draft)\n"
         "  --preview                 Show live OpenGL window while rendering\n"
         "  --no-render               Skip video file export (preview only)\n"
@@ -260,12 +263,30 @@ int main(int argc, char** argv) {
         std::cout << lv::docs::kAiGuide;
         return 0;
     }
+    if (cmd == "backends") {
+        std::cout << "Graphics backends:\n";
+        for (const auto& b : lv::detect_backends()) {
+            std::cout << "  - " << b.id << " (" << b.name << "): "
+                      << (b.native_implemented ? "NATIVE READY" : (b.api_detected ? "runtime detected (fallback to opengl)" : "not detected"))
+                      << "\n";
+        }
+        return 0;
+    }
     if (cmd == "version" || cmd == "--version" || cmd == "-v") {
         std::cout << "libvideo (vcli) v" << kVersion << "\n"
                   << "ffmpeg: " << (lv::FFmpegEncoder::is_ffmpeg_available() ? "available" : "MISSING") << "\n";
         if (lv::FFmpegEncoder::is_ffmpeg_available()) {
             std::cout << "default h264 encoder: " << lv::FFmpegEncoder::detect_best_h264_encoder("auto") << "\n";
         }
+        std::cout << "backends: ";
+        bool first = true;
+        for (const auto& b : lv::detect_backends()) {
+            if (!b.api_detected) continue;
+            if (!first) std::cout << ", ";
+            std::cout << b.id << (b.native_implemented ? "*" : "");
+            first = false;
+        }
+        std::cout << " (* = native active)\n";
         return 0;
     }
 
@@ -334,6 +355,13 @@ int main(int argc, char** argv) {
                     return 1;
                 }
             }
+            else if (a == "--backend" && i + 1 < argc) {
+                std::string b = argv[++i];
+                if (!lv::parse_backend(b, cfg.backend)) {
+                    std::cerr << "[vcli] Unknown backend '" << b << "'. Use: auto, opengl, vulkan, dx11, dx12\n";
+                    return 1;
+                }
+            }
             else if (a == "--scale" && i + 1 < argc) cfg.scale = std::stof(argv[++i]);
             else if (a == "--hwaccel" && i + 1 < argc) cfg.hwaccel = argv[++i];
             else if (a == "--preset" && i + 1 < argc) cfg.preset = argv[++i];
@@ -385,7 +413,11 @@ int main(int argc, char** argv) {
                 {"elapsed_sec", stats.elapsed_sec},
                 {"render_fps", stats.render_fps},
                 {"codec", stats.codec},
-                {"gl_renderer", stats.gl_renderer}
+                {"backend_requested", stats.backend_requested},
+                {"backend_active", stats.backend_active},
+                {"backend_fallback", stats.backend_fallback},
+                {"gl_renderer", stats.gl_renderer},
+                {"warnings", stats.warnings}
             };
             if (!stats.ok) out["error"] = stats.error_message;
             std::cout << out.dump(2) << "\n";

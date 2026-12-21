@@ -27,6 +27,7 @@ find_package(OpenGL REQUIRED)
 add_executable(vcli
     src/main.cpp
     src/gl_loader.cpp
+    src/backend.cpp
     src/scene.cpp
     src/font_atlas.cpp
     src/mesh3d.cpp

@@ -4,7 +4,7 @@
 
 ### **The Fastest Way for AI Agents to Render 2D & 3D Videos**
 
-A single C++20 & OpenGL 3.3 binary that turns declarative `.lv` files into **144p → 8K, 1 → ∞ FPS** MP4 / WebM / MOV / GIF videos directly on the GPU — **no browser, no Node.js, no temp PNGs.**
+A single C++20 & OpenGL 3.3 binary that turns declarative `.lv` files into **144p → 8K, 1 → 1000 FPS** MP4 / WebM / MOV / GIF videos directly on the GPU — **no browser, no Node.js, no temp PNGs.**
 
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](CMakeLists.txt)
 [![OpenGL](https://img.shields.io/badge/OpenGL-3.3_Core-5586A4?style=for-the-badge&logo=opengl&logoColor=white)](src/renderer.cpp)
@@ -31,7 +31,8 @@ Most programmatic video tools spin up a headless Chromium browser, render HTML/C
 
 - **Native C++20 + OpenGL 3.3 Core** — renders crisp SDF vectors, gradients, UTF-8 text, images, **and full 3D scenes** straight on your GPU.
 - **Zero disk thrash** — offscreen FBO + double-buffered async PBO readback pipes raw frames directly into FFmpeg stdin.
-- **144p to 8K, 1 to ∞ FPS** — switch resolution & frame rate from the CLI without rewriting coordinates.
+- **144p to 8K, 1 to 1000 safe FPS** — switch resolution & frame rate from the CLI without rewriting coordinates. Automatically warns on `4K+` / `>60 FPS` heavy loads and clamps unsafe values (`>1000` for video, `>50` for GIF).
+- **Graphics backend detection** — `--backend auto|opengl|vulkan|dx11|dx12` (`vcli backends` detects installed runtimes; OpenGL 3.3 Core is the active native renderer, Vulkan/DX11/DX12 currently fall back cleanly to OpenGL).
 - **Built for AI agents** — clean JSON-with-comments `.lv` format, built-in `vcli schema`, `vcli docs`, and machine-readable `vcli validate --json` diagnostics with fix hints.
 - **Bring your own 3D assets** — native `.glb`, `.gltf`, `.obj`, and `.fbx` loading via embedded `cgltf` + `ufbx` (zero Assimp bloat).
 - **One tiny, cross-platform binary** — compiles in seconds on **Windows, macOS, and Linux**.
@@ -219,12 +220,14 @@ AI writes video.lv
 | `vcli init [file.lv] [--preset P]` | Scaffold starter file (`hello`, `shorts`, `3d`) |
 | `vcli schema` | Print full JSON Schema for `.lv` |
 | `vcli docs` | Print concise AI quick-reference guide |
+| `vcli backends` | List detected graphics APIs (`opengl`, `vulkan`, `dx11`, `dx12`) |
 | `vcli version` | Print version and detected FFmpeg encoder |
 
-### Resolution & FPS Options
+### Resolution, FPS & Backend Options
 
 - **`--res` / `--quality`:** `8k` (`7680×4320`), `4k` (`3840×2160`), `2k`/`1440p` (`2560×1440`), `1080p` (`1920×1080`), `720p` (`1280×720`), `480p` (`854×480`), `240p` (`426×240`), `144p` (`256×144`), or any custom `WxH` (e.g. `1080x1920`).
-- **`--fps`:** Any integer from **`1` to unlimited** (`24`, `30`, `60`, `90`, `120`, `240`, ...).
+- **`--fps`:** Safe playable range **`1..1000`** for MP4/WebM/MOV (warns `>60` for render time/size and `>240` for player compatibility; GIF safely clamped to **`50`** FPS).
+- **`--backend`:** `auto`, `opengl`, `vulkan`, `dx11`, `dx12` (native OpenGL 3.3 Core active; Vulkan/DX11/DX12 runtime detection with graceful fallback to OpenGL).
 - **`--hwaccel`:** `auto`, `none`, `nvenc`, `qsv`, `amf`, `videotoolbox`.
 - **`--scale`:** Multiplier (e.g. `--scale 0.5` for instant drafts).
 - **`--preview`:** Show live OpenGL window while rendering.

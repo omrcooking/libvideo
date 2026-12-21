@@ -12,6 +12,7 @@
 #include <cstring>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <vector>
 
 namespace lv {
@@ -59,7 +60,62 @@ BuildStats run_render(const Project& project, const BuildConfig& cfg) {
     int out_h = make_even(static_cast<int>(std::round(base_h * cfg.scale)));
     int fps = (cfg.fps_override > 0) ? cfg.fps_override : project.fps;
     fps = std::max(1, fps);
+
+    std::string fmt = FFmpegEncoder::infer_format(cfg.output_path, cfg.format);
+
+    // Resolve requested graphics backend (OpenGL active, detects Vulkan/DX11/DX12 runtimes)
+    BackendSelection bsel = resolve_backend(cfg.backend);
+    stats.backend_requested = backend_to_string(bsel.requested);
+    stats.backend_active = backend_to_string(bsel.active);
+    stats.backend_fallback = bsel.used_fallback;
+    if (bsel.used_fallback && !bsel.note.empty()) {
+        stats.warnings.push_back(bsel.note);
+        if (!cfg.json_output) {
+            std::cerr << "[vcli warning] " << bsel.note << "\n";
+        }
+    }
+
+    // Enforce safe max FPS so the output video container stays valid & playable
+    if (fmt == "gif" && fps > 50) {
+        std::string w = "GIF format supports at most 50 FPS safely (10ms frame delay). Clamping FPS from " +
+                        std::to_string(fps) + " to 50.";
+        stats.warnings.push_back(w);
+        if (!cfg.json_output) std::cerr << "[vcli warning] " << w << "\n";
+        fps = 50;
+    } else if (fps > 1000) {
+        std::string w = "Maximum safe video FPS is 1000 (container timebase limit). Clamping FPS from " +
+                        std::to_string(fps) + " to 1000.";
+        stats.warnings.push_back(w);
+        if (!cfg.json_output) std::cerr << "[vcli warning] " << w << "\n";
+        fps = 1000;
+    } else if (fps > 240) {
+        std::string w = "FPS > 240 (" + std::to_string(fps) +
+                        ") may drop frames or fail to decode in some browsers/players. Recommended max: 120-240 FPS.";
+        stats.warnings.push_back(w);
+        if (!cfg.json_output) std::cerr << "[vcli warning] " << w << "\n";
+    }
+
     int total_frames = std::max(1, static_cast<int>(std::round(project.duration * fps)));
+
+    // Heavy resolution / FPS warning (4K+ or >60 FPS)
+    long long pixels = static_cast<long long>(out_w) * static_cast<long long>(out_h);
+    bool is_4k_plus = (pixels >= 3840LL * 2160LL);
+    bool is_high_fps = (fps > 60);
+    if (is_4k_plus || is_high_fps) {
+        double mp_per_sec = (static_cast<double>(pixels) * fps) / 1e6;
+        double est_low_mb = std::max(0.5, (mp_per_sec * project.duration) * 0.025);
+        double est_high_mb = std::max(1.5, (mp_per_sec * project.duration) * 0.12);
+        std::ostringstream ws;
+        ws << std::fixed << std::setprecision(1)
+           << "High render load (" << out_w << "x" << out_h << " @ " << fps << "fps, "
+           << total_frames << " frames): expect longer render time and larger output (~"
+           << est_low_mb << "-" << est_high_mb << " MB est.). "
+           << "For faster drafts, use --res 1080p --fps 30 or --scale 0.5.";
+        stats.warnings.push_back(ws.str());
+        if (!cfg.json_output) {
+            std::cerr << "[vcli warning] " << ws.str() << "\n";
+        }
+    }
 
     stats.width = out_w;
     stats.height = out_h;
