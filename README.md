@@ -10,6 +10,7 @@ A single C++20 & OpenGL 3.3 binary that turns declarative `.lv` files into **144
 [![OpenGL](https://img.shields.io/badge/OpenGL-3.3_Core-5586A4?style=for-the-badge&logo=opengl&logoColor=white)](src/renderer.cpp)
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-10B981?style=for-the-badge)](#install)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![Created with AI](https://img.shields.io/badge/Created_with-AI-8B5CF6?style=for-the-badge&logo=sparkles&logoColor=white)](#)
 
 [**Quick Start**](#-quick-start) · [**Gallery**](#-showcase) · [**Benchmarks**](#-real-world-benchmarks) · [**3D Models (.glb/.obj/.fbx)**](#-custom-3d-models-glb--gltf--obj--fbx) · [**AI Agent Guide**](docs/AI_GUIDE.md)
 
