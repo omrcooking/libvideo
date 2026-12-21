@@ -34,9 +34,9 @@ A single C++20 & GPU binary that turns declarative `.lv` files into **144p → 8
 
 ## Our Goal
 
-**Make video drafting instant and effortless for AI agents.**
+**Generate ultra-fast draft & pre-viz videos for generative AI video models (Seedance 2.6, Google Flow, and similar).**
 
-When an AI needs to storyboard, preview, or iterate on a 2D/3D video, waiting minutes for a headless browser breaks the feedback loop. `vcli` gives AI agents a small, self-documenting `.lv` format and a native GPU compiler so they can **draft, validate, inspect, and re-render videos in a couple of seconds** — across OpenGL, Vulkan, Metal, Direct3D 11, and Direct3D 12.
+Generating directly with heavy AI video models is slow and expensive when you are still blocking camera angles, timing, layouts, or motion. `vcli` lets AI agents sketch a clean 2D/3D draft in a `.lv` file and render it on the GPU in seconds — giving models like **Seedance 2.6** and **Google Flow** a fast, structured visual reference before final generation.
 
 ---
 
