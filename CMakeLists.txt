@@ -66,6 +66,7 @@ target_include_directories(vcli PRIVATE
 target_link_libraries(vcli PRIVATE glfw OpenGL::GL)
 
 if(WIN32)
+    target_sources(vcli PRIVATE src/assets/vcli.rc)
     target_link_libraries(vcli PRIVATE gdi32 user32 shell32 d3d11 d3d12 dxgi d3dcompiler)
     if(MINGW)
         # Prefer static libgcc/libstdc++ so vcli.exe runs cleanly anywhere on Windows
@@ -102,6 +103,9 @@ install(TARGETS vcli RUNTIME DESTINATION bin)
 # Companion CLI tool: vcutter (splits videos into peak-motion middle frames + .zip bundle for AI/vcli)
 add_executable(vcutter src/vcutter_main.cpp)
 target_include_directories(vcutter PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
+if(WIN32)
+    target_sources(vcutter PRIVATE src/assets/vcutter.rc)
+endif()
 if(WIN32 AND MINGW)
     target_link_options(vcutter PRIVATE -static-libgcc -static-libstdc++)
 endif()

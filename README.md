@@ -254,7 +254,11 @@ AI writes video.lv
 
 ## ✂️ Companion Tool: `vcutter`
 
-`vcutter` is built alongside `vcli` and turns any video into a clean **AI / `vcli`-ready `.zip` bundle** by finding the middle frame of the highest-motion moment in every second window:
+<img src="docs/images/vcutter-logo-mark.png" alt="vcutter logo" width="64" align="left" hspace="12"/>
+
+`vcutter` is built alongside `vcli` and turns any video into a clean **AI / `vcli`-ready `.zip` bundle** by finding the middle frame of the highest-motion moment in every second window.
+
+<br clear="left"/>
 
 ```bash
 vcutter input.mp4 -o pack.zip [--every-sec 1.0] [--photos extra_imgs/] [--json]
